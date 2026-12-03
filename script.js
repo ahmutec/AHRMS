@@ -1,5 +1,5 @@
 /* AHRMS frontend - የApps Script Web App URL ን እዚህ ይለጥፉ */
-const API = "PASTE_WEB_APP_URL_HERE";
+const API = "https://script.google.com/macros/s/AKfycbyU84kzI_x8JAaagr3Ky1TtzFHEdj123CmKO2oWH2tIwQcfxIC5G69x9Y-XTslzFWJ7/exec";
 const ORG_AM = "አወሊያ ዕርዳታና ልማት ድርጅት", ORG_EN = "Awolia Relief & Development Organization";
 let T = localStorage.getItem('t'), ME = null, D = [], S = {}, charts = [];
 const $ = s => document.querySelector(s);
