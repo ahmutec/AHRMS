@@ -26,6 +26,7 @@
       <a data-p="home" class="on">ዋና ገጽ</a>
       <a data-p="emps">ሠራተኞች</a>
       <a data-p="set" id="navSet">Settings</a>
+      <a data-p="usr" id="navUsr">ተጠቃሚዎችና ታሪክ</a>
     </nav>
     <span id="who"></span><button id="out" class="ghost">ውጣ</button>
   </header>
@@ -56,6 +57,7 @@
       <div class="bar">
         <button id="add" class="pri">+ ሠራተኛ ጨምር</button>
         <button id="csv">Excel (CSV)</button>
+        <button id="prt">ሪፖርት አትም / PDF</button>
         <button id="pids">የተመረጡትን መታወቂያ አትም / PDF</button>
         <span id="cnt"></span>
       </div>
@@ -67,6 +69,13 @@
       <div class="form" id="sf"></div>
       <button id="ss" class="pri">አስቀምጥ</button>
       <p class="note">ታክስና ጡረታ ተመኖች ወቅታዊ ሕግን መሠረት አድርገው በHR መረጋገጥ አለባቸው።</p>
+    </section>
+    <section id="usr" class="pg" hidden>
+      <h3>ተጠቃሚዎች</h3>
+      <div class="bar"><button id="uadd" class="pri">+ ተጠቃሚ ጨምር</button></div>
+      <div class="wrap"><table id="ut"></table></div>
+      <h3>የለውጥ ታሪክ (ያለፉት 200)</h3>
+      <div class="wrap"><table id="lt"></table></div>
     </section>
   </main>
 </div>
