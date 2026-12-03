@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHRMS - አወሊያ የሰው ኃይል አስተዳደር</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="login" class="login">
+  <div class="box">
+    <img src="logo.png" alt="" class="logo" onerror="this.remove()">
+    <h1>አወሊያ የሰው ኃይል አስተዳደር</h1>
+    <input id="lu" placeholder="የተጠቃሚ ስም" autocomplete="username">
+    <input id="lp" type="password" placeholder="የይለፍ ቃል" autocomplete="current-password">
+    <button id="lb" class="pri">ግባ</button>
+    <p id="le" class="err"></p>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <b>AHRMS</b>
+    <nav>
+      <a data-p="home" class="on">ዋና ገጽ</a>
+      <a data-p="emps">ሠራተኞች</a>
+      <a data-p="set" id="navSet">Settings</a>
+    </nav>
+    <span id="who"></span><button id="out" class="ghost">ውጣ</button>
+  </header>
+
+  <main>
+    <section id="home" class="pg">
+      <div class="stats" id="stats"></div>
+      <div class="charts">
+        <div><h3>በቅርንጫፍ</h3><canvas id="c1"></canvas></div>
+        <div><h3>በፆታ</h3><canvas id="c2"></canvas></div>
+        <div><h3>በትምህርት ደረጃ</h3><canvas id="c3"></canvas></div>
+      </div>
+      <h3>የሠራተኞች ብዛት በቅርንጫፍ</h3>
+      <div class="wrap"><table id="tot"></table></div>
+      <h3>ማስጠንቀቂያ</h3>
+      <div id="alerts"></div>
+    </section>
+
+    <section id="emps" class="pg" hidden>
+      <div class="bar">
+        <input id="fq" placeholder="ስም ወይም መታወቂያ ቁጥር ፈልግ">
+        <select id="fb"></select><select id="fp"></select><select id="fg"></select><select id="fe"></select>
+        <input id="ff" placeholder="የሙያ መስክ">
+        <input id="fa" type="number" placeholder="ዕድሜ ≥">
+        <input id="fh1" type="number" placeholder="ከ ዓ.ም (ቅጥር)"><input id="fh2" type="number" placeholder="እስከ">
+        <input id="fs1" type="number" placeholder="ደመወዝ ከ"><input id="fs2" type="number" placeholder="እስከ">
+      </div>
+      <div class="bar">
+        <button id="add" class="pri">+ ሠራተኛ ጨምር</button>
+        <button id="csv">Excel (CSV)</button>
+        <button id="pids">የተመረጡትን መታወቂያ አትም / PDF</button>
+        <span id="cnt"></span>
+      </div>
+      <div class="wrap"><table id="tb"></table></div>
+    </section>
+
+    <section id="set" class="pg" hidden>
+      <h3>የደመወዝና የሲስተም መስፈርቶች</h3>
+      <div class="form" id="sf"></div>
+      <button id="ss" class="pri">አስቀምጥ</button>
+      <p class="note">ታክስና ጡረታ ተመኖች ወቅታዊ ሕግን መሠረት አድርገው በHR መረጋገጥ አለባቸው።</p>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="df"></form></dialog>
+<dialog id="idd"><div id="idv"></div><div class="bar"><button id="idp" class="pri">አትም / PDF</button><button id="idc">ዝጋ</button></div></dialog>
+<div id="printArea"></div>
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
