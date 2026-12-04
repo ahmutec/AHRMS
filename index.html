@@ -146,7 +146,9 @@ button.pri.busy .spin{display:inline-block}
 #app nav a{flex:none;display:block;text-align:left;padding:10px 14px;font-size:14px;line-height:1.3;border-radius:10px;color:#ffffffd9;white-space:normal}
 #app nav a:hover{background:#ffffff26}#app nav a.on{background:#fff;color:var(--g)}
 #mn{font-size:20px;line-height:1;padding:6px 11px}
-#tb tr{cursor:pointer}#tb tr.hl,#tb tr.hl td{background:#ffe9a8!important;font-weight:600}#tb tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--g)}
+.wrap table tr{cursor:pointer}.wrap table tr.hl,.wrap table tr.hl td{background:#c9efd3!important;font-weight:600}.wrap table tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--g)}
+.lw{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1}.lw small{font-size:10px;font-weight:700;color:#fff;max-width:110px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{border-radius:999px;padding:6px 12px}.chip.on{background:var(--g);color:#fff}
 </style>
 </head>
 <body>
@@ -164,13 +166,15 @@ button.pri.busy .spin{display:inline-block}
 
 <div id="app" hidden>
   <header>
-    <button id="mn" class="ghost" type="button" aria-label="Menu">☰</button><img id="hl" class="hl" alt="" width="36" height="36"><b>AHRMS</b>
+    <button id="mn" class="ghost" type="button" aria-label="Menu">☰</button><div class="lw"><img id="hl" class="hl" alt="" width="36" height="36"><small id="cur"></small></div><b>AHRMS</b>
     <nav>
       <a data-p="home" class="on">ዋና ገጽ</a>
       <a data-p="reg">የሠራተኛ ምዝገባ</a>
       <a data-p="emps">የሠራተኞች ዝርዝር</a>
       <a data-p="ids">የሠራተኛ መታወቂያ</a>
       <a data-p="rpt">ሪፖርት</a>
+      <a data-p="lv">ለቃቂ</a>
+      <a data-p="ed" id="navEd">አርም / ሰርዝ</a>
       <a data-p="set" id="navSet">Settings</a>
       <a data-p="usr" id="navUsr">ተጠቃሚዎችና ታሪክ</a>
     </nav>
@@ -201,7 +205,7 @@ button.pri.busy .spin{display:inline-block}
         <input id="fs1" type="number" placeholder="ደመወዝ ከ"><input id="fs2" type="number" placeholder="እስከ">
       </div></details>
       <div class="bar">
-        <button id="add" class="pri">+ ሠራተኛ ጨምር</button>
+        
         <span id="cnt"></span>
       </div>
       <div class="wrap"><table id="tb"></table></div>
@@ -221,6 +225,14 @@ button.pri.busy .spin{display:inline-block}
       <div class="bar"><button id="prt" class="pri"><i class="spin" aria-hidden="true"></i><span>ሪፖርት አትም / PDF</span></button><button id="csv">Excel (CSV)</button><span id="rcnt"></span></div>
       <div class="wrap"><table id="rt2"></table></div>
     </section>
+    <section id="lv" class="pg" hidden>
+      <h3>የለቀቀ ሠራተኛ መመዝገቢያ</h3><form id="lf" onsubmit="return false"></form>
+      <h3>ለቃቂዎች</h3><div class="bar" id="lvr"></div><div class="wrap"><table id="lt2"></table></div>
+    </section>
+    <section id="ed" class="pg" hidden>
+      <div class="bar"><label>ምን ማረም ወይም መሰረዝ ይፈልጋሉ?<select id="edsel"><option value="emps">የሠራተኞች ዝርዝር</option><option value="usr">ተጠቃሚዎች</option><option value="lv">ለቃቂዎች</option></select></label><input id="edq" placeholder="ስም ወይም መታወቂያ ቁጥር ፈልግ"><span id="edcnt"></span></div>
+      <div class="wrap"><table id="edt"></table></div>
+    </section>
     <section id="set" class="pg" hidden>
       <h3>የደመወዝና የሲስተም መስፈርቶች</h3>
       <div class="form" id="sf"></div>
@@ -237,6 +249,7 @@ button.pri.busy .spin{display:inline-block}
   </main>
 </div>
 
+<dialog id="pwd" oncancel="event.preventDefault()"><form id="pf" onsubmit="return false"><h3>የይለፍ ቃል ይቀይሩ</h3><p class="note">ሥራ ከመጀመርዎ በፊት አዲስ የይለፍ ቃል ማስገባት ይጠበቅብዎታል።</p><div class="g"><label>አዲስ የይለፍ ቃል<input name="p1" type="password" autocomplete="new-password"></label><label>አዲሱን ያረጋግጡ<input name="p2" type="password" autocomplete="new-password"></label></div><div class="bar"><button type="button" class="pri" id="psv"><i class="spin" aria-hidden="true"></i><span>አስገባ</span></button></div><p class="err" id="pe"></p></form></dialog>
 <dialog id="dlg"><form method="dialog" id="df"></form></dialog>
 <dialog id="idd"><div id="idv"></div><div class="bar"><button id="idp" class="pri">አትም / PDF</button><button id="idc">ዝጋ</button></div></dialog>
 <div id="printArea"></div>
@@ -285,6 +298,12 @@ const EN = {
 "መሠረታዊ ደመወዝ":"Basic salary","የቤት አበል":"House allowance","የትራንስፖርት አበል":"Transport allowance","የፖዚሽን አበል":"Position allowance","የትምህርት ደረጃ":"Education level","የሥራ መደብ":"Position","የሥራ ልምድ (ዓመት)":"Experience (years)","+ ጨምር":"+ Add","የደመወዝ ስኬል (በድርጅቱ ስኬል መሠረት)":"Salary scale (per organization scale)","⚠ ":"⚠ ",
 "የትውልድ ቀን":"Date of birth","የትውልድ ቀን *":"Date of birth *","የትውልድ ቀን ያስገቡ":"Enter date of birth","ዜግነት":"Nationality","ስልክ":"Phone","ክ/ከተማ":"Sub city","ወረዳ":"Woreda","የቤት ቁጥር":"House no.","ምድብ":"Category","የቅጥር ቀን":"Hire date","ጡረታ":"Pension","ታክስ":"Tax","ዝቅተኛ ዕድሜ":"Minimum age","ከፍተኛ ዕድሜ":"Maximum age","የታክስ ደረጃ (የገቢ ግብር)":"Income tax brackets","ከ (ብር)":"From (ETB)","እስከ (ብር)":"To (ETB)","ታክስ %":"Tax %","ተቀናሽ (ብር)":"Deduction (ETB)","የሥራ ልምድ ከ (ዓመት)":"Experience from (yrs)","ዝቅተኛ ዕድሜ ከከፍተኛው ዕድሜ መብለጥ የለበትም":"Minimum age cannot exceed maximum age","እስከ (ዓመት)":"To (yrs)",
 "ከፍተኛው ደረጃ \"እስከ\" ባዶ ይሁን። ታክስ = ጠቅላላ ደመወዝ × ታክስ % − ተቀናሽ። ተመኖች ወቅታዊ ሕግን መሠረት አድርገው በHR መረጋገጥ አለባቸው።":"Leave \"To\" empty for the top bracket. Tax = gross salary × tax % − deduction. Rates must be verified by HR against current law.",
+"ለቃቂ":"Leavers","አርም / ሰርዝ":"Edit / Delete","የለቀቀ ሠራተኛ መመዝገቢያ":"Register a leaver","ለቃቂዎች":"Leavers","ሠራተኛ *":"Employee *","የለቀቁበት ቀን *":"Leaving date *","የመልቀቅ ምክንያት *":"Reason for leaving *","ማስታወሻ":"Note","ከተመዘገበ በኋላ ሠራተኛው":"After submitting, the employee should","በሠራተኞች ዝርዝር ውስጥ ይታይ":"Stay visible in the employees list","ከሠራተኞች ዝርዝር ይጥፋ":"Be removed from the employees list","— ምረጥ —":"— Select —","ሁሉም":"All","የለቀቁበት ቀን":"Leaving date","ምክንያት":"Reason","ዝርዝር ውስጥ":"In list","ይታያል":"Visible","ይጠፋል":"Hidden",
+"በሞት":"Death","በሥራ ለውጥ":"Job change","በዕድሜ (ጡረታ)":"Age (retirement)","በራስ ፈቃድ ስንብት":"Resignation","በሥነ ሥርዓት እርምጃ":"Disciplinary dismissal","የውል ጊዜ ማብቃት":"Contract end","ሌላ":"Other","ሠራተኛ፣ ቀንና ምክንያት ይምረጡ":"Select employee, date and reason",
+"ምን ማረም ወይም መሰረዝ ይፈልጋሉ?":"What do you want to edit or delete?","የሠራተኞች ዝርዝር":"Employees List","ተጠቃሚዎች":"Users","ወደ ሥራ መልስ":"Return to work","ወደ ሥራ ይመለስ?":"Return this employee to work?",
+"UserID *":"UserID *","ሙሉ ስም *":"Full name *","ኢሜል *":"Email *","ሙሉ ስም":"Full name","ኢሜል":"Email","የይለፍ ቃል ወደ 1234 መልስ":"Reset password to 1234","የመጀመሪያ ይለፍ ቃል 1234 ነው፤ ተጠቃሚው ሲገባ እንዲቀይር ይገደዳል። UserID፣ ይለፍ ቃልና የሲስተም URL በኢሜል ይላካል።":"The initial password is 1234; the user is forced to change it on first sign-in. UserID, password and the system URL are emailed.",
+"ገብቷል — ኢሜል ተልኳል":"Submitted — email sent","ገብቷል፤ ኢሜል አልተላከም":"Submitted; email was not sent","የይለፍ ቃል ይቀይሩ":"Change your password","ሥራ ከመጀመርዎ በፊት አዲስ የይለፍ ቃል ማስገባት ይጠበቅብዎታል።":"You must set a new password before you start working.","አዲስ የይለፍ ቃል":"New password","አዲሱን ያረጋግጡ":"Confirm new password",
+"አዲስ የይለፍ ቃል ከ1234 የተለየ ይሁን":"New password must differ from 1234","ሁለቱ የይለፍ ቃሎች አይመሳሰሉም":"The two passwords do not match","መጀመሪያ የይለፍ ቃልዎን ይቀይሩ":"Please change your password first","የይለፍ ቃል ቢያንስ 6 ፊደል ይሁን (ከ1234 የተለየ)":"Password must be at least 6 characters (not 1234)","ሙሉ ስም ያስገቡ":"Enter the full name","ኢሜል ትክክል አይደለም":"Invalid email","ይህ UserID አስቀድሞ አለ":"This UserID already exists","የሲስተም URL (በኢሜል ለሚላክ)":"System URL (sent by email)",
 "አስተዳደር":"Administration","መምህር":"Teacher","ጤና ባለሙያ":"Health professional","ጠባቂ":"Guard","ካሸር":"Cashier"
 };
 const RX = [
@@ -296,7 +315,8 @@ const RX = [
 [/^ባዶ የተተወ መስክ አለ: (.+)$/, 'Required field is empty: $1'],
 [/^(.+) - የሠራተኞች ሪፖርት$/, '$1 - Employee Report'],
 [/^ቀን: (.+) · ጠቅላላ: (\d+) ሠራተኛ$/, 'Date: $1 · Total: $2 employees'],
-[/^አዘጋጅ: (.+) ፊርማ: (_+)$/, 'Prepared by: $1 Signature: $2'], [/^አጽዳቂ: (_+) ፊርማ: (_+)$/, 'Approved by: $1 Signature: $2']
+[/^አዘጋጅ: (.+) ፊርማ: (_+)$/, 'Prepared by: $1 Signature: $2'], [/^አጽዳቂ: (_+) ፊርማ: (_+)$/, 'Approved by: $1 Signature: $2'],
+[/^(.+) \((\d+)\)$/, '$1 ($2)']
 ];
 const en = o => { const k = o.trim(); if (!k) return o; if (EN[k]) return o.replace(k, () => EN[k]);
   for (const [r, t] of RX) { const m = r.exec(k); if (m) return o.replace(k, () => t.replace(/\$(\d)/g, (_, i) => EN[m[i]] || m[i])); } return o; };
@@ -311,7 +331,7 @@ function setLang(l) {
   LANG = l; localStorage.setItem('lang', l); document.documentElement.lang = l; tr(document.body);
   document.querySelectorAll('.lg,.lg0').forEach(b => b.textContent = l === 'en' ? 'አማ' : 'EN');
   document.title = l === 'en' ? 'AHRMS - Awolia HR Management' : 'AHRMS - አወሊያ የሰው ኃይል አስተዳደር';
-  setYr(); if (ME) { renderHome(); renderList(); renderIds(); dtShow(); if (!$('#usr').hidden) loadAdmin(); }
+  setYr(); if (ME) { renderHome(); renderList(); renderIds(); renderLv(); if (!$('#ed').hidden) renderEd(); dtShow(); if (!$('#usr').hidden) loadAdmin(); }
 }
 document.querySelectorAll('.lg,.lg0').forEach(b => b.onclick = () => setLang(LANG === 'en' ? 'am' : 'en'));
 // ---------- ፉተር: ወደ ላይ ሲያሸብልሉ ይታያል (ከታች ተለጥፎ)፣ ወደ ታች ሲያሸብልሉ አብሮ ይሄዳል ----------
@@ -334,7 +354,7 @@ async function call(action, data) {
   let j;
   try { j = await (await fetch(API, {method:'POST', body: JSON.stringify({action, token:T, data})})).json(); }
   catch (e) { throw new Error('ከሰርቨር ጋር መገናኘት አልተቻለም። URL ትክክል መሆኑንና Deploy (Who has access: Anyone) መሆኑን ያረጋግጡ።'); }
-  if (!j.ok) { if (j.auth) logout(); throw new Error(j.error); }
+  if (!j.ok) { if (j.auth) logout(); if (j.must) askPwd(); throw new Error(j.error); }
   return j;
 }
 function logout() { localStorage.removeItem('t'); T = null; $('#app').hidden = true; $('#login').hidden = false; }
@@ -387,25 +407,28 @@ $('#lb').onclick = async () => {
   try {
     $('#le').textContent = ''; $('#lb').disabled = true; $('#lb').classList.add('busy');
     const r = await call('login', {u: $('#lu').value.trim(), p: $('#lp').value});
-    T = r.token; localStorage.setItem('t', T); start(); go('home');
+    T = r.token; localStorage.setItem('t', T); if (r.me.mustChange) askPwd(); else { start(); go('home'); }
   } catch (e) { $('#le').textContent = e.message; }
   $('#lb').disabled = false; $('#lb').classList.remove('busy');
 };
 $('#eye').onclick = () => { const p = $('#lp'); p.type = p.type === 'password' ? 'text' : 'password'; };
 $('#lp').onkeydown = e => { if (e.key === 'Enter') $('#lb').click(); };
 $('#out').onclick = logout;
-function go(p) { document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.dataset.p === p)); document.querySelectorAll('.pg').forEach(x => x.hidden = x.id !== p); if (p === 'usr') loadAdmin(); scrollTo(0, 0); navOpen(false); }
+function go(p) { document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.dataset.p === p)); document.querySelectorAll('.pg').forEach(x => x.hidden = x.id !== p); if (p === 'usr') loadAdmin(); if (p === 'ed') renderEd(); if (p === 'lv') renderLv(true); const na = document.querySelector('nav a[data-p="' + p + '"]'); $('#cur').textContent = na ? na.textContent : ''; scrollTo(0, 0); navOpen(false); }
 document.querySelectorAll('nav a').forEach(a => a.onclick = () => a.dataset.p === 'reg' ? edit('') : go(a.dataset.p));
 async function spin(b, fn) { b.disabled = true; b.classList.add('busy'); try { await fn(); } finally { b.disabled = false; b.classList.remove('busy'); } }
 
+let ALL = [];
+const vis = e => e.status !== 'left' || e.leaveShow === 'yes';
+const nm = e => LANG === 'am' ? (e.nameAm || e.nameEn || '') : (e.nameEn || e.nameAm || '');
 async function start() {
   try {
     const r = await call('init');
-    ME = r.me; S = r.settings; D = r.emps;
+    ME = r.me; S = r.settings; ALL = r.emps; D = ALL.filter(vis);
     $('#login').hidden = true; $('#app').hidden = false;
-    $('#who').textContent = ME.u + ' (' + ME.role + ')';
-    $('#navSet').hidden = $('#navUsr').hidden = ME.role !== 'HR_MANAGER';
-    $('#add').hidden = $('#pids').hidden = !['HR_MANAGER', 'HR'].includes(ME.role);
+    $('#who').textContent = (ME.name || ME.u) + ' (' + ME.role + ')';
+    $('#navSet').hidden = $('#navUsr').hidden = $('#navEd').hidden = ME.role !== 'HR_MANAGER'; $('[data-p=lv]').hidden = !['HR_MANAGER', 'HR'].includes(ME.role);
+    $('#pids').hidden = !['HR_MANAGER', 'HR'].includes(ME.role);
     buildFilters(); buildSettings(); render();
   } catch (e) { if (T) toast(e.message); }
 }
@@ -419,8 +442,9 @@ function pie(id, obj) {
 }
 function renderHome() {
   charts.forEach(c => c.destroy()); charts = [];
+  const D = ALL.filter(e => e.status !== 'left');
   const sal = D.filter(e => e.sal), pay = sal.reduce((a, e) => a + e.sal.gross, 0);
-  $('#stats').innerHTML = `<div><b>${D.length}</b><span>ጠቅላላ ሠራተኛ</span></div>` + (sal.length ? `<div><b>${fmt(pay)} ብር</b><span>ወርሃዊ የደመወዝ ወጪ</span></div><div><b>${fmt(pay / sal.length)} ብር</b><span>አማካይ ደመወዝ</span></div>` : '');
+  $('#stats').innerHTML = `<div><b>${D.length}</b><span>ጠቅላላ ሠራተኛ</span></div><div><b>${ALL.filter(e => e.status === 'left').length}</b><span>ለቃቂዎች</span></div>` + (sal.length ? `<div><b>${fmt(pay)} ብር</b><span>ወርሃዊ የደመወዝ ወጪ</span></div><div><b>${fmt(pay / sal.length)} ብር</b><span>አማካይ ደመወዝ</span></div>` : '');
   lib(CH).then(() => { charts.forEach(c => c.destroy()); charts = []; pie('#c1', count(D, 'branch')); pie('#c2', count(D, 'gender')); pie('#c3', count(D, 'education')); }).catch(() => {});
   const cats = S.categories || [], br = [...new Set(D.map(e => e.branch))];
   let h = '<tr><th>ቅርንጫፍ</th>' + cats.map(c => `<th>${esc(c)} ወ</th><th>${esc(c)} ሴ</th>`).join('') + '<th>ድምር</th></tr>';
@@ -434,8 +458,8 @@ function renderHome() {
   $('#tot').innerHTML = h;
   const now = Date.now(), al = [];
   D.forEach(e => {
-    if (e.expiryDate && (new Date(e.expiryDate) - now) / 864e5 <= 60) al.push(`የ${esc(e.nameEn)} (${esc(e.empNo)}) መታወቂያ ${fd(e.expiryDate)} ያበቃል`);
-    if (e.dob && age(e.dob) >= S.retireAge - 2) al.push(`${esc(e.nameEn)} ለጡረታ ተቃርበዋል (ዕድሜ ${age(e.dob)})`);
+    if (e.expiryDate && (new Date(e.expiryDate) - now) / 864e5 <= 60) al.push(`የ${esc(nm(e))} (${esc(e.empNo)}) መታወቂያ ${fd(e.expiryDate)} ያበቃል`);
+    if (e.dob && age(e.dob) >= S.retireAge - 2) al.push(`${esc(nm(e))} ለጡረታ ተቃርበዋል (ዕድሜ ${age(e.dob)})`);
   });
   $('#alerts').innerHTML = al.map(a => `<div class="al">${a}</div>`).join('') || '<p class="note">ምንም ማስጠንቀቂያ የለም።</p>';
 }
@@ -467,15 +491,15 @@ const SALH = ['መሠረታዊ ደመወዝ', 'የቤት አበል', 'የትራ�
 function renderList() {
   const r = filtered(), canEdit = ['HR_MANAGER', 'HR'].includes(ME.role), sal = D.some(e => e.sal), f = fmt;
   $('#cnt').textContent = r.length + ' ሠራተኛ';
-  const H1 = ['ቁጥር', 'ስም', 'Name (EN)', 'ፆታ', 'ዕድሜ', 'የትውልድ ቀን', 'ዜግነት', 'ስልክ', 'ክ/ከተማ', 'ወረዳ', 'የቤት ቁጥር', 'ትምህርት', 'የሙያ መስክ', 'ቅርንጫፍ', 'ምድብ', 'መደብ', 'የቅጥር ቀን', 'ልምድ'];
+  const H1 = ['ቁጥር', 'ስም', 'ፆታ', 'ዕድሜ', 'የትውልድ ቀን', 'ዜግነት', 'ስልክ', 'ክ/ከተማ', 'ወረዳ', 'የቤት ቁጥር', 'ትምህርት', 'የሙያ መስክ', 'ቅርንጫፍ', 'ምድብ', 'መደብ', 'የቅጥር ቀን', 'ልምድ'];
   const H2 = SALH.concat(['ጠቅላላ ደመወዝ', 'ጡረታ', 'ታክስ', 'የተጣራ']);
-  $('#tb').innerHTML = '<tr>' + H1.concat(sal ? H2 : []).map(h => `<th>${h}</th>`).join('') + '<th></th></tr>' + r.map(e => '<tr>' +
-    [e.empNo, e.nameAm, e.nameEn, e.gender, age(e.dob), fd(e.dob), e.nationality, e.phone, e.subCity, e.woreda, e.houseNo, e.education, e.field, e.branch, e.category, e.position, fd(e.hireDate), expTxt(e.exp)].map(x => `<td>${esc(x)}</td>`).join('') +
+  $('#tb').innerHTML = '<tr>' + H1.concat(sal ? H2 : []).map(h => `<th>${h}</th>`).join('') + '</tr>' + r.map(e => '<tr>' +
+    [e.empNo, nm(e), e.gender, age(e.dob), fd(e.dob), e.nationality, e.phone, e.subCity, e.woreda, e.houseNo, e.education, e.field, e.branch, e.category, e.position, fd(e.hireDate), expTxt(e.exp)].map(x => `<td>${esc(x)}</td>`).join('') +
     (sal ? (e.sal ? [(e.sal.found ? '' : '⚠ ') + f(e.sal.base), f(e.sal.housing), f(e.sal.transport), f(e.sal.posAllow), f(e.sal.gross), f(e.sal.pension), f(e.sal.tax), f(e.sal.net)].map(x => `<td>${x}</td>`).join('') : '<td></td>'.repeat(8)) : '') +
-    `<td><button class="a" onclick="showId('${e.id}')">ID</button>` + (canEdit ? `<button class="a" onclick="edit('${e.id}')">አርም</button><button class="a d" onclick="del('${e.id}')">ሰርዝ</button>` : '') + '</td></tr>').join('');
+    '</tr>').join('');
   lab($('#tb')); renderReport();
 }
-$('#tb').onclick = e => { const tr = e.target.closest('tr'); if (!tr || tr.rowIndex === 0 || e.target.closest('button')) return; const on = tr.classList.contains('hl'); $('#tb').querySelectorAll('tr.hl').forEach(x => x.classList.remove('hl')); if (!on) tr.classList.add('hl'); };
+document.addEventListener('click', e => { const tr = e.target.closest('.wrap tr'); if (!tr || tr.rowIndex === 0 || e.target.closest('button,input,select,a,label')) return; const t = tr.closest('table'), on = tr.classList.contains('hl'); t.querySelectorAll('tr.hl').forEach(x => x.classList.remove('hl')); if (!on) tr.classList.add('hl'); });
 function rfiltered() {
   const v = id => $(id).value.trim(), n = id => v(id) === '' ? null : +v(id);
   return D.filter(e => { const yr = Math.floor((e.exp || 0) / 12);
@@ -486,14 +510,53 @@ function rfiltered() {
 function renderReport() {
   const r = rfiltered(), sal = r.some(e => e.sal); $('#rcnt').textContent = r.length + ' ሠራተኛ';
   $('#rt2').innerHTML = '<tr><th>ቁጥር</th><th>ስም</th><th>ፆታ</th><th>ዕድሜ</th><th>ቅርንጫፍ</th><th>መደብ</th><th>ትምህርት</th><th>ልምድ</th><th>የቅጥር ቀን</th>' + (sal ? SALH.map(h => `<th>${h}</th>`).join('') + '<th>ጠቅላላ</th><th>የተጣራ</th>' : '') + '</tr>' +
-    r.map(e => `<tr><td>${esc(e.empNo)}</td><td>${esc(e.nameAm || e.nameEn)}</td><td>${esc(e.gender)}</td><td>${age(e.dob)}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${esc(e.education)}</td><td>${expTxt(e.exp)}</td><td>${fd(e.hireDate)}</td>` + (sal && e.sal ? [e.sal.base, e.sal.housing, e.sal.transport, e.sal.posAllow, e.sal.gross, e.sal.net].map(x => `<td>${fmt(x)}</td>`).join('') : '') + '</tr>').join(''); lab($('#rt2'));
+    r.map(e => `<tr><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.gender)}</td><td>${age(e.dob)}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${esc(e.education)}</td><td>${expTxt(e.exp)}</td><td>${fd(e.hireDate)}</td>` + (sal && e.sal ? [e.sal.base, e.sal.housing, e.sal.transport, e.sal.posAllow, e.sal.gross, e.sal.net].map(x => `<td>${fmt(x)}</td>`).join('') : '') + '</tr>').join(''); lab($('#rt2'));
 }
+const REASONS = ['በሞት', 'በሥራ ለውጥ', 'በዕድሜ (ጡረታ)', 'በራስ ፈቃድ ስንብት', 'በሥነ ሥርዓት እርምጃ', 'የውል ጊዜ ማብቃት', 'ሌላ'];
+let LVR = '';
+function lvForm() {
+  const act = ALL.filter(e => e.status !== 'left');
+  $('#lf').innerHTML = `<div class="g"><label>ሠራተኛ *<select name="id"><option value="">— ምረጥ —</option>${act.map(e => `<option value="${e.id}">${esc(e.empNo)} — ${esc(nm(e))}</option>`).join('')}</select></label>
+  <label>የለቀቁበት ቀን *<span class="dtw"><input type="hidden" name="leaveDate"><input class="dt" readonly placeholder="📅"></span></label>
+  <label>የመልቀቅ ምክንያት *<select name="reason"><option value="">— ምረጥ —</option>${REASONS.map(r => `<option>${r}</option>`).join('')}</select></label>
+  <label>ማስታወሻ<input name="note"></label>
+  <label>ከተመዘገበ በኋላ ሠራተኛው<select name="show"><option value="yes">በሠራተኞች ዝርዝር ውስጥ ይታይ</option><option value="no">ከሠራተኞች ዝርዝር ይጥፋ</option></select></label></div>
+  <div class="bar"><button type="button" class="pri" id="lsv"><i class="spin" aria-hidden="true"></i><span>አስገባ</span></button></div><p class="err" id="lve"></p>`;
+  $('#lsv').onclick = () => spin($('#lsv'), async () => {
+    const d = {}; new FormData($('#lf')).forEach((v, k) => d[k] = String(v).trim());
+    try { if (!d.id || !d.leaveDate || !d.reason) throw new Error('ሠራተኛ፣ ቀንና ምክንያት ይምረጡ'); await call('leave', d); toast('ገብቷል'); await start(); }
+    catch (er) { $('#lve').textContent = er.message; }
+  });
+}
+function renderLv(full) {
+  if (full) lvForm();
+  const L = ALL.filter(e => e.status === 'left'), cnt = r => L.filter(e => e.leaveReason === r).length;
+  $('#lvr').innerHTML = ['', ...REASONS].map(r => `<button type="button" class="chip${r === LVR ? ' on' : ''}" data-r="${esc(r)}">${r || 'ሁሉም'} (${r ? cnt(r) : L.length})</button>`).join('');
+  $('#lvr').querySelectorAll('.chip').forEach(b => b.onclick = () => { LVR = b.dataset.r; renderLv(); });
+  const r = L.filter(e => !LVR || e.leaveReason === LVR);
+  $('#lt2').innerHTML = '<tr><th>ቁጥር</th><th>ስም</th><th>ቅርንጫፍ</th><th>መደብ</th><th>የለቀቁበት ቀን</th><th>ምክንያት</th><th>ማስታወሻ</th><th>ዝርዝር ውስጥ</th></tr>' +
+    r.map(e => `<tr><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${fd(e.leaveDate)}</td><td>${esc(e.leaveReason)}</td><td>${esc(e.leaveNote)}</td><td>${e.leaveShow === 'yes' ? 'ይታያል' : 'ይጠፋል'}</td></tr>`).join(''); lab($('#lt2'));
+}
+async function restore(id) { if (!confirm('ወደ ሥራ ይመለስ?')) return; try { await call('restore', {id}); toast('ገብቷል'); start(); } catch (e) { toast(e.message); } }
+async function renderEd() {
+  const k = $('#edsel').value, q = $('#edq').value.trim().toLowerCase();
+  if (k === 'usr') {
+    try {
+      const u = (await call('users')).users.filter(x => !q || (x.u + x.name + x.email).toLowerCase().includes(q)); $('#edcnt').textContent = u.length;
+      $('#edt').innerHTML = '<tr><th>UserID</th><th>ሙሉ ስም</th><th>ኢሜል</th><th>ሚና</th><th>ቅርንጫፍ</th><th></th></tr>' + u.map(x => `<tr><td>${esc(x.u)}</td><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.role)}</td><td>${esc(x.branch)}</td><td><button class="a" onclick='userForm(${JSON.stringify(x).replace(/'/g, '&#39;')})'>አርም</button><button class="a d" onclick="delUser('${esc(x.u)}')">ሰርዝ</button></td></tr>`).join(''); lab($('#edt'));
+    } catch (e) { toast(e.message); }
+    return;
+  }
+  const L = ALL.filter(e => (k === 'lv') === (e.status === 'left') && (!q || (e.nameAm + e.nameEn + e.empNo).toLowerCase().includes(q))); $('#edcnt').textContent = L.length + ' ሠራተኛ';
+  $('#edt').innerHTML = '<tr><th>ቁጥር</th><th>ስም</th><th>ቅርንጫፍ</th><th>መደብ</th>' + (k === 'lv' ? '<th>ምክንያት</th>' : '') + '<th></th></tr>' + L.map(e => `<tr><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td>` + (k === 'lv' ? `<td>${esc(e.leaveReason)}</td>` : '') + '<td>' + (k === 'lv' ? `<button class="a" onclick="restore('${e.id}')">ወደ ሥራ መልስ</button>` : `<button class="a" onclick="edit('${e.id}')">አርም</button>`) + `<button class="a d" onclick="del('${e.id}')">ሰርዝ</button></td></tr>`).join(''); lab($('#edt'));
+}
+$('#edsel').onchange = $('#edq').oninput = renderEd;
 function renderIds() {
   const q = $('#iq').value.trim().toLowerCase(), r = D.filter(e => !q || (e.nameAm + e.nameEn + e.empNo).toLowerCase().includes(q)); $('#icnt').textContent = r.length + ' ሠራተኛ';
-  $('#it').innerHTML = '<tr><th></th><th>ቁጥር</th><th>ስም</th><th>ቅርንጫፍ</th><th>መደብ</th><th>የሚያበቃ</th><th></th></tr>' + r.map(e => `<tr><td><input type="checkbox" class="isel" value="${e.id}"></td><td>${esc(e.empNo)}</td><td>${esc(e.nameAm || e.nameEn)}<br><small>${esc(e.nameEn)}</small></td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${fd(e.expiryDate)}</td><td><button class="a" onclick="showId('${e.id}')">ID</button></td></tr>`).join(''); lab($('#it'));
+  $('#it').innerHTML = '<tr><th></th><th>ቁጥር</th><th>ስም</th><th>ቅርንጫፍ</th><th>መደብ</th><th>የሚያበቃ</th><th></th></tr>' + r.map(e => `<tr><td><input type="checkbox" class="isel" value="${e.id}"></td><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${fd(e.expiryDate)}</td><td><button class="a" onclick="showId('${e.id}')">ID</button></td></tr>`).join(''); lab($('#it'));
 }
 $('#iq').oninput = renderIds; $('#ia').onchange = () => document.querySelectorAll('.isel').forEach(c => c.checked = $('#ia').checked);
-function render() { $('[data-p=reg]').hidden = !['HR_MANAGER', 'HR'].includes(ME.role); renderHome(); renderList(); renderIds(); }
+function render() { $('[data-p=reg]').hidden = !['HR_MANAGER', 'HR'].includes(ME.role); renderHome(); renderList(); renderIds(); renderLv(true); if (!$('#ed').hidden) renderEd(); }
 $('#csv').onclick = () => {
   const r = rfiltered(), cols = ['empNo', 'nameAm', 'nameEn', 'gender', 'dob', 'nationality', 'phone', 'subCity', 'woreda', 'houseNo', 'education', 'field', 'branch', 'category', 'position', 'hireDate'];
   const sal = r.some(e => e.sal), head = cols.concat(sal ? ['base', 'housing', 'transport', 'posAllow', 'gross', 'pension', 'tax', 'net'] : []);
@@ -505,7 +568,7 @@ $('#csv').onclick = () => {
 // ---------- ምዝገባ / ማረም ----------
 const FIELDS = [['nameAm', 'ስም (አማርኛ)'], ['nameEn', 'Name (English) *'], ['gender', 'ፆታ *', 'g'], ['dob', 'የትውልድ ቀን *', 'date'], ['nationality', 'ዜግነት'], ['phone', 'ስልክ'], ['subCity', 'ክ/ከተማ'], ['woreda', 'ወረዳ'], ['houseNo', 'የቤት ቁጥር'], ['education', 'የትምህርት ደረጃ *', 'edu'], ['field', 'የሙያ መስክ'], ['branch', 'ቅርንጫፍ *', 'br'], ['category', 'ምድብ', 'cat'], ['position', 'የሥራ መደብ *', 'pos'], ['hireDate', 'የቅጥር ቀን *', 'date']];
 function edit(id) {
-  const e = D.find(x => x.id === id) || {};
+  const e = ALL.find(x => x.id === id) || {};
   const lists = {g: ['ወንድ', 'ሴት'], edu: Object.keys(S.edu), br: S.branches.map(b => b.n), cat: S.categories};
   $('#rt').textContent = id ? 'መረጃ ማረም' : 'አዲስ ሠራተኛ';
   $('#rf').innerHTML = '<div class="g">' + FIELDS.map(([k, l, t]) => {
@@ -524,7 +587,7 @@ function edit(id) {
     catch (er) { $('#rde').textContent = er.message; }
   });
 }
-$('#add').onclick = () => edit('');
+
 async function del(id) { if (!confirm('ይህ ሠራተኛ ይሰረዝ?')) return; try { await call('del', {id}); toast('ተሰርዟል'); start(); } catch (e) { toast(e.message); } }
 function shrink(file) {
   return new Promise((res, rej) => {
@@ -559,10 +622,10 @@ function cardHTML(e) {
   <div class="qr" data-q="AHRMS|${esc(e.empNo)}|${esc(e.nameEn)}"></div><div class="sgl"></div><div class="sgt">ፊርማ / Signature</div><div class="bn"></div></div>`;
 }
 function qrs(root) { return lib(QR).then(() => root.querySelectorAll('.qr').forEach(q => new QRCode(q, {text: q.dataset.q, width: 128, height: 128, correctLevel: QRCode.CorrectLevel.M}))).catch(() => {}); }
-function showId(id) { const e = D.find(x => x.id === id); $('#idv').innerHTML = `<div class="cards">${cardHTML(e)}</div>`; qrs($('#idv')); $('#idd').dataset.id = id; $('#idd').showModal(); }
+function showId(id) { const e = ALL.find(x => x.id === id); $('#idv').innerHTML = `<div class="cards">${cardHTML(e)}</div>`; qrs($('#idv')); $('#idd').dataset.id = id; $('#idd').showModal(); }
 $('#idc').onclick = () => $('#idd').close();
 function printCards(list) { $('#printArea').innerHTML = list.map(cardHTML).join(''); qrs($('#printArea')).then(() => setTimeout(() => window.print(), 400)); }
-$('#idp').onclick = () => { $('#idd').close(); printCards([D.find(x => x.id === $('#idd').dataset.id)]); };
+$('#idp').onclick = () => { $('#idd').close(); printCards([ALL.find(x => x.id === $('#idd').dataset.id)]); };
 $('#pids').onclick = () => { const ids = [...document.querySelectorAll('.isel:checked')].map(c => c.value); if (!ids.length) return toast('ሠራተኞችን ይምረጡ'); printCards(D.filter(e => ids.includes(e.id))); };
 
 // ---------- Settings ----------
@@ -581,7 +644,7 @@ function buildSettings() {
   if (ME.role !== 'HR_MANAGER') return;
   SC = (S.scale || []).map(r => ({...r})); TB = (S.taxBands || []).map(r => ({...r}));
   const n = (k, l) => `<label>${l}<input id="s_${k}" type="number" value="${S[k]}"></label>`;
-  $('#sf').innerHTML = n('pension', 'ጡረታ %') + n('minAge', 'ዝቅተኛ ዕድሜ') + n('maxAge', 'ከፍተኛ ዕድሜ') + n('idYears', 'የመታወቂያ ቆይታ (ዓመት)') + n('retireAge', 'የጡረታ ዕድሜ') +
+  $('#sf').innerHTML = n('pension', 'ጡረታ %') + n('minAge', 'ዝቅተኛ ዕድሜ') + n('maxAge', 'ከፍተኛ ዕድሜ') + `<label>የሲስተም URL (በኢሜል ለሚላክ)<input id="s_systemUrl" value="${esc(S.systemUrl || '')}"></label>` + n('idYears', 'የመታወቂያ ቆይታ (ዓመት)') + n('retireAge', 'የጡረታ ዕድሜ') +
     `<label>ቅርንጫፎች (ኮድ=ስም)<textarea id="s_br">${S.branches.map(b => b.c + '=' + b.n).join('\n')}</textarea></label>
      <label>ምድቦች (በመስመር)<textarea id="s_cat">${S.categories.join('\n')}</textarea></label>
      <div style="grid-column:1/-1"><h3>የደመወዝ ስኬል (በድርጅቱ ስኬል መሠረት)</h3><div class="bar"><button type="button" class="pri" id="sadd">+ ጨምር</button></div><div class="wrap"><table id="sct"></table></div></div>
@@ -592,7 +655,7 @@ function buildSettings() {
 }
 const kv = t => t.split('\n').map(l => l.split('=')).filter(a => a.length > 1 && a[0].trim());
 $('#ss').onclick = () => spin($('#ss'), async () => {
-  const o = {perYear: 0, maxYears: 0, housing: 0, transport: 0}; ['pension', 'idYears', 'retireAge', 'minAge', 'maxAge'].forEach(k => o[k] = +$('#s_' + k).value || 0); o.tax = 0;
+  const o = {perYear: 0, maxYears: 0, housing: 0, transport: 0}; ['pension', 'idYears', 'retireAge', 'minAge', 'maxAge'].forEach(k => o[k] = +$('#s_' + k).value || 0); o.tax = 0; o.systemUrl = $('#s_systemUrl').value.trim();
   if (o.minAge > o.maxAge) return toast('ዝቅተኛ ዕድሜ ከከፍተኛው ዕድሜ መብለጥ የለበትም');
   o.taxBands = TB.filter(r => String(r.from).trim() !== '').map(r => ({from: +r.from || 0, to: String(r.to).trim() === '' ? '' : +r.to, rate: +r.rate || 0, ded: +r.ded || 0})).sort((a, b) => a.from - b.from);
   o.scale = SC.filter(r => String(r.edu).trim()).map(r => ({edu: String(r.edu).trim(), pos: String(r.pos).trim(), years: +r.years || 0, base: +r.base || 0, housing: +r.housing || 0, transport: +r.transport || 0, posAllow: +r.posAllow || 0}));
@@ -609,7 +672,7 @@ $('#prt').onclick = () => {
   const sum = k => r.reduce((a, e) => a + (e.sal ? e.sal[k] : 0), 0);
   $('#printArea').className = 'rpt';
   $('#printArea').innerHTML = `<h2>${ORG_AM} - የሠራተኞች ሪፖርት</h2><p>ቀን: ${fd(iso)} · ጠቅላላ: ${r.length} ሠራተኛ</p><table><tr><th>#</th><th>ቁጥር</th><th>ስም</th><th>ፆታ</th><th>ዕድሜ</th><th>ቅርንጫፍ</th><th>መደብ</th><th>ትምህርት</th><th>ልምድ</th><th>የቅጥር ቀን</th>${sal ? '<th>መሠረታዊ ደመወዝ</th><th>የቤት አበል</th><th>የትራንስፖርት አበል</th><th>የፖዚሽን አበል</th><th>ጠቅላላ</th><th>ጡረታ</th><th>ታክስ</th><th>የተጣራ</th>' : ''}</tr>` +
-    r.map((e, i) => `<tr><td>${i + 1}</td><td>${esc(e.empNo)}</td><td>${esc(e.nameAm || e.nameEn)} ${e.nameAm ? '/ ' + esc(e.nameEn) : ''}</td><td>${esc(e.gender)}</td><td>${age(e.dob)}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${esc(e.education)}</td><td>${expTxt(e.exp)}</td><td>${fd(e.hireDate)}</td>` + (sal ? `<td>${fmt(e.sal.base)}</td><td>${fmt(e.sal.housing)}</td><td>${fmt(e.sal.transport)}</td><td>${fmt(e.sal.posAllow)}</td><td>${fmt(e.sal.gross)}</td><td>${fmt(e.sal.pension)}</td><td>${fmt(e.sal.tax)}</td><td>${fmt(e.sal.net)}</td>` : '') + '</tr>').join('') +
+    r.map((e, i) => `<tr><td>${i + 1}</td><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.gender)}</td><td>${age(e.dob)}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${esc(e.education)}</td><td>${expTxt(e.exp)}</td><td>${fd(e.hireDate)}</td>` + (sal ? `<td>${fmt(e.sal.base)}</td><td>${fmt(e.sal.housing)}</td><td>${fmt(e.sal.transport)}</td><td>${fmt(e.sal.posAllow)}</td><td>${fmt(e.sal.gross)}</td><td>${fmt(e.sal.pension)}</td><td>${fmt(e.sal.tax)}</td><td>${fmt(e.sal.net)}</td>` : '') + '</tr>').join('') +
     (sal ? `<tr><th colspan="10">ድምር</th><th>${fmt(sum('base'))}</th><th>${fmt(sum('housing'))}</th><th>${fmt(sum('transport'))}</th><th>${fmt(sum('posAllow'))}</th><th>${fmt(sum('gross'))}</th><th>${fmt(sum('pension'))}</th><th>${fmt(sum('tax'))}</th><th>${fmt(sum('net'))}</th></tr>` : '') +
     `</table><div class="sg"><span>አዘጋጅ: ${esc(ME.u)} ፊርማ: ________</span><span>አጽዳቂ: ____________ ፊርማ: ________</span></div>`;
   const st = document.createElement('style'); st.textContent = '@page{size:A4 landscape;margin:10mm}'; document.head.appendChild(st);
@@ -623,30 +686,42 @@ const _pc = printCards; printCards = l => { $('#printArea').className = ''; _pc(
 async function loadAdmin() {
   try {
     const [u, l] = await Promise.all([call('users'), call('logs')]);
-    $('#ut').innerHTML = '<tr><th>ተጠቃሚ</th><th>ሚና</th><th>ቅርንጫፍ</th><th></th></tr>' + u.users.map(x =>
-      `<tr><td>${esc(x.u)}</td><td>${esc(x.role)}</td><td>${esc(x.branch)}</td><td><button class="a" onclick='userForm(${JSON.stringify(x)})'>አርም</button><button class="a d" onclick="delUser('${esc(x.u)}')">ሰርዝ</button></td></tr>`).join('');
+    $('#ut').innerHTML = '<tr><th>UserID</th><th>ሙሉ ስም</th><th>ኢሜል</th><th>ሚና</th><th>ቅርንጫፍ</th></tr>' + u.users.map(x => `<tr><td>${esc(x.u)}</td><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.role)}</td><td>${esc(x.branch)}</td></tr>`).join('');
     $('#lt').innerHTML = '<tr><th>ጊዜ</th><th>ተጠቃሚ</th><th>ድርጊት</th><th>ዝርዝር</th></tr>' + l.logs.map(x => '<tr>' + x.map((c, i) => `<td style="white-space:normal;max-width:480px;word-break:break-word">${esc(i ? c : fd(c.slice(0, 10)) + ' ' + c.slice(11))}</td>`).join('') + '</tr>').join('');
   } catch (e) { toast(e.message); }
 }
 function userForm(x) {
   x = x || {}; const isNew = !x.u;
   $('#df').innerHTML = `<h3>${isNew ? 'አዲስ ተጠቃሚ' : 'ተጠቃሚ ማረም'}</h3><div class="g">
-    <label>የተጠቃሚ ስም<input name="u" value="${esc(x.u || '')}" ${isNew ? '' : 'readonly'}></label>
-    <label>የይለፍ ቃል${isNew ? '' : ' (ባዶ ከተተወ አይቀየርም)'}<input name="p" type="password" autocomplete="new-password"></label>
+    <label>UserID *<input name="u" value="${esc(x.u || '')}" ${isNew ? '' : 'readonly'}></label>
+    <label>ሙሉ ስም *<input name="name" value="${esc(x.name || '')}"></label>
+    <label>ኢሜል *<input name="email" type="email" value="${esc(x.email || '')}"></label>
     <label>ሚና<select name="role">${['HR_MANAGER', 'HR', 'FINANCE', 'BRANCH'].map(r => `<option ${r === x.role ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
-    <label>ቅርንጫፍ (ለBRANCH ብቻ)<select name="branch">${opt(S.branches.map(b => b.n), '—').replace(`<option value="${esc(x.branch || '')}">`, `<option selected value="${esc(x.branch || '')}">`)}</select></label></div>
+    <label>ቅርንጫፍ (ለBRANCH ብቻ)<select name="branch">${opt(S.branches.map(b => b.n), '—').replace(`<option value="${esc(x.branch || '')}">`, `<option selected value="${esc(x.branch || '')}">`)}</select></label>
+    ${isNew ? '' : '<label><span><input type="checkbox" name="reset" value="1" style="width:auto"> የይለፍ ቃል ወደ 1234 መልስ</span></label>'}</div>
+    <p class="note">የመጀመሪያ ይለፍ ቃል 1234 ነው፤ ተጠቃሚው ሲገባ እንዲቀይር ይገደዳል። UserID፣ ይለፍ ቃልና የሲስተም URL በኢሜል ይላካል።</p>
     <div class="bar"><button type="button" class="pri" id="usv"><i class="spin" aria-hidden="true"></i><span>አስገባ</span></button><button type="button" id="ucl">ይቅር</button></div><p class="err" id="de"></p>`;
   $('#dlg').showModal(); $('#ucl').onclick = () => $('#dlg').close();
   $('#usv').onclick = () => spin($('#usv'), async () => {
     const f = new FormData($('#df'));
-    try { await call('saveUser', {u: f.get('u'), p: f.get('p'), role: f.get('role'), branch: f.get('branch')}); $('#dlg').close(); toast('ገብቷል'); loadAdmin(); }
-    catch (e) { $('#de').textContent = e.message; }
+    try {
+      const r = await call('saveUser', {isNew, u: f.get('u'), name: f.get('name'), email: f.get('email'), role: f.get('role'), branch: f.get('branch'), reset: f.get('reset') ? 1 : 0, url: /^https?:/.test(location.href) ? location.href.split('#')[0] : ''});
+      $('#dlg').close(); toast(r.mailed ? 'ገብቷል — ኢሜል ተልኳል' : (r.mailError ? 'ገብቷል፤ ኢሜል አልተላከም' : 'ገብቷል')); loadAdmin(); if (!$('#ed').hidden) renderEd();
+    } catch (e) { $('#de').textContent = e.message; }
   });
 }
 $('#uadd').onclick = () => userForm();
-async function delUser(u) { if (!confirm(u + ' ይሰረዝ?')) return; try { await call('delUser', {u}); toast('ተሰርዟል'); loadAdmin(); } catch (e) { toast(e.message); } }
+async function delUser(u) { if (!confirm(u + ' ይሰረዝ?')) return; try { await call('delUser', {u}); toast('ተሰርዟል'); loadAdmin(); if (!$('#ed').hidden) renderEd(); } catch (e) { toast(e.message); } }
 ['#prt', '#pids'].forEach(id => { const b = $(id), f = b.onclick; b.onclick = () => spin(b, async () => { f(); await new Promise(r => setTimeout(r, 900)); }); });
 setYr();
+function askPwd() { $('#pf').reset(); $('#pe').textContent = ''; if (!$('#pwd').open) $('#pwd').showModal(); }
+$('#psv').onclick = () => spin($('#psv'), async () => {
+  const f = new FormData($('#pf')), p = String(f.get('p1'));
+  try {
+    if (p.length < 6) throw new Error('የይለፍ ቃል ቢያንስ 6 ፊደል ይሁን'); if (p === '1234') throw new Error('አዲስ የይለፍ ቃል ከ1234 የተለየ ይሁን'); if (p !== f.get('p2')) throw new Error('ሁለቱ የይለፍ ቃሎች አይመሳሰሉም');
+    await call('changePwd', {p}); $('#pwd').close(); toast('ገብቷል'); start(); go('home');
+  } catch (e) { $('#pe').textContent = e.message; }
+});
 if (LANG === 'en') setLang('en'); else document.querySelectorAll('.lg,.lg0').forEach(b => b.textContent = 'EN');
 </script>
 </body>
