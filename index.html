@@ -22,11 +22,11 @@ button.pri{background:linear-gradient(135deg,var(--g),#1f7a45);color:#fff;border
 button.ghost{background:#ffffff1f;color:#fff;border-color:#ffffff55}button.ghost:hover{background:#ffffff38}
 button:disabled{opacity:.6;cursor:wait}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 15% 10%,#2a8a52 0,transparent 45%),radial-gradient(circle at 90% 95%,#b8892b66 0,transparent 40%),linear-gradient(160deg,var(--g3),var(--g))}
+.login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 12% 8%,#ffffffcc 0,transparent 42%),radial-gradient(circle at 92% 92%,#1ab770 0,transparent 55%),linear-gradient(160deg,#d6e3f8 0%,#bcd0ee 45%,#1ab770 100%)}
 .box{background:#fff;padding:32px 26px 26px;border-radius:20px;width:min(380px,100%);display:grid;gap:14px;text-align:center;box-shadow:0 20px 60px #0006;animation:up .45s ease both}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
 .box h1{font-size:19px;margin:0;color:var(--g);line-height:1.35}
-.logo{width:112px;height:112px;margin:-70px auto 0;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #fff,0 8px 24px #0004}
+.logo{width:140px;height:140px;margin:-96px auto 0;object-fit:cover;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #fff,0 8px 24px #0004}
 .box input{width:100%;font-size:15px}.box button.pri{width:100%;font-size:16px;padding:11px}
 .pw{position:relative}.pw input{padding-right:46px}.pw button{position:absolute;right:3px;top:3px;min-height:34px;padding:0 10px;border:0;background:none;font-size:18px}
 .err{color:var(--red);margin:0;min-height:1.2em;font-size:13px}
@@ -61,12 +61,6 @@ dialog h3{margin-top:0}
  .flt .bar{grid-template-columns:1fr 1fr}.flt #fq{grid-column:1/-1}
  .bar button{flex:1 1 45%}
  dialog{padding:12px;width:98vw}
- #tb,#tb tbody,#tb tr,#tb td{display:block;min-width:0}#tb tr:first-child{display:none}
- #tb tr{background:#fff;margin:0 0 10px;padding:6px 12px;border-radius:12px;border:1px solid var(--line)}
- #tb td{display:flex;justify-content:space-between;gap:10px;white-space:normal;text-align:right;padding:6px 0;border-bottom:1px dashed var(--line)}
- #tb td:last-child{border:0;justify-content:flex-end;flex-wrap:wrap;gap:4px}
- #tb td::before{content:attr(data-l);color:var(--mut);font-size:12px;text-align:left}
- #tb td:first-child{display:none}#tb.wrap,.wrap:has(#tb){background:none;box-shadow:none}
 }
 /* ===== ID CARD: Visa card size 85.6mm x 54mm ===== */
 .cards{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
@@ -100,11 +94,11 @@ main{padding-bottom:90px}#toast{bottom:84px}
  body:has(#app:not([hidden])) #toast{bottom:calc(var(--nh,58px) + 92px)}
 }
 
-/* ---- Login: ገጹ አይሸብልልም (scroll የሚኖረው መረጃ ሲበዛ በዋናው ገጽ ብቻ) ---- */
+/* ---- Login: ገጹ አይሸብልልም ---- */
 html:has(#login:not([hidden])),body:has(#login:not([hidden])){height:100%;overflow:hidden;overscroll-behavior:none}
 body:has(#login:not([hidden])){padding-bottom:0!important}
-.login{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:16px 16px 84px}
-/* ---- Spinner: ከቀኝ ወደ ግራ (ተቃራኒ ሰዓት አቅጣጫ) ---- */
+.login{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:80px 16px 84px}
+/* ---- Spinner ---- */
 .spin{display:none;width:18px;height:18px;border:3px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:spinL .7s linear infinite}
 @keyframes spinL{to{transform:rotate(-360deg)}}
 button.pri.busy{display:inline-flex;align-items:center;justify-content:center;gap:10px;opacity:.9;cursor:wait}
@@ -120,7 +114,7 @@ button.pri.busy .spin{display:inline-block}
 #cal .gd button.sel2{background:var(--g);color:#fff}#cal .gd button.td{outline:2px solid var(--gold)}
 #cal .bar{margin:10px 0 0;justify-content:space-between}
 
-/* ---- ID card: ከተያያዘው ምስል ጋር ተመሳሳይ (85.6 x 54 mm) ---- */
+/* ---- ID card (85.6 x 54 mm) ---- */
 .card{width:85.6mm;height:54mm;border-radius:1.6mm;overflow:hidden;position:relative;background:#fff;border:.15mm solid #bbb;font-size:1.75mm;line-height:1.2;color:#333;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .card *{box-sizing:border-box}
 .card .hy,.card .hg{position:absolute;left:0;right:0;top:0}
@@ -139,7 +133,7 @@ button.pri.busy .spin{display:inline-block}
 .card .sgl{position:absolute;left:62.7%;top:82.8%;width:32.3%;border-top:.3mm solid #14452a}
 .card .sgt{position:absolute;left:62.7%;top:84.5%;font-size:1.4mm;color:#555}
 .card .qr{position:absolute;left:5.1%;top:68%;width:12mm;height:12mm}.card .qr img,.card .qr canvas{width:12mm!important;height:12mm!important}
-/* ---- ታቦች: ከላይ-ግራ ቁመታዊ ዝርዝር፣ ሲከፈት 2 ሰከንድ ታይቶ ይሸበለላል ---- */
+/* ---- ታቦች ---- */
 #app header>b{flex:1}
 #app nav{position:fixed;top:var(--hh,58px);bottom:auto;left:0;right:auto;width:230px;flex:none;flex-direction:column;justify-content:flex-start;gap:4px;padding:10px;background:linear-gradient(180deg,var(--g3),var(--g));border:0;border-radius:0 0 16px 0;box-shadow:4px 8px 22px #0005;transform:translateX(-110%);transition:transform .3s ease;z-index:25}
 #app nav.open{transform:none}
@@ -172,7 +166,7 @@ th{font-weight:700}
 .wrap table tr:hover td{background:#c9efd3}
 .navtg{display:none}.ic{font-style:normal}
 @media(max-width:900px){.charts{grid-template-columns:1fr}}
-@media(max-width:760px){.g.g3{grid-template-columns:1fr}#tb td{border-left:0;border-right:0;border-top:0}}
+@media(max-width:760px){.g.g3{grid-template-columns:1fr}}
 @media(min-width:761px){
  #app{--nw:232px}#app.mini{--nw:66px}
  #mn{display:none}
@@ -186,13 +180,29 @@ th{font-weight:700}
  #app.mini .navtg{align-self:center}
  #app main{margin:0 0 0 var(--nw);max-width:none;padding:22px 26px 90px;transition:margin .25s ease}
 }
+
+/* ===== ሙሉ ቴብል: ራስጌ ከላይ ተለጥፎ፣ ቴብሉ በራሱ ውስጥ ይሸብልላል (በስልክም ቴብል ሆኖ ይቆያል) ===== */
+.wrap{max-height:72vh;overflow:auto}
+.wrap table{border-collapse:separate;border-spacing:0}
+.wrap th{position:sticky;top:0;z-index:2;box-shadow:0 1px 0 var(--line)}
+.wrap tr:nth-child(even) td{background:#f8fbf9}
+.wrap table tr:hover td{background:#c9efd3}
+#tb{min-width:1900px}
+#tb td:first-child,#tb th:first-child{text-align:center;color:var(--mut);width:44px}
+#edt{min-width:2600px}
+#edt td{padding:6px 8px;white-space:nowrap}
+#edt input,#edt select{min-width:130px;padding:5px 8px;min-height:34px;font-size:13px}
+#edt input.dt{min-width:150px}
+#edt input[type=file]{min-width:190px}
+#edt .dtw{display:block}
 </style>
 </head>
 <body>
 <section id="login" class="login">
   <div class="box">
     <button type="button" class="lg0" id="lang0">EN</button>
-    <img id="logo0" class="logo" width="112" height="112" alt="Awolia" src="data:image/webp;base64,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">
+    <!-- ⚠ ከታች ያለውን src="..." በቀድሞው ፋይልዎ ውስጥ ባለው የlogo0 ምስል src (data:image/webp;base64,...) ይተኩ -->
+    <img id="logo0" class="logo" width="140" height="140" alt="Awolia" src="LOGO_PLACEHOLDER">
     <h1>አወሊያ የሰው ኃይል አስተዳደር</h1>
     <input id="lu" placeholder="የተጠቃሚ ስም" autocomplete="username">
     <div class="pw"><input id="lp" type="password" placeholder="የይለፍ ቃል" autocomplete="current-password"><button type="button" id="eye" aria-label="አሳይ/ደብቅ">👁</button></div>
@@ -208,6 +218,7 @@ th{font-weight:700}
       <button type="button" id="nt" class="navtg" aria-label="Menu">«</button>
       <a data-p="home" class="on"><i class="ic">🏠</i><span class="nl">ዋና ገጽ</span></a>
       <a data-p="reg"><i class="ic">➕</i><span class="nl">የሠራተኛ ምዝገባ</span></a>
+      <a data-p="bulk"><i class="ic">📤</i><span class="nl">በExcel አስገባ</span></a>
       <a data-p="emps"><i class="ic">👥</i><span class="nl">የሠራተኞች ዝርዝር</span></a>
       <a data-p="ids"><i class="ic">🪪</i><span class="nl">የሠራተኛ መታወቂያ</span></a>
       <a data-p="rpt"><i class="ic">📊</i><span class="nl">ሪፖርት</span></a>
@@ -243,13 +254,23 @@ th{font-weight:700}
         <input id="fs1" type="number" placeholder="ደመወዝ ከ"><input id="fs2" type="number" placeholder="እስከ">
       </div></details>
       <div class="bar">
-        
         <span id="cnt"></span>
       </div>
       <div class="wrap"><table id="tb"></table></div>
     </section>
 
     <section id="reg" class="pg" hidden><h3 id="rt">አዲስ ሠራተኛ</h3><form id="rf" onsubmit="return false"></form></section>
+    <section id="bulk" class="pg" hidden>
+      <h3>በExcel ብዙ ሠራተኞችን ማስገባት</h3>
+      <div class="sec"><h4>እርምጃዎች</h4>
+        <ol class="note"><li>«ቴምፕሌት አውርድ» ይጫኑ (ወይም የተሰጠውን ፋይል ይጠቀሙ)፤ ፋይሉን ለመዝጋቢዎች ይላኩ።</li>
+        <li>መዝጋቢዎች ኢንተርኔት ሳይኖር በExcel ውስጥ መረጃውን ይሞላሉ። * ያለባቸው መስኮች ግዴታ ናቸው።</li>
+        <li>ቀን በኢትዮጵያ ዘመን አቆጣጠር <b>ቀን/ወር/ዓመት</b> (ለምሳሌ 15/06/1990) ይጻፋል። የጎርጎሪያን ከሆነ <b>yyyy-mm-dd</b> (1998-02-23) ይጻፉ።</li>
+        <li>ኢንተርኔት ሲኖር ፋይሉን እዚህ ይምረጡ፣ ፍተሻውን ያረጋግጡና «አስገባ» ይጫኑ። የተሳሳቱ ረድፎች አይገቡም፤ ስህተታቸው ይታያል።</li></ol>
+        <div class="bar"><button type="button" id="btpl">📥 Excel ቴምፕሌት አውርድ</button><input type="file" id="bfile" accept=".xlsx,.xls,.csv"><button type="button" class="pri" id="bgo" disabled><i class="spin" aria-hidden="true"></i><span>ትክክለኞቹን አስገባ</span></button><span id="bcnt"></span></div>
+      </div>
+      <div class="wrap"><table id="bt"></table></div>
+    </section>
     <section id="ids" class="pg" hidden>
       <div class="bar"><input id="iq" placeholder="ስም ወይም መታወቂያ ቁጥር ፈልግ"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ia">ሁሉንም ምረጥ</label><button id="pids" class="pri"><i class="spin" aria-hidden="true"></i><span>የተመረጡትን መታወቂያ አትም / PDF</span></button><span id="icnt"></span></div>
       <div class="wrap"><table id="it"></table></div>
@@ -332,21 +353,22 @@ const EN = {
 "የመጨረሻውን HR_MANAGER መቀየር አይቻልም":"Cannot change the last HR_MANAGER","የመጨረሻውን HR_MANAGER መሰረዝ አይቻልም":"Cannot delete the last HR_MANAGER","የይለፍ ቃል ቢያንስ 6 ፊደል ይሁን":"Password must be at least 6 characters",
 "የተጠቃሚ ስም ባዶ ነው":"Username is empty","ሚና ትክክል አይደለም":"Invalid role","ለBRANCH ሚና ቅርንጫፍ ይምረጡ":"Select a branch for the BRANCH role",
 "የሠራተኞች ሪፖርት":"Employee Report","አወሊያ ዕርዳታና ልማት ድርጅት":"Awolia Relief & Development Organization",
-"የሠራተኛ ምዝገባ":"Employee Registration","የሠራተኞች ዝርዝር":"Employees List","የሠራተኛ መታወቂያ":"Employee ID","ሪፖርት":"Report","ዛሬ":"Today","አጽዳ":"Clear","ዝጋ":"Close","ሁሉንም ምረጥ":"Select all","የሚያበቃ":"Expires","የቅጥር ቀን":"Hire date","ማጣሪያውን በሠራተኞች ዝርዝር ገጽ ላይ ያዘጋጁ፤ ሪፖርቱ የተጣራውን ዝርዝር ያሳያል።":"Set the filters on the Employees List page; the report shows the filtered list.",
+"የሠራተኛ ምዝገባ":"Employee Registration","የሠራተኞች ዝርዝር":"Employees List","የሠራተኛ መታወቂያ":"Employee ID","ሪፖርት":"Report","ዛሬ":"Today","አጽዳ":"Clear","ሁሉንም ምረጥ":"Select all","የሚያበቃ":"Expires","የቅጥር ቀን":"Hire date","ማጣሪያውን በሠራተኞች ዝርዝር ገጽ ላይ ያዘጋጁ፤ ሪፖርቱ የተጣራውን ዝርዝር ያሳያል።":"Set the filters on the Employees List page; the report shows the filtered list.",
 "መሠረታዊ ደመወዝ":"Basic salary","የቤት አበል":"House allowance","የትራንስፖርት አበል":"Transport allowance","የፖዚሽን አበል":"Position allowance","የትምህርት ደረጃ":"Education level","የሥራ መደብ":"Position","የሥራ ልምድ (ዓመት)":"Experience (years)","+ ጨምር":"+ Add","የደመወዝ ስኬል (በድርጅቱ ስኬል መሠረት)":"Salary scale (per organization scale)","⚠ ":"⚠ ",
-"የትውልድ ቀን":"Date of birth","የትውልድ ቀን *":"Date of birth *","የትውልድ ቀን ያስገቡ":"Enter date of birth","ዜግነት":"Nationality","ስልክ":"Phone","ክ/ከተማ":"Sub city","ወረዳ":"Woreda","የቤት ቁጥር":"House no.","ምድብ":"Category","የቅጥር ቀን":"Hire date","ጡረታ":"Pension","ታክስ":"Tax","ዝቅተኛ ዕድሜ":"Minimum age","ከፍተኛ ዕድሜ":"Maximum age","የታክስ ደረጃ (የገቢ ግብር)":"Income tax brackets","ከ (ብር)":"From (ETB)","እስከ (ብር)":"To (ETB)","ታክስ %":"Tax %","ተቀናሽ (ብር)":"Deduction (ETB)","የሥራ ልምድ ከ (ዓመት)":"Experience from (yrs)","ዝቅተኛ ዕድሜ ከከፍተኛው ዕድሜ መብለጥ የለበትም":"Minimum age cannot exceed maximum age","እስከ (ዓመት)":"To (yrs)",
+"የትውልድ ቀን *":"Date of birth *","የትውልድ ቀን ያስገቡ":"Enter date of birth","ዝቅተኛ ዕድሜ":"Minimum age","ከፍተኛ ዕድሜ":"Maximum age","የታክስ ደረጃ (የገቢ ግብር)":"Income tax brackets","ከ (ብር)":"From (ETB)","እስከ (ብር)":"To (ETB)","ተቀናሽ (ብር)":"Deduction (ETB)","የሥራ ልምድ ከ (ዓመት)":"Experience from (yrs)","ዝቅተኛ ዕድሜ ከከፍተኛው ዕድሜ መብለጥ የለበትም":"Minimum age cannot exceed maximum age","እስከ (ዓመት)":"To (yrs)",
 "ከፍተኛው ደረጃ \"እስከ\" ባዶ ይሁን። ታክስ = ጠቅላላ ደመወዝ × ታክስ % − ተቀናሽ። ተመኖች ወቅታዊ ሕግን መሠረት አድርገው በHR መረጋገጥ አለባቸው።":"Leave \"To\" empty for the top bracket. Tax = gross salary × tax % − deduction. Rates must be verified by HR against current law.",
-"ለቃቂ":"Leavers","አርም / ሰርዝ":"Edit / Delete","የለቀቀ ሠራተኛ መመዝገቢያ":"Register a leaver","ለቃቂዎች":"Leavers","ሠራተኛ *":"Employee *","የለቀቁበት ቀን *":"Leaving date *","የመልቀቅ ምክንያት *":"Reason for leaving *","ማስታወሻ":"Note","ከተመዘገበ በኋላ ሠራተኛው":"After submitting, the employee should","በሠራተኞች ዝርዝር ውስጥ ይታይ":"Stay visible in the employees list","ከሠራተኞች ዝርዝር ይጥፋ":"Be removed from the employees list","— ምረጥ —":"— Select —","ሁሉም":"All","የለቀቁበት ቀን":"Leaving date","ምክንያት":"Reason","ዝርዝር ውስጥ":"In list","ይታያል":"Visible","ይጠፋል":"Hidden",
+"ለቃቂ":"Leavers","አርም / ሰርዝ":"Edit / Delete","የለቀቀ ሠራተኛ መመዝገቢያ":"Register a leaver","ለቃቂዎች":"Leavers","ሠራተኛ *":"Employee *","የለቀቁበት ቀን *":"Leaving date *","የመልቀቅ ምክንያት *":"Reason for leaving *","ማስታወሻ":"Note","ከተመዘገበ በኋላ ሠራተኛው":"After submitting, the employee should","በሠራተኞች ዝርዝር ውስጥ ይታይ":"Stay visible in the employees list","ከሠራተኞች ዝርዝር ይጥፋ":"Be removed from the employees list","ሁሉም":"All","የለቀቁበት ቀን":"Leaving date","ምክንያት":"Reason","ዝርዝር ውስጥ":"In list","ይታያል":"Visible","ይጠፋል":"Hidden",
 "በሞት":"Death","በሥራ ለውጥ":"Job change","በዕድሜ (ጡረታ)":"Age (retirement)","በራስ ፈቃድ ስንብት":"Resignation","በሥነ ሥርዓት እርምጃ":"Disciplinary dismissal","የውል ጊዜ ማብቃት":"Contract end","ሌላ":"Other","ሠራተኛ፣ ቀንና ምክንያት ይምረጡ":"Select employee, date and reason",
-"ምን ማረም ወይም መሰረዝ ይፈልጋሉ?":"What do you want to edit or delete?","የሠራተኞች ዝርዝር":"Employees List","ተጠቃሚዎች":"Users","ወደ ሥራ መልስ":"Return to work","ወደ ሥራ ይመለስ?":"Return this employee to work?",
+"ምን ማረም ወይም መሰረዝ ይፈልጋሉ?":"What do you want to edit or delete?","ወደ ሥራ መልስ":"Return to work","ወደ ሥራ ይመለስ?":"Return this employee to work?",
 "UserID *":"UserID *","ሙሉ ስም *":"Full name *","ኢሜል *":"Email *","ሙሉ ስም":"Full name","ኢሜል":"Email","የይለፍ ቃል ወደ 1234 መልስ":"Reset password to 1234","የመጀመሪያ ይለፍ ቃል 1234 ነው፤ ተጠቃሚው ሲገባ እንዲቀይር ይገደዳል። UserID፣ ይለፍ ቃልና የሲስተም URL በኢሜል ይላካል።":"The initial password is 1234; the user is forced to change it on first sign-in. UserID, password and the system URL are emailed.",
 "ገብቷል — ኢሜል ተልኳል":"Submitted — email sent","ገብቷል፤ ኢሜል አልተላከም":"Submitted; email was not sent","የይለፍ ቃል ይቀይሩ":"Change your password","ሥራ ከመጀመርዎ በፊት አዲስ የይለፍ ቃል ማስገባት ይጠበቅብዎታል።":"You must set a new password before you start working.","አዲስ የይለፍ ቃል":"New password","አዲሱን ያረጋግጡ":"Confirm new password",
 "አዲስ የይለፍ ቃል ከ1234 የተለየ ይሁን":"New password must differ from 1234","ሁለቱ የይለፍ ቃሎች አይመሳሰሉም":"The two passwords do not match","መጀመሪያ የይለፍ ቃልዎን ይቀይሩ":"Please change your password first","የይለፍ ቃል ቢያንስ 6 ፊደል ይሁን (ከ1234 የተለየ)":"Password must be at least 6 characters (not 1234)","ሙሉ ስም ያስገቡ":"Enter the full name","ኢሜል ትክክል አይደለም":"Invalid email","ይህ UserID አስቀድሞ አለ":"This UserID already exists","የሲስተም URL (በኢሜል ለሚላክ)":"System URL (sent by email)",
 "አስተዳደር":"Administration","መምህር":"Teacher","ጤና ባለሙያ":"Health professional","ጠባቂ":"Guard","ካሸር":"Cashier"
 };
-Object.assign(EN, {"የመጀመሪያ ስም (አማርኛ)":"First name (Amharic)","የአባት ስም (አማርኛ)":"Middle name (Amharic)","የአያት ስም (አማርኛ)":"Last name (Amharic)","የግል መረጃ":"Personal information","አድራሻና ስልክ":"Address & phone","የሥራ መረጃ":"Work information","ፎቶ":"Photo",
+Object.assign(EN, {"የመጀመሪያ ስም (አማርኛ)":"First name (Amharic)","የአባት ስም (አማርኛ)":"Middle name (Amharic)","የአያት ስም (አማርኛ)":"Last name (Amharic)","የግል መረጃ":"Personal information","አድራሻና ስልክ":"Address & phone","የሥራ መረጃ":"Work information",
 "አጠቃላይ መስፈርቶች":"General parameters","የዩዘር ID መነሻ (Prefix)":"User ID prefix","የመታወቂያ ጀርባ መረጃ":"ID card back information","ቅርንጫፎች":"Branches","ምድቦች":"Categories","ኮድ":"Code","የቅርንጫፍ ስም":"Branch name","የምድብ ስም":"Category name","(በራስ-ሰር)":"(automatic)",
-"የዩዘር ID መነሻ ፊደልና ቁጥር ብቻ ይሁን":"User ID prefix must be letters and digits only","የእንግሊዝኛ የመጀመሪያ ስም ያስገቡ":"Enter the English first name","የሲስተም URL (በኢሜል ለሚላክ)":"System URL (sent by email)","የደመወዝ ስኬል (በድርጅቱ ስኬል መሠረት)":"Salary scale (per organization scale)","የታክስ ደረጃ (የገቢ ግብር)":"Income tax brackets"});
+"የዩዘር ID መነሻ ፊደልና ቁጥር ብቻ ይሁን":"User ID prefix must be letters and digits only","የእንግሊዝኛ የመጀመሪያ ስም ያስገቡ":"Enter the English first name",
+"አስቀምጥ":"Save","በExcel አስገባ":"Excel upload","በExcel ብዙ ሠራተኞችን ማስገባት":"Bulk employee upload from Excel","📥 Excel ቴምፕሌት አውርድ":"📥 Download Excel template","ትክክለኞቹን አስገባ":"Upload valid rows","ሁኔታ":"Status","ስህተት":"Error","እርምጃዎች":"Steps","ስም (አማርኛ)":"Name (Amharic)"});
 const RX = [
 [/^ዕድሜ (\d+) ከተፈቀደው (\d+)–(\d+) ውጪ ነው$/, 'Age $1 is outside the allowed range $2–$3'],
 [/^የ(.+) \((.+)\) መታወቂያ (.+) ያበቃል$/, 'ID card of $1 ($2) expires on $3'],
@@ -376,7 +398,7 @@ function setLang(l) {
   setYr(); setFt(); if (ME) { navTitles(); renderHome(); renderList(); renderIds(); renderLv(); if (!$('#ed').hidden) renderEd(); dtShow(); if (!$('#usr').hidden) loadAdmin(); }
 }
 document.querySelectorAll('.lg,.lg0').forEach(b => b.onclick = () => setLang(LANG === 'en' ? 'am' : 'en'));
-// ---------- ፉተር: ወደ ላይ ሲያሸብልሉ ይታያል (ከታች ተለጥፎ)፣ ወደ ታች ሲያሸብልሉ አብሮ ይሄዳል ----------
+// ---------- ፉተር ----------
 { const f = $('#ft'); let ly = scrollY; $('#yr').textContent = new Date().getFullYear();
   addEventListener('scroll', () => { const y = scrollY, dy = y - ly; if (Math.abs(dy) < 4) return; ly = y;
     f.classList.toggle('hide', dy > 0 && y > 60 && innerHeight + y < document.documentElement.scrollHeight - 8); }, {passive: true}); }
@@ -419,7 +441,6 @@ const isoJ = iso => { const [y, m, d] = iso.split('-').map(Number), a = Math.flo
 const jIso = j => new Date((j - 2440588) * 864e5).toISOString().slice(0, 10);
 const etJ = (y, m, d) => 1723856 + 1461 * Math.floor(y / 4) + 365 * (y % 4) + 30 * (m - 1) + d - 1;
 const jEt = j => { const r = (j - 1723856) % 1461, n = r % 365 + 365 * Math.floor(r / 1460); return {y: 4 * Math.floor((j - 1723856) / 1461) + Math.floor(r / 365) - Math.floor(r / 1460), m: Math.floor(n / 30) + 1, d: n % 30 + 1}; };
-// አማ = ኢትዮጵያ ዘመን አቆጣጠር፣ EN = Gregorian
 const fd = iso => { if (!iso) return ''; iso = String(iso).slice(0, 10); if (LANG === 'am') { const e = jEt(isoJ(iso)); return e.d + ' ' + MN_ET[e.m - 1] + ' ' + e.y + ' ዓ.ል'; } const [y, m, d] = iso.split('-'); return +d + ' ' + MN_EN[m - 1] + ' ' + y; };
 const dtShow = () => document.querySelectorAll('.dt').forEach(i => i.value = fd(i.previousElementSibling.value));
 function openCal(inp) {
@@ -535,15 +556,15 @@ function filtered() {
 }
 const SALH = ['መሠረታዊ ደመወዝ', 'የቤት አበል', 'የትራንስፖርት አበል', 'የፖዚሽን አበል'];
 function renderList() {
-  const r = filtered(), canEdit = ['HR_MANAGER', 'HR'].includes(ME.role), sal = D.some(e => e.sal), f = fmt;
+  const r = filtered(), sal = D.some(e => e.sal), f = fmt;
   $('#cnt').textContent = r.length + ' ሠራተኛ';
-  const H1 = ['ቁጥር', 'ስም', 'ፆታ', 'ዕድሜ', 'የትውልድ ቀን', 'ዜግነት', 'ስልክ', 'ክ/ከተማ', 'ወረዳ', 'የቤት ቁጥር', 'ትምህርት', 'የሙያ መስክ', 'ቅርንጫፍ', 'ምድብ', 'መደብ', 'የቅጥር ቀን', 'ልምድ'];
+  const H1 = ['#', 'ቁጥር', 'ስም', 'ፆታ', 'ዕድሜ', 'የትውልድ ቀን', 'ዜግነት', 'ስልክ', 'ክ/ከተማ', 'ወረዳ', 'የቤት ቁጥር', 'ትምህርት', 'የሙያ መስክ', 'ቅርንጫፍ', 'ምድብ', 'መደብ', 'የቅጥር ቀን', 'ልምድ'];
   const H2 = SALH.concat(['ጠቅላላ ደመወዝ', 'ጡረታ', 'ታክስ', 'የተጣራ']);
-  $('#tb').innerHTML = '<tr>' + H1.concat(sal ? H2 : []).map(h => `<th>${h}</th>`).join('') + '</tr>' + r.map(e => '<tr>' +
+  $('#tb').innerHTML = '<tr>' + H1.concat(sal ? H2 : []).map(h => `<th>${h}</th>`).join('') + '</tr>' + r.map((e, i) => '<tr><td>' + (i + 1) + '</td>' +
     [e.empNo, nm(e), e.gender, age(e.dob), fd(e.dob), e.nationality, e.phone, e.subCity, e.woreda, e.houseNo, e.education, e.field, e.branch, e.category, e.position, fd(e.hireDate), expTxt(e.exp)].map(x => `<td>${esc(x)}</td>`).join('') +
     (sal ? (e.sal ? [(e.sal.found ? '' : '⚠ ') + f(e.sal.base), f(e.sal.housing), f(e.sal.transport), f(e.sal.posAllow), f(e.sal.gross), f(e.sal.pension), f(e.sal.tax), f(e.sal.net)].map(x => `<td>${x}</td>`).join('') : '<td></td>'.repeat(8)) : '') +
     '</tr>').join('');
-  lab($('#tb')); renderReport();
+  renderReport();
 }
 document.addEventListener('click', e => { const tr = e.target.closest('.wrap tr'); if (!tr || tr.rowIndex === 0 || e.target.closest('button,input,select,a,label')) return; const t = tr.closest('table'), on = tr.classList.contains('hl'); t.querySelectorAll('tr.hl').forEach(x => x.classList.remove('hl')); if (!on) tr.classList.add('hl'); });
 function rfiltered() {
@@ -556,7 +577,7 @@ function rfiltered() {
 function renderReport() {
   const r = rfiltered(), sal = r.some(e => e.sal); $('#rcnt').textContent = r.length + ' ሠራተኛ';
   $('#rt2').innerHTML = '<tr><th>ቁጥር</th><th>ስም</th><th>ፆታ</th><th>ዕድሜ</th><th>ቅርንጫፍ</th><th>መደብ</th><th>ትምህርት</th><th>ልምድ</th><th>የቅጥር ቀን</th>' + (sal ? SALH.map(h => `<th>${h}</th>`).join('') + '<th>ጠቅላላ</th><th>የተጣራ</th>' : '') + '</tr>' +
-    r.map(e => `<tr><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.gender)}</td><td>${age(e.dob)}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${esc(e.education)}</td><td>${expTxt(e.exp)}</td><td>${fd(e.hireDate)}</td>` + (sal && e.sal ? [e.sal.base, e.sal.housing, e.sal.transport, e.sal.posAllow, e.sal.gross, e.sal.net].map(x => `<td>${fmt(x)}</td>`).join('') : '') + '</tr>').join(''); lab($('#rt2'));
+    r.map(e => `<tr><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.gender)}</td><td>${age(e.dob)}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${esc(e.education)}</td><td>${expTxt(e.exp)}</td><td>${fd(e.hireDate)}</td>` + (sal && e.sal ? [e.sal.base, e.sal.housing, e.sal.transport, e.sal.posAllow, e.sal.gross, e.sal.net].map(x => `<td>${fmt(x)}</td>`).join('') : '') + '</tr>').join('');
 }
 const REASONS = ['በሞት', 'በሥራ ለውጥ', 'በዕድሜ (ጡረታ)', 'በራስ ፈቃድ ስንብት', 'በሥነ ሥርዓት እርምጃ', 'የውል ጊዜ ማብቃት', 'ሌላ'];
 let LVR = '';
@@ -582,28 +603,57 @@ function renderLv(full) {
   $('#lvr').querySelectorAll('.chip').forEach(b => b.onclick = () => { LVR = b.dataset.r; renderLv(); });
   const r = L.filter(e => !LVR || e.leaveReason === LVR);
   $('#lt2').innerHTML = '<tr><th>ቁጥር</th><th>ስም</th><th>ቅርንጫፍ</th><th>መደብ</th><th>የለቀቁበት ቀን</th><th>ምክንያት</th><th>ማስታወሻ</th><th>ዝርዝር ውስጥ</th></tr>' +
-    r.map(e => `<tr><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${fd(e.leaveDate)}</td><td>${esc(e.leaveReason)}</td><td>${esc(e.leaveNote)}</td><td>${e.leaveShow === 'yes' ? 'ይታያል' : 'ይጠፋል'}</td></tr>`).join(''); lab($('#lt2'));
+    r.map(e => `<tr><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${fd(e.leaveDate)}</td><td>${esc(e.leaveReason)}</td><td>${esc(e.leaveNote)}</td><td>${e.leaveShow === 'yes' ? 'ይታያል' : 'ይጠፋል'}</td></tr>`).join('');
 }
 async function restore(id) { if (!confirm('ወደ ሥራ ይመለስ?')) return; try { await call('restore', {id}); toast('ገብቷል'); start(); } catch (e) { toast(e.message); } }
+
+// ---------- አርም / ሰርዝ: ሁሉም መስኮች በቴብሉ ውስጥ የሚስተካከሉ ----------
+const EF = [['nameAm', 'ስም (አማርኛ)', 't'], ['nameEn', 'Name (English)', 't'], ['gender', 'ፆታ', 'g'], ['dob', 'የትውልድ ቀን', 'date'], ['nationality', 'ዜግነት', 't'], ['phone', 'ስልክ', 't'], ['subCity', 'ክ/ከተማ', 't'], ['woreda', 'ወረዳ', 't'], ['houseNo', 'የቤት ቁጥር', 't'], ['education', 'ትምህርት', 'edu'], ['field', 'የሙያ መስክ', 't'], ['branch', 'ቅርንጫፍ', 'br'], ['category', 'ምድብ', 'cat'], ['position', 'መደብ', 'pos'], ['hireDate', 'የቅጥር ቀን', 'date']];
+function edCell(e, [k, , t]) {
+  const v = e[k] || '';
+  if (t === 'date') return `<td><span class="dtw"><input type="hidden" data-k="${k}" value="${esc(v)}"><input class="dt" readonly placeholder="📅" value="${esc(fd(v))}"></span></td>`;
+  const L = {g: ['ወንድ', 'ሴት'], edu: Object.keys(S.edu || {}), br: (S.branches || []).map(b => b.n), cat: S.categories || [], pos: Object.keys(S.pos || {})}[t];
+  if (L) { const a = v && !L.includes(v) ? [...L, v] : L; return `<td><select data-k="${k}"><option value=""></option>${a.map(x => `<option value="${esc(x)}"${x === v ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></td>`; }
+  return `<td><input data-k="${k}" value="${esc(v)}"></td>`;
+}
+function saveRow(id, b) {
+  spin(b, async () => {
+    const tr = b.closest('tr'), d = {id};
+    tr.querySelectorAll('[data-k]').forEach(i => d[i.dataset.k] = i.value.trim());
+    try {
+      const f = tr.querySelector('[data-ph]').files[0]; if (f) d.photoData = await shrink(f);
+      await call('save', d); toast('ገብቷል'); await start();
+    } catch (er) { toast(er.message); }
+  });
+}
 async function renderEd() {
   const k = $('#edsel').value, q = $('#edq').value.trim().toLowerCase();
   if (k === 'usr') {
     try {
       const u = (await call('users')).users.filter(x => !q || (x.u + x.name + x.email).toLowerCase().includes(q)); $('#edcnt').textContent = u.length;
-      $('#edt').innerHTML = '<tr><th>UserID</th><th>ሙሉ ስም</th><th>ኢሜል</th><th>ሚና</th><th>ቅርንጫፍ</th><th></th></tr>' + u.map(x => `<tr><td>${esc(x.u)}</td><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.role)}</td><td>${esc(x.branch)}</td><td><button class="a" onclick='userForm(${JSON.stringify(x).replace(/'/g, '&#39;')})'>አርም</button><button class="a d" onclick="delUser('${esc(x.u)}')">ሰርዝ</button></td></tr>`).join(''); lab($('#edt'));
+      $('#edt').style.minWidth = '640px';
+      $('#edt').innerHTML = '<tr><th>UserID</th><th>ሙሉ ስም</th><th>ኢሜል</th><th>ሚና</th><th>ቅርንጫፍ</th><th></th></tr>' + u.map(x => `<tr><td>${esc(x.u)}</td><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.role)}</td><td>${esc(x.branch)}</td><td><button class="a" onclick='userForm(${JSON.stringify(x).replace(/'/g, '&#39;')})'>አርም</button><button class="a d" onclick="delUser('${esc(x.u)}')">ሰርዝ</button></td></tr>`).join('');
     } catch (e) { toast(e.message); }
     return;
   }
   const L = ALL.filter(e => (k === 'lv') === (e.status === 'left') && (!q || (e.nameAm + e.nameEn + e.empNo).toLowerCase().includes(q))); $('#edcnt').textContent = L.length + ' ሠራተኛ';
-  $('#edt').innerHTML = '<tr><th>ቁጥር</th><th>ስም</th><th>ቅርንጫፍ</th><th>መደብ</th>' + (k === 'lv' ? '<th>ምክንያት</th>' : '') + '<th></th></tr>' + L.map(e => `<tr><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td>` + (k === 'lv' ? `<td>${esc(e.leaveReason)}</td>` : '') + '<td>' + (k === 'lv' ? `<button class="a" onclick="restore('${e.id}')">ወደ ሥራ መልስ</button>` : `<button class="a" onclick="edit('${e.id}')">አርም</button>`) + `<button class="a d" onclick="del('${e.id}')">ሰርዝ</button></td></tr>`).join(''); lab($('#edt'));
+  if (k === 'lv') {
+    $('#edt').style.minWidth = '640px';
+    $('#edt').innerHTML = '<tr><th>ቁጥር</th><th>ስም</th><th>ቅርንጫፍ</th><th>መደብ</th><th>ምክንያት</th><th></th></tr>' + L.map(e => `<tr><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${esc(e.leaveReason)}</td><td><button class="a" onclick="restore('${e.id}')">ወደ ሥራ መልስ</button><button class="a d" onclick="del('${e.id}')">ሰርዝ</button></td></tr>`).join('');
+    return;
+  }
+  $('#edt').style.minWidth = '';
+  $('#edt').innerHTML = '<tr><th>#</th><th>ቁጥር</th>' + EF.map(f => `<th>${f[1]}</th>`).join('') + '<th>ፎቶ</th><th></th></tr>' +
+    L.map((e, i) => `<tr><td>${i + 1}</td><td>${esc(e.empNo)}</td>` + EF.map(f => edCell(e, f)).join('') +
+      `<td><input type="file" accept="image/*" data-ph></td><td><button class="a pri" onclick="saveRow('${e.id}',this)"><i class="spin" aria-hidden="true"></i><span>አስቀምጥ</span></button><button class="a d" onclick="del('${e.id}')">ሰርዝ</button></td></tr>`).join('');
 }
 $('#edsel').onchange = $('#edq').oninput = renderEd;
 function renderIds() {
   const q = $('#iq').value.trim().toLowerCase(), r = D.filter(e => !q || (e.nameAm + e.nameEn + e.empNo).toLowerCase().includes(q)); $('#icnt').textContent = r.length + ' ሠራተኛ';
-  $('#it').innerHTML = '<tr><th></th><th>ቁጥር</th><th>ስም</th><th>ቅርንጫፍ</th><th>መደብ</th><th>የሚያበቃ</th><th></th></tr>' + r.map(e => `<tr><td><input type="checkbox" class="isel" value="${e.id}"></td><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${fd(e.expiryDate)}</td><td><button class="a" onclick="showId('${e.id}')">ID</button></td></tr>`).join(''); lab($('#it'));
+  $('#it').innerHTML = '<tr><th></th><th>ቁጥር</th><th>ስም</th><th>ቅርንጫፍ</th><th>መደብ</th><th>የሚያበቃ</th><th></th></tr>' + r.map(e => `<tr><td><input type="checkbox" class="isel" value="${e.id}"></td><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${fd(e.expiryDate)}</td><td><button class="a" onclick="showId('${e.id}')">ID</button></td></tr>`).join('');
 }
 $('#iq').oninput = renderIds; $('#ia').onchange = () => document.querySelectorAll('.isel').forEach(c => c.checked = $('#ia').checked);
-function render() { $('[data-p=reg]').hidden = !['HR_MANAGER', 'HR'].includes(ME.role); renderHome(); renderList(); renderIds(); renderLv(true); if (!$('#ed').hidden) renderEd(); }
+function render() { $('[data-p=reg]').hidden = $('[data-p=bulk]').hidden = !['HR_MANAGER', 'HR'].includes(ME.role); renderHome(); renderList(); renderIds(); renderLv(true); if (!$('#ed').hidden) renderEd(); }
 $('#csv').onclick = () => {
   const r = rfiltered(), cols = ['empNo', 'name', 'gender', 'dob', 'nationality', 'phone', 'subCity', 'woreda', 'houseNo', 'education', 'field', 'branch', 'category', 'position', 'hireDate'];
   const sal = r.some(e => e.sal), head = cols.concat(sal ? ['base', 'housing', 'transport', 'posAllow', 'gross', 'pension', 'tax', 'net'] : []);
@@ -611,6 +661,76 @@ $('#csv').onclick = () => {
   const csv = '\ufeff' + [head, ...rows].map(x => x.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'employees.csv'; a.click();
 };
+
+
+// ---------- በExcel ብዙ ሠራተኞች ማስገቢያ ----------
+const XL = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+const BC = [['fnAm','የመጀመሪያ ስም (አማርኛ)'],['mnAm','የአባት ስም (አማርኛ)'],['lnAm','የአያት ስም (አማርኛ)'],['fnEn','First Name *'],['mnEn','Middle Name'],['lnEn','Last Name'],['gender','ፆታ *'],['dob','የትውልድ ቀን *'],['nationality','ዜግነት'],['phone','ስልክ'],['subCity','ክ/ከተማ'],['woreda','ወረዳ'],['houseNo','የቤት ቁጥር'],['education','የትምህርት ደረጃ *'],['field','የሙያ መስክ'],['branch','ቅርንጫፍ *'],['category','ምድብ'],['position','የሥራ መደብ *'],['hireDate','የቅጥር ቀን *']];
+const bnorm = x => String(x ?? '').toLowerCase().replace(/[\s*]/g, '');
+let BR2 = [];
+function pdate(v) {
+  if (v === '' || v == null) return '';
+  if (typeof v === 'number') return v > 20000 ? new Date(Math.round((v - 25569) * 864e5)).toISOString().slice(0, 10) : null;
+  const t = String(v).trim(); let m;
+  if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t))) return m[1] + '-' + p2(m[2]) + '-' + p2(m[3]);
+  if ((m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/.exec(t))) { const d = +m[1], mo = +m[2], y = +m[3]; if (mo < 1 || mo > 13 || d < 1 || d > (mo < 13 ? 30 : 6)) return null; return jIso(etJ(y, mo, d)); }
+  return null;
+}
+const pick = (list, v) => list.find(x => bnorm(x) === bnorm(v)) || '';
+function vrow(o) {
+  const er = [], d = {id: ''}; BC.forEach(([k]) => d[k] = String(o[k] ?? '').trim());
+  d.nameAm = [d.fnAm, d.mnAm, d.lnAm].filter(Boolean).join(' '); d.nameEn = [d.fnEn, d.mnEn, d.lnEn].filter(Boolean).join(' ');
+  ['fnAm', 'mnAm', 'lnAm', 'fnEn', 'mnEn', 'lnEn'].forEach(k => delete d[k]);
+  if (!d.nameEn) er.push('First Name');
+  const g = bnorm(d.gender); d.gender = ['ወንድ', 'ወ', 'male', 'm'].includes(g) ? 'ወንድ' : ['ሴት', 'ሴ', 'female', 'f'].includes(g) ? 'ሴት' : ''; if (!d.gender) er.push('ፆታ');
+  const ed = pick(Object.keys(S.edu || {}), d.education); if (ed) d.education = ed; else er.push('የትምህርት ደረጃ');
+  const br = pick((S.branches || []).map(b => b.n), d.branch); if (br) d.branch = br; else er.push('ቅርንጫፍ');
+  if (d.category) { const c = pick(S.categories || [], d.category); if (c) d.category = c; else er.push('ምድብ'); }
+  if (!d.position) er.push('የሥራ መደብ');
+  const dob = pdate(o.dob), hd = pdate(o.hireDate);
+  if (!dob) er.push('የትውልድ ቀን'); else { d.dob = dob; const a = age(dob); if (a < (S.minAge || 0) || a > (S.maxAge || 200)) er.push('ዕድሜ ' + a + ' ከተፈቀደው ውጪ'); }
+  if (!hd) er.push('የቅጥር ቀን'); else d.hireDate = hd;
+  return {d, err: er, done: false};
+}
+function drawBulk() {
+  const ok = BR2.filter(r => !r.err.length && !r.done).length, dn = BR2.filter(r => r.done).length, bad = BR2.filter(r => r.err.length).length;
+  $('#bcnt').textContent = BR2.length ? `ጠቅላላ ${BR2.length} · ✔ ${ok} · ✖ ${bad}` + (dn ? ' · ገብተዋል ' + dn : '') : '';
+  $('#bgo').disabled = !ok;
+  $('#bt').innerHTML = '<tr><th>#</th><th>ሁኔታ</th><th>Name</th><th>ፆታ</th><th>የትውልድ ቀን</th><th>ትምህርት</th><th>ቅርንጫፍ</th><th>መደብ</th><th>የቅጥር ቀን</th><th>ስህተት</th></tr>' +
+    BR2.map((r, i) => `<tr><td>${i + 1}</td><td>${r.done ? '✔ ገብቷል' : r.err.length ? '✖' : '✔'}</td><td>${esc(r.d.nameEn || r.d.nameAm)}</td><td>${esc(r.d.gender)}</td><td>${fd(r.d.dob)}</td><td>${esc(r.d.education)}</td><td>${esc(r.d.branch)}</td><td>${esc(r.d.position)}</td><td>${fd(r.d.hireDate)}</td><td style="color:var(--red);white-space:normal">${esc(r.err.join(', '))}</td></tr>`).join('');
+}
+$('#btpl').onclick = async () => {
+  try {
+    await lib(XL);
+    const wb = XLSX.utils.book_new(), hdr = BC.map(c => c[1]);
+    const ws = XLSX.utils.aoa_to_sheet([hdr]); ws['!cols'] = hdr.map(() => ({wch: 20}));
+    XLSX.utils.book_append_sheet(wb, ws, 'ሠራተኞች');
+    const L = [['ፆታ', 'የትምህርት ደረጃ', 'ቅርንጫፍ', 'ምድብ', 'የሥራ መደብ']], g = ['ወንድ', 'ሴት'], e = Object.keys(S.edu || {}), b = (S.branches || []).map(x => x.n), c = S.categories || [], p = Object.keys(S.pos || {});
+    for (let i = 0; i < Math.max(g.length, e.length, b.length, c.length, p.length); i++) L.push([g[i] || '', e[i] || '', b[i] || '', c[i] || '', p[i] || '']);
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(L), 'Lists');
+    XLSX.writeFile(wb, 'AHRMS_employees_template.xlsx');
+  } catch (er) { toast(er.message); }
+};
+$('#bfile').onchange = async ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  try {
+    await lib(XL);
+    const wb = XLSX.read(await f.arrayBuffer(), {type: 'array'}), ws = wb.Sheets[wb.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(ws, {header: 1, raw: true, defval: ''});
+    const h = (rows[0] || []).map(bnorm), idx = BC.map(([k, l], i) => { const j = h.indexOf(bnorm(l)); return j >= 0 ? j : i; });
+    BR2 = rows.slice(1).filter(r => r.some(x => String(x).trim() !== '')).map(r => { const o = {}; BC.forEach(([k], i) => o[k] = r[idx[i]]); return vrow(o); });
+    drawBulk(); if (!BR2.length) toast('ምንም ረድፍ አልተገኘም');
+  } catch (er) { toast(er.message); }
+};
+$('#bgo').onclick = () => spin($('#bgo'), async () => {
+  let n = 0;
+  for (const r of BR2) {
+    if (r.err.length || r.done) continue;
+    try { await call('save', r.d); r.done = true; n++; } catch (er) { r.err = [er.message]; }
+    $('#bcnt').textContent = 'በመግባት ላይ… ' + n; 
+  }
+  drawBulk(); toast(n + ' ሠራተኛ ገብቷል'); await start();
+});
 
 // ---------- ምዝገባ / ማረም ----------
 const NAMEF = [['fnAm', 'የመጀመሪያ ስም (አማርኛ)'], ['mnAm', 'የአባት ስም (አማርኛ)'], ['lnAm', 'የአያት ስም (አማርኛ)'], ['fnEn', 'First Name *'], ['mnEn', 'Middle Name'], ['lnEn', 'Last Name']];
@@ -659,7 +779,7 @@ function shrink(file) {
   });
 }
 
-// ---------- መታወቂያ (Visa card size: 85.6 x 54 mm) ----------
+// ---------- መታወቂያ (85.6 x 54 mm) ----------
 const ph = e => e.photo ? `https://drive.google.com/thumbnail?id=${e.photo}&sz=w300` : 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 5"><rect width="4" height="5" fill="#ddd"/></svg>');
 const p2 = n => String(n).padStart(2, '0');
 const etN = iso => { if (!iso) return '-'; const e = jEt(isoJ(String(iso).slice(0, 10))); return p2(e.d) + '/' + p2(e.m) + '/' + e.y; };
@@ -691,7 +811,6 @@ $('#idp').onclick = () => { $('#idd').close(); printCards([ALL.find(x => x.id ==
 $('#pids').onclick = () => { const ids = [...document.querySelectorAll('.isel:checked')].map(c => c.value); if (!ids.length) return toast('ሠራተኞችን ይምረጡ'); printCards(D.filter(e => ids.includes(e.id))); };
 
 // ---------- Settings ----------
-const toLines = (o, f) => Object.entries(o).map(f).join('\n');
 let SC = [];
 const SCF = [['edu', 'የትምህርት ደረጃ', 'text'], ['pos', 'የሥራ መደብ', 'text'], ['years', 'የሥራ ልምድ (ዓመት)', 'number'], ['base', 'መሠረታዊ ደመወዝ', 'number'], ['housing', 'የቤት አበል', 'number'], ['transport', 'የትራንስፖርት አበል', 'number'], ['posAllow', 'የፖዚሽን አበል', 'number']];
 function drawSC() {
@@ -730,7 +849,6 @@ function buildSettings() {
   $('#cadd').onclick = () => { CT.push({n: ''}); drawCT(); };
   drawSC(); drawTB(); drawBR(); drawCT();
 }
-const kv = t => t.split('\n').map(l => l.split('=')).filter(a => a.length > 1 && a[0].trim());
 $('#ss').onclick = () => spin($('#ss'), async () => {
   const o = {perYear: 0, maxYears: 0, housing: 0, transport: 0}; ['pension', 'idYears', 'retireAge', 'minAge', 'maxAge'].forEach(k => o[k] = +$('#s_' + k).value || 0); o.tax = 0; o.systemUrl = $('#s_systemUrl').value.trim(); o.userPrefix = $('#s_userPrefix').value.trim(); o.idEmail = $('#s_idEmail').value.trim(); o.idTel = $('#s_idTel').value.trim(); o.idPo = $('#s_idPo').value.trim();
   if (!/^[A-Za-z0-9]{1,10}$/.test(o.userPrefix)) return toast('የዩዘር ID መነሻ ፊደልና ቁጥር ብቻ ይሁን');
@@ -744,7 +862,7 @@ $('#ss').onclick = () => spin($('#ss'), async () => {
   try { await call('saveSettings', o); toast('ገብቷል'); start(); } catch (e) { toast(e.message); }
 });
 
-// ---------- PDF ሪፖርት (የተጣራውን ዝርዝር ያትማል) ----------
+// ---------- PDF ሪፖርት ----------
 $('#prt').onclick = () => {
   const r = rfiltered(), sal = r.some(e => e.sal), t = new Date(), iso = t.toISOString().slice(0, 10);
   const sum = k => r.reduce((a, e) => a + (e.sal ? e.sal[k] : 0), 0);
@@ -757,7 +875,6 @@ $('#prt').onclick = () => {
   window.addEventListener('afterprint', () => { st.remove(); $('#printArea').className = ''; }, {once: true});
   setTimeout(() => window.print(), 300);
 };
-// card printing must reset report layout
 const _pc = printCards; printCards = l => { $('#printArea').className = ''; _pc(l); };
 
 // ---------- ተጠቃሚዎችና የለውጥ ታሪክ ----------
