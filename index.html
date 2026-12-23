@@ -195,6 +195,58 @@ th{font-weight:700}
 #edt input.dt{min-width:150px}
 #edt input[type=file]{min-width:190px}
 #edt .dtw{display:block}
+
+.login{position:relative;overflow:hidden;background:#eef8f0}
+.login::before,.login::after{content:"";position:absolute;width:520px;height:520px;border-radius:43% 57% 60% 40%;background:linear-gradient(135deg,#bfe5c8,#2f8f46);opacity:.55;animation:blob 16s linear infinite}
+.login::before{top:-300px;right:-200px}.login::after{bottom:-340px;left:-220px;animation-direction:reverse}
+@keyframes blob{to{transform:rotate(360deg)}}
+.login .box{position:relative;z-index:1;background:linear-gradient(170deg,#fff 55%,#e9f7ec);border-radius:28px;box-shadow:0 24px 60px #14532d33}
+.login .box input{min-height:50px;border-radius:14px;padding-left:44px;background:#fff no-repeat 14px center/20px}
+#lu{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314532d' stroke-width='1.8'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E")!important}
+#lp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314532d' stroke-width='1.8'%3E%3Crect x='5' y='10' width='14' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 018 0v3'/%3E%3C/svg%3E")!important}
+.login .box button.pri{min-height:50px;border-radius:14px;background:linear-gradient(180deg,#2e8b3d,#135c24);box-shadow:0 8px 18px #14532d40}
+button,.stp button{transition:transform .2s,box-shadow .2s,background .2s}
+button:not(:disabled):hover{transform:translateY(-2px)}button:not(:disabled):active{transform:scale(.95)}
+nav a{transition:transform .2s,background .2s}nav a:hover{transform:translateY(-2px)}nav a:active{transform:scale(.96)}
+input:hover,select:hover{border-color:#2e8b3d}
+.stp{display:flex;margin:0 0 18px}
+.stp button{flex:1;position:relative;border:0;background:none!important;box-shadow:none!important;padding:0;display:grid;justify-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.stp button::before{content:"";position:absolute;top:19px;left:-50%;width:100%;height:3px;background:var(--line);transition:background .4s}
+.stp button:first-child::before{display:none}
+.stp b{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--line);transition:.3s}
+.stp button:hover b{transform:scale(1.12)}
+.stp .on b{background:var(--g);border-color:var(--g);color:#fff;box-shadow:0 0 0 6px #14532d22}
+.stp .done b{background:var(--g2);border-color:var(--g);color:var(--g)}
+.stp .on::before,.stp .done::before{background:var(--g)}
+.stp .on{color:var(--g)}
+#rf .sec{animation:slide .35s ease both}
+@keyframes slide{from{opacity:0;transform:translateX(24px)}}
+.drop{display:grid;gap:8px;padding:16px;border:2px dashed #9cc7a8;border-radius:14px;background:#f5fbf6;transition:.2s}
+.drop:hover,.drop:focus-within{border-color:var(--g);transform:translateY(-3px);box-shadow:0 8px 18px #14532d1f}
+.drop input{width:100%}
+.okk{text-align:center;padding:44px 16px}.okk b{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--g2);color:var(--g);font-size:36px;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}}
+@media(max-width:520px){.stp button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.paper{background:#fff center/88% no-repeat;border:1px solid var(--line);border-radius:8px;padding:24px 18px;max-width:794px;margin:10px 0;line-height:1.7;font-size:14px;overflow-x:auto;white-space:pre-wrap}
+.paper p{margin:0 0 8px}.paper .c{text-align:center}.paper .r{text-align:right}.paper .b{font-weight:700}.paper .li{padding-left:18px;text-indent:-12px}.paper .li::before{content:"• "}
+.paper table{width:100%;border-collapse:collapse;margin:8px 0;white-space:normal}.paper td{border:1px solid #555;padding:3px 6px;vertical-align:top}.paper .f{font-weight:600;border-bottom:1px dotted #555}
+.paper.pdf{border:0;margin:0;padding:0;width:700px;overflow:visible;color:#000}
+.ck{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-height:50vh;overflow:auto;margin:8px 0}.ck input,#call,.lrole{min-height:0}
+#printArea .wm{display:none}
+@media print{#printArea.letter{display:block}#printArea.letter .wm{display:block;position:fixed;top:18%;left:8%;width:84%}#printArea.letter .paper{position:relative;border:0;background:none;padding:0;overflow:visible}}
+@media(max-width:760px){#app nav a{justify-content:flex-start!important;align-items:center;text-align:left!important;gap:8px;padding-left:12px;font-size:13px}}
+#att th,#att td{padding:3px;text-align:center}#att .nmc{position:sticky;left:0;background:#fff;text-align:left;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;z-index:1}
+.am{width:28px;min-height:28px;padding:0;border-radius:6px}.am:disabled{opacity:1;cursor:default}.mP{background:#fff3c4}.mA{background:#fbd5d2}.mL{background:#d6e8fb}.mS{background:#ecdcf7}
+@media print{#printArea.att table{font-size:6pt;width:100%}#printArea.att th,#printArea.att td{padding:1px;border:1px solid #777}}
+.am.m\.{background:transparent}#att .rd{background:#eceff0}.ap{width:36px;min-height:28px;padding:2px;text-align:center}
+#att .act button{white-space:nowrap;min-height:30px;padding:2px 8px}#vd,#rem{max-width:min(560px,94vw)}#vd th{text-align:left}
+.pmx th:first-child{position:sticky;left:0;background:#e3f2e6;color:var(--g);text-align:left;min-width:130px}.pmx td{text-align:center}.pmx input{width:22px;height:22px;min-height:0}
+.pg .bar button:not(.pri),.pg .chip:not(.on),.stp b{background-color:#e6f4e9;border-color:#9cc7a8;color:var(--g)}
+.pg .pmx{width:100%;table-layout:fixed;font-size:12px}.pg .pmx th,.pg .pmx td{padding:6px 2px;white-space:normal;overflow-wrap:anywhere;min-width:0}.pg .pmx th:first-child{width:36%;min-width:0;padding-left:6px}
+#pperm table.pmx{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed}
+#pperm table.pmx tr>*{width:16%!important;min-width:0!important;max-width:none!important;padding:6px 1px!important;white-space:normal!important;position:static}
+#pperm table.pmx tr>*:first-child{width:36%!important;padding-left:6px!important}#pperm table.pmx small{font-size:9px}
 </style>
 </head>
 <body>
@@ -217,13 +269,14 @@ th{font-weight:700}
       <button type="button" id="nt" class="navtg" aria-label="Menu">«</button>
       <a data-p="home" class="on"><i class="ic">🏠</i><span class="nl">ዋና ገጽ</span></a>
       <a data-p="reg"><i class="ic">➕</i><span class="nl">የሠራተኛ ምዝገባ</span></a>
-      <a data-p="bulk"><i class="ic">📤</i><span class="nl">በExcel አስገባ</span></a>
       <a data-p="emps"><i class="ic">👥</i><span class="nl">የሠራተኞች ዝርዝር</span></a>
       <a data-p="ids"><i class="ic">🪪</i><span class="nl">የሠራተኛ መታወቂያ</span></a>
       <a data-p="rpt"><i class="ic">📊</i><span class="nl">ሪፖርት</span></a>
-      <a data-p="lv"><i class="ic">🚪</i><span class="nl">ለቃቂ</span></a>
+      <a data-p="lv"><i class="ic">🚪</i><span class="nl">ከሥራ የተለዩ ሠራተኞች</span></a>
       <a data-p="ed" id="navEd"><i class="ic">✏️</i><span class="nl">አርም / ሰርዝ</span></a>
-      <a data-p="set" id="navSet"><i class="ic">⚙️</i><span class="nl">Settings</span></a>
+      <a data-p="attn"><i class="ic">🗓️</i><span class="nl">የሠራተኛ አቴንዳንስ</span></a>
+      <a data-p="letters"><i class="ic">✉️</i><span class="nl">ደብዳቤዎች</span></a>
+      <a data-p="set" id="navSet"><i class="ic">⚙️</i><span class="nl">ቅንብሮች</span></a>
       <a data-p="usr" id="navUsr"><i class="ic">🔐</i><span class="nl">ተጠቃሚዎችና ታሪክ</span></a>
     </nav>
     <span id="who"></span><button id="lang" class="ghost lg" type="button">EN</button><button id="out" class="ghost">ውጣ</button>
@@ -253,14 +306,21 @@ th{font-weight:700}
         <input id="fs1" type="number" placeholder="ደመወዝ ከ"><input id="fs2" type="number" placeholder="እስከ">
       </div></details>
       <div class="bar">
-        <span id="cnt"></span>
+        <span id="cnt"></span><button type="button" id="rall">ሁሉንም ረድፍ ምረጥ</button><button type="button" id="pcol">🖨 ፕሪንት</button>
       </div>
       <div class="wrap"><table id="tb"></table></div>
     </section>
 
-    <section id="reg" class="pg" hidden><h3 id="rt">አዲስ ሠራተኛ</h3><form id="rf" onsubmit="return false"></form></section>
+    <section id="letters" class="pg" hidden><h3>ደብዳቤዎች</h3><input id="lq" list="lemps" placeholder="የሠራተኛ ስም ወይም ID" style="width:min(420px,100%)"><datalist id="lemps"></datalist>
+<div class="bar" id="ltabs"></div><div class="bar" id="lsub"></div><p class="err" id="lmsg"></p><div id="paper" class="paper" hidden></div>
+<div class="bar" id="lact" hidden><button type="button" class="pri" id="lpr">ፕሪንት</button><button type="button" id="ldl">አውርድ (PDF)</button><button type="button" class="pri" id="lsave">አስቀምጥ</button><button type="button" id="lreset">የመጀመሪያውን መልስ</button></div>
+<div class="bar"><button type="button" id="ledit">ደብዳቤዎችን አርም</button></div></section>
+<section id="attn" class="pg" hidden><h3>የሠራተኛ አቴንዳንስ</h3><div class="bar"><select id="abr"></select><select id="amo"></select><input id="ayr" type="number" style="width:100px" aria-label="ዓ.ም"></div>
+<p class="note">X = የሰራ · P = ፈቃድ · A = የቀረ · L = አርፍዶ የመጣ · S = ሕመም። Part-timer፦ የክፍለጊዜ ብዛት።</p><p id="ast"></p><div class="bar" id="abar"></div><div class="wrap"><table id="att"></table></div></section>
+<dialog id="cols"></dialog><dialog id="vd"></dialog><dialog id="rem"></dialog>
+<section id="reg" class="pg" hidden><h3 id="rt">አዲስ ሠራተኛ</h3><div class="bar"><button type="button" class="pri" onclick="edit('')">አንድ በአንድ</button><button type="button" class="" onclick="go('bulk')">📤 በExcel አስገባ</button></div><form id="rf" onsubmit="return false"></form></section>
     <section id="bulk" class="pg" hidden>
-      <h3>በExcel ብዙ ሠራተኞችን ማስገባት</h3>
+      <div class="bar"><button type="button" class="" onclick="edit('')">አንድ በአንድ</button><button type="button" class="pri" onclick="go('bulk')">📤 በExcel አስገባ</button></div><h3>በExcel ብዙ ሠራተኞችን ማስገባት</h3>
       <div class="sec"><h4>እርምጃዎች</h4>
         <ol class="note"><li>«ቴምፕሌት አውርድ» ይጫኑ (ወይም የተሰጠውን ፋይል ይጠቀሙ)፤ ፋይሉን ለመዝጋቢዎች ይላኩ።</li>
         <li>መዝጋቢዎች ኢንተርኔት ሳይኖር በExcel ውስጥ መረጃውን ይሞላሉ። * ያለባቸው መስኮች ግዴታ ናቸው።</li>
@@ -344,7 +404,7 @@ const EN = {
 "የይለፍ ቃል (ባዶ ከተተወ አይቀየርም)":"Password (leave blank to keep)","ቅርንጫፍ (ለBRANCH ብቻ)":"Branch (BRANCH role only)",
 "መረጃ ማረም":"Edit employee","አዲስ ሠራተኛ":"New employee","ስም (አማርኛ)":"Name (Amharic)","ፆታ *":"Gender *","የትውልድ ቀን":"Date of birth","ዜግነት":"Nationality","ስልክ":"Phone","ክ/ከተማ":"Sub-city","ወረዳ":"Woreda","የቤት ቁጥር":"House no.",
 "የትምህርት ደረጃ *":"Education level *","ቅርንጫፍ *":"Branch *","ምድብ":"Category","የሥራ መደብ *":"Job position *","የቅጥር ቀን *":"Hire date *","ፎቶ":"Photo","— ምረጥ —":"— Select —","አትም / PDF":"Print / PDF","ዝጋ":"Close",
-"ገብቷል":"Submitted","ተሰርዟል":"Deleted","ሠራተኞችን ይምረጡ":"Select employees first","ይህ ሠራተኛ ይሰረዝ?":"Delete this employee?","ፎቶው አልተነበበም":"Could not read the photo","ላይብረሪ አልተጫነም":"Library failed to load",
+"ደብዳቤዎች":"Letters","የደብዳቤ ዓይነት":"Letter type","ቀጣይ":"Next","ተመለስ":"Back","ሰነዶች":"Document","የሠራተኛ ሰነዶች":"Employee Documents","የሕክምና ደብዳቤ":"Medical letter","የዋስትና ደብዳቤ":"Guarantee letter","ምዝገባው ተጠናቋል!":"Registration completed!","ገብቷል":"Submitted","ተሰርዟል":"Deleted","ሠራተኞችን ይምረጡ":"Select employees first","ይህ ሠራተኛ ይሰረዝ?":"Delete this employee?","ፎቶው አልተነበበም":"Could not read the photo","ላይብረሪ አልተጫነም":"Library failed to load",
 "API URL አልተሞላም — በፋይሉ ውስጥ API ላይ የWeb App URL ይለጥፉ":"API URL is not set — paste the Web App URL into API in the file",
 "ከሰርቨር ጋር መገናኘት አልተቻለም። URL ትክክል መሆኑንና Deploy (Who has access: Anyone) መሆኑን ያረጋግጡ።":"Cannot reach the server. Check the URL and that the deployment access is set to Anyone.",
 "የተጠቃሚ ስም ወይም የይለፍ ቃል ትክክል አይደለም":"Incorrect username or password","የተጠቃሚ ስምና የይለፍ ቃል ያስገቡ":"Enter username and password","ብዙ ጊዜ ተሳስተዋል። ከ10 ደቂቃ በኋላ ይሞክሩ":"Too many failed attempts. Try again in 10 minutes",
@@ -382,7 +442,7 @@ const RX = [
 ];
 const en = o => { const k = o.trim(); if (!k) return o; if (EN[k]) return o.replace(k, () => EN[k]);
   for (const [r, t] of RX) { const m = r.exec(k); if (m) return o.replace(k, () => t.replace(/\$(\d)/g, (_, i) => EN[m[i]] || m[i])); } return o; };
-const OR = new WeakMap(), OA = new WeakMap(), SKIP = 'script,style,datalist,footer,.card';
+const OR = new WeakMap(), OA = new WeakMap(), SKIP = 'script,style,datalist,footer,.card,.paper';
 function trText(n) { const p = n.parentElement; if (!p || p.closest(SKIP)) return; if (!OR.has(n)) OR.set(n, n.nodeValue); const v = LANG === 'en' ? en(OR.get(n)) : OR.get(n); if (n.nodeValue !== v) n.nodeValue = v; }
 function trAttrs(e) { for (const a of ['placeholder', 'aria-label']) { if (!e.hasAttribute(a)) continue; const o = OA.get(e) || {}; if (!(a in o)) o[a] = e.getAttribute(a); OA.set(e, o); const v = LANG === 'en' ? en(o[a]) : o[a]; if (e.getAttribute(a) !== v) e.setAttribute(a, v); } }
 function tr(n) { if (n.nodeType === 3) return trText(n); if (n.nodeType !== 1) return; trAttrs(n); const w = document.createTreeWalker(n, 5); let c; while ((c = w.nextNode())) c.nodeType === 3 ? trText(c) : trAttrs(c); }
@@ -394,7 +454,7 @@ function setLang(l) {
   LANG = l; localStorage.setItem('lang', l); document.documentElement.lang = l; tr(document.body);
   document.querySelectorAll('.lg,.lg0').forEach(b => b.textContent = l === 'en' ? 'አማ' : 'EN');
   document.title = l === 'en' ? 'AHRMS - Awolia HR Management' : 'AHRMS - አወሊያ የሰው ኃይል አስተዳደር';
-  setYr(); setFt(); if (ME) { navTitles(); renderHome(); renderList(); renderIds(); renderLv(); if (!$('#ed').hidden) renderEd(); dtShow(); if (!$('#usr').hidden) loadAdmin(); }
+  setYr(); setFt(); if (ME) { if (AT) drawAtt(); navTitles(); renderHome(); renderList(); renderIds(); renderLv(); if (!$('#ed').hidden) renderEd(); dtShow(); if (!$('#usr').hidden) loadAdmin(); }
 }
 document.querySelectorAll('.lg,.lg0').forEach(b => b.onclick = () => setLang(LANG === 'en' ? 'am' : 'en'));
 // ---------- ፉተር ----------
@@ -440,7 +500,7 @@ const isoJ = iso => { const [y, m, d] = iso.split('-').map(Number), a = Math.flo
 const jIso = j => new Date((j - 2440588) * 864e5).toISOString().slice(0, 10);
 const etJ = (y, m, d) => 1723856 + 1461 * Math.floor(y / 4) + 365 * (y % 4) + 30 * (m - 1) + d - 1;
 const jEt = j => { const r = (j - 1723856) % 1461, n = r % 365 + 365 * Math.floor(r / 1460); return {y: 4 * Math.floor((j - 1723856) / 1461) + Math.floor(r / 365) - Math.floor(r / 1460), m: Math.floor(n / 30) + 1, d: n % 30 + 1}; };
-const fd = iso => { if (!iso) return ''; iso = String(iso).slice(0, 10); if (LANG === 'am') { const e = jEt(isoJ(iso)); return e.d + ' ' + MN_ET[e.m - 1] + ' ' + e.y + ' ዓ.ል'; } const [y, m, d] = iso.split('-'); return +d + ' ' + MN_EN[m - 1] + ' ' + y; };
+const fd = iso => { if (!iso) return ''; iso = String(iso).slice(0, 10); { const e = jEt(isoJ(iso)); return e.d + ' ' + MN_ET[e.m - 1] + ' ' + e.y + ' ዓ.ል'; } const [y, m, d] = iso.split('-'); return +d + ' ' + MN_EN[m - 1] + ' ' + y; };
 const dtShow = () => document.querySelectorAll('.dt').forEach(i => i.value = fd(i.previousElementSibling.value));
 function openCal(inp) {
   const hid = inp.previousElementSibling, et = LANG === 'am', tIso = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
@@ -479,7 +539,7 @@ $('#lb').onclick = async () => {
 $('#eye').onclick = () => { const p = $('#lp'); p.type = p.type === 'password' ? 'text' : 'password'; };
 $('#lp').onkeydown = e => { if (e.key === 'Enter') $('#lb').click(); };
 $('#out').onclick = logout;
-function go(p) { document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.dataset.p === p)); document.querySelectorAll('.pg').forEach(x => x.hidden = x.id !== p); if (p === 'usr') loadAdmin(); if (p === 'ed') renderEd(); if (p === 'lv') renderLv(true); const na = document.querySelector('nav a[data-p="' + p + '"]'); $('#cur').textContent = na ? (na.querySelector('.nl') || na).textContent : ''; scrollTo(0, 0); navOpen(false); }
+function go(p) { document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.dataset.p === (p === 'bulk' ? 'reg' : p))); if (p === 'attn') openAtt(); if (p === 'letters') { editing = false; openLetters(); } document.querySelectorAll('.pg').forEach(x => x.hidden = x.id !== p); if (p === 'usr') loadAdmin(); if (p === 'ed') renderEd(); if (p === 'lv') renderLv(true); const na = document.querySelector('nav a[data-p="' + p + '"]'); $('#cur').textContent = na ? (na.querySelector('.nl') || na).textContent : ''; scrollTo(0, 0); navOpen(false); }
 document.querySelectorAll('nav a').forEach(a => a.onclick = () => { if (innerWidth > 760) miniNav(true); a.dataset.p === 'reg' ? edit('') : go(a.dataset.p); });
 async function spin(b, fn) { b.disabled = true; b.classList.add('busy'); try { await fn(); } finally { b.disabled = false; b.classList.remove('busy'); } }
 
@@ -527,6 +587,19 @@ function renderHome() {
     if (e.expiryDate && (new Date(e.expiryDate) - now) / 864e5 <= 60) al.push(`የ${esc(nm(e))} (${esc(e.empNo)}) መታወቂያ ${fd(e.expiryDate)} ያበቃል`);
     if (e.dob && age(e.dob) >= S.retireAge - 2) al.push(`${esc(nm(e))} ለጡረታ ተቃርበዋል (ዕድሜ ${age(e.dob)})`);
   });
+  if (ME.role === 'HR_MANAGER') {
+    D.forEach(e => {
+      if (!e.hireDate || e.empType === 'Part-timer') return;
+      const a = new Date(e.hireDate); while (a <= now || a.getFullYear() <= +e.hireDate.slice(0, 4)) a.setFullYear(a.getFullYear() + 1);
+      if ((a - now) / 864e5 <= 60) al.push(`የ${esc(nm(e))} (${esc(e.empNo)}) የዓመት እረፍት ጊዜ ${fd(a.toISOString().slice(0, 10))} ያበቃል`);
+    });
+    const due = al.filter(x => /መታወቂያ|እረፍት/.test(x)), last = +localStorage.getItem('remAt') || 0;
+    if (due.length && now - last >= 10 * 864e5) {
+      localStorage.setItem('remAt', now);
+      $('#rem').innerHTML = `<h3>⏰ ማስታወሻ</h3>${due.map(x => `<div class="al">${x}</div>`).join('')}<button type="button" class="pri" onclick="this.closest('dialog').close()">እሺ</button>`;
+      $('#rem').showModal();
+    }
+  }
   $('#alerts').innerHTML = al.map(a => `<div class="al">${a}</div>`).join('') || '<p class="note">ምንም ማስጠንቀቂያ የለም።</p>';
 }
 
@@ -559,13 +632,13 @@ function renderList() {
   $('#cnt').textContent = r.length + ' ሠራተኛ';
   const H1 = ['#', 'ቁጥር', 'ስም', 'ፆታ', 'ዕድሜ', 'የትውልድ ቀን', 'ዜግነት', 'ስልክ', 'ክ/ከተማ', 'ወረዳ', 'የቤት ቁጥር', 'ትምህርት', 'የሙያ መስክ', 'ቅርንጫፍ', 'ምድብ', 'መደብ', 'የቅጥር ቀን', 'ልምድ'];
   const H2 = SALH.concat(['ጠቅላላ ደመወዝ', 'ጡረታ', 'ታክስ', 'የተጣራ']);
-  $('#tb').innerHTML = '<tr>' + H1.concat(sal ? H2 : []).map(h => `<th>${h}</th>`).join('') + '</tr>' + r.map((e, i) => '<tr><td>' + (i + 1) + '</td>' +
+  $('#tb').innerHTML = '<tr>' + H1.concat(sal ? H2 : []).map(h => `<th>${h}</th>`).join('') + (canView() ? '<th class="noc">ዝርዝር</th>' : '') + '</tr>' + r.map((e, i) => '<tr><td>' + (i + 1) + '</td>' +
     [e.empNo, nm(e), e.gender, age(e.dob), fd(e.dob), e.nationality, e.phone, e.subCity, e.woreda, e.houseNo, e.education, e.field, e.branch, e.category, e.position, fd(e.hireDate), expTxt(e.exp)].map(x => `<td>${esc(x)}</td>`).join('') +
-    (sal ? (e.sal ? [(e.sal.found ? '' : '⚠ ') + f(e.sal.base), f(e.sal.housing), f(e.sal.transport), f(e.sal.posAllow), f(e.sal.gross), f(e.sal.pension), f(e.sal.tax), f(e.sal.net)].map(x => `<td>${x}</td>`).join('') : '<td></td>'.repeat(8)) : '') +
+    (sal ? (e.sal ? [(e.sal.found ? '' : '⚠ ') + f(e.sal.base), f(e.sal.housing), f(e.sal.transport), f(e.sal.posAllow), f(e.sal.gross), f(e.sal.pension), f(e.sal.tax), f(e.sal.net)].map(x => `<td>${x}</td>`).join('') : '<td></td>'.repeat(8)) : '') + (canView() ? `<td><button type="button" class="vw" data-v="${esc(e.id)}">ይመልከቱ</button></td>` : '') +
     '</tr>').join('');
   renderReport();
 }
-document.addEventListener('click', e => { const tr = e.target.closest('.wrap tr'); if (!tr || tr.rowIndex === 0 || e.target.closest('button,input,select,a,label')) return; const t = tr.closest('table'), on = tr.classList.contains('hl'); t.querySelectorAll('tr.hl').forEach(x => x.classList.remove('hl')); if (!on) tr.classList.add('hl'); });
+document.addEventListener('click', e => { const tr = e.target.closest('.wrap tr'); if (!tr || tr.rowIndex === 0 || e.target.closest('button,input,select,a,label')) return; const t = tr.closest('table'), on = tr.classList.contains('hl'); tr.classList.toggle('hl', !on); });
 function rfiltered() {
   const v = id => $(id).value.trim(), n = id => v(id) === '' ? null : +v(id);
   return D.filter(e => { const yr = Math.floor((e.exp || 0) / 12);
@@ -578,13 +651,15 @@ function renderReport() {
   $('#rt2').innerHTML = '<tr><th>ቁጥር</th><th>ስም</th><th>ፆታ</th><th>ዕድሜ</th><th>ቅርንጫፍ</th><th>መደብ</th><th>ትምህርት</th><th>ልምድ</th><th>የቅጥር ቀን</th>' + (sal ? SALH.map(h => `<th>${h}</th>`).join('') + '<th>ጠቅላላ</th><th>የተጣራ</th>' : '') + '</tr>' +
     r.map(e => `<tr><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.gender)}</td><td>${age(e.dob)}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${esc(e.education)}</td><td>${expTxt(e.exp)}</td><td>${fd(e.hireDate)}</td>` + (sal && e.sal ? [e.sal.base, e.sal.housing, e.sal.transport, e.sal.posAllow, e.sal.gross, e.sal.net].map(x => `<td>${fmt(x)}</td>`).join('') : '') + '</tr>').join('');
 }
-const REASONS = ['በሞት', 'በሥራ ለውጥ', 'በዕድሜ (ጡረታ)', 'በራስ ፈቃድ ስንብት', 'በሥነ ሥርዓት እርምጃ', 'የውል ጊዜ ማብቃት', 'ሌላ'];
+const RL = {'በሥራ ለውጥ': 'በፈቃዳቸው የለቀቁ', 'በራስ ፈቃድ ስንብት': 'በፈቃዳቸው የለቀቁ', 'በሥነ ሥርዓት እርምጃ': 'ከሥራ የተሰናበቱ', 'በሞት': 'በሞት የተለዩ', 'በዕድሜ (ጡረታ)': 'በጡረታ የተገለሉ'};
+const rl = r => RL[r] || r;
+const REASONS = ['በሞት', 'በሥራ ለውጥ', 'በዕድሜ (ጡረታ)', 'በሥነ ሥርዓት እርምጃ', 'የውል ጊዜ ማብቃት', 'ሌላ'];
 let LVR = '';
 function lvForm() {
   const act = ALL.filter(e => e.status !== 'left');
   $('#lf').innerHTML = `<div class="g"><label>ሠራተኛ *<select name="id"><option value="">— ምረጥ —</option>${act.map(e => `<option value="${e.id}">${esc(e.empNo)} — ${esc(nm(e))}</option>`).join('')}</select></label>
   <label>የለቀቁበት ቀን *<span class="dtw"><input type="hidden" name="leaveDate"><input class="dt" readonly placeholder="📅"></span></label>
-  <label>የመልቀቅ ምክንያት *<select name="reason"><option value="">— ምረጥ —</option>${REASONS.map(r => `<option value="${r}">${r}</option>`).join('')}</select></label>
+  <label>የመልቀቅ ምክንያት *<select name="reason"><option value="">— ምረጥ —</option>${REASONS.map(r => `<option value="${r}">${rl(r)}</option>`).join('')}</select></label>
   <label>ማስታወሻ<input name="note"></label>
   <label>ከተመዘገበ በኋላ ሠራተኛው<select name="show"><option value="yes">በሠራተኞች ዝርዝር ውስጥ ይታይ</option><option value="no">ከሠራተኞች ዝርዝር ይጥፋ</option></select></label></div>
   <div class="bar"><button type="button" class="pri" id="lsv"><i class="spin" aria-hidden="true"></i><span>አስገባ</span></button></div><p class="err" id="lve"></p>`;
@@ -597,12 +672,12 @@ function lvForm() {
 function renderLv(full) {
   if (full) lvForm();
   else document.querySelectorAll('#lf select[name=id] option[value]:not([value=""])').forEach(o => { const e = ALL.find(x => x.id === o.value); if (e) o.textContent = e.empNo + ' — ' + nm(e); });
-  const L = ALL.filter(e => e.status === 'left'), cnt = r => L.filter(e => e.leaveReason === r).length;
-  $('#lvr').innerHTML = ['', ...REASONS].map(r => `<button type="button" class="chip${r === LVR ? ' on' : ''}" data-r="${esc(r)}">${r || 'ሁሉም'} (${r ? cnt(r) : L.length})</button>`).join('');
+  const L = ALL.filter(e => e.status === 'left'), cnt = r => L.filter(e => rl(e.leaveReason) === rl(r)).length;
+  $('#lvr').innerHTML = ['', ...REASONS].map(r => `<button type="button" class="chip${r === LVR ? ' on' : ''}" data-r="${esc(r)}">${r ? rl(r) : 'ሁሉም'} (${r ? cnt(r) : L.length})</button>`).join('');
   $('#lvr').querySelectorAll('.chip').forEach(b => b.onclick = () => { LVR = b.dataset.r; renderLv(); });
-  const r = L.filter(e => !LVR || e.leaveReason === LVR);
+  const r = L.filter(e => !LVR || rl(e.leaveReason) === rl(LVR));
   $('#lt2').innerHTML = '<tr><th>ቁጥር</th><th>ስም</th><th>ቅርንጫፍ</th><th>መደብ</th><th>የለቀቁበት ቀን</th><th>ምክንያት</th><th>ማስታወሻ</th><th>ዝርዝር ውስጥ</th></tr>' +
-    r.map(e => `<tr><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${fd(e.leaveDate)}</td><td>${esc(e.leaveReason)}</td><td>${esc(e.leaveNote)}</td><td>${e.leaveShow === 'yes' ? 'ይታያል' : 'ይጠፋል'}</td></tr>`).join('');
+    r.map(e => `<tr><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${fd(e.leaveDate)}</td><td>${esc(rl(e.leaveReason))}</td><td>${esc(e.leaveNote)}</td><td>${e.leaveShow === 'yes' ? 'ይታያል' : 'ይጠፋል'}</td></tr>`).join('');
 }
 async function restore(id) { if (!confirm('ወደ ሥራ ይመለስ?')) return; try { await call('restore', {id}); toast('ገብቷል'); start(); } catch (e) { toast(e.message); } }
 
@@ -638,7 +713,7 @@ async function renderEd() {
   const L = ALL.filter(e => (k === 'lv') === (e.status === 'left') && (!q || (e.nameAm + e.nameEn + e.empNo).toLowerCase().includes(q))); $('#edcnt').textContent = L.length + ' ሠራተኛ';
   if (k === 'lv') {
     $('#edt').style.minWidth = '640px';
-    $('#edt').innerHTML = '<tr><th>ቁጥር</th><th>ስም</th><th>ቅርንጫፍ</th><th>መደብ</th><th>ምክንያት</th><th></th></tr>' + L.map(e => `<tr><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${esc(e.leaveReason)}</td><td><button class="a" onclick="restore('${e.id}')">ወደ ሥራ መልስ</button><button class="a d" onclick="del('${e.id}')">ሰርዝ</button></td></tr>`).join('');
+    $('#edt').innerHTML = '<tr><th>ቁጥር</th><th>ስም</th><th>ቅርንጫፍ</th><th>መደብ</th><th>ምክንያት</th><th></th></tr>' + L.map(e => `<tr><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${esc(rl(e.leaveReason))}</td><td><button class="a" onclick="restore('${e.id}')">ወደ ሥራ መልስ</button><button class="a d" onclick="del('${e.id}')">ሰርዝ</button></td></tr>`).join('');
     return;
   }
   $('#edt').style.minWidth = '';
@@ -652,7 +727,7 @@ function renderIds() {
   $('#it').innerHTML = '<tr><th></th><th>ቁጥር</th><th>ስም</th><th>ቅርንጫፍ</th><th>መደብ</th><th>የሚያበቃ</th><th></th></tr>' + r.map(e => `<tr><td><input type="checkbox" class="isel" value="${e.id}"></td><td>${esc(e.empNo)}</td><td>${esc(nm(e))}</td><td>${esc(e.branch)}</td><td>${esc(e.position)}</td><td>${fd(e.expiryDate)}</td><td><button class="a" onclick="showId('${e.id}')">ID</button></td></tr>`).join('');
 }
 $('#iq').oninput = renderIds; $('#ia').onchange = () => document.querySelectorAll('.isel').forEach(c => c.checked = $('#ia').checked);
-function render() { $('[data-p=reg]').hidden = $('[data-p=bulk]').hidden = !['HR_MANAGER', 'HR'].includes(ME.role); renderHome(); renderList(); renderIds(); renderLv(true); if (!$('#ed').hidden) renderEd(); }
+function render() { $('[data-p=reg]').hidden = !['HR_MANAGER', 'HR'].includes(ME.role); renderHome(); renderList(); renderIds(); renderLv(true); if (!$('#ed').hidden) renderEd(); applyPerm(); }
 $('#csv').onclick = () => {
   const r = rfiltered(), cols = ['empNo', 'name', 'gender', 'dob', 'nationality', 'phone', 'subCity', 'woreda', 'houseNo', 'education', 'field', 'branch', 'category', 'position', 'hireDate'];
   const sal = r.some(e => e.sal), head = cols.concat(sal ? ['base', 'housing', 'transport', 'posAllow', 'gross', 'pension', 'tax', 'net'] : []);
@@ -664,7 +739,7 @@ $('#csv').onclick = () => {
 
 // ---------- በExcel ብዙ ሠራተኞች ማስገቢያ ----------
 const XL = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
-const BC = [['fnAm','የመጀመሪያ ስም (አማርኛ)'],['mnAm','የአባት ስም (አማርኛ)'],['lnAm','የአያት ስም (አማርኛ)'],['fnEn','First Name *'],['mnEn','Middle Name'],['lnEn','Last Name'],['gender','ፆታ *'],['dob','የትውልድ ቀን *'],['nationality','ዜግነት'],['phone','ስልክ'],['subCity','ክ/ከተማ'],['woreda','ወረዳ'],['houseNo','የቤት ቁጥር'],['education','የትምህርት ደረጃ *'],['field','የሙያ መስክ'],['branch','ቅርንጫፍ *'],['category','ምድብ'],['position','የሥራ መደብ *'],['hireDate','የቅጥር ቀን *']];
+const BC = [['fnAm','የመጀመሪያ ስም (አማርኛ)'],['mnAm','የአባት ስም (አማርኛ)'],['lnAm','የአያት ስም (አማርኛ)'],['fnEn','First Name *'],['mnEn','Middle Name'],['lnEn','Last Name'],['gender','ፆታ *'],['dob','የትውልድ ቀን *'],['nationality','ዜግነት'],['phone','ስልክ'],['subCity','ክ/ከተማ'],['woreda','ወረዳ'],['houseNo','የቤት ቁጥር'],['education','የትምህርት ደረጃ *'],['field','የሙያ መስክ'],['branch','ቅርንጫፍ *'],['category','ምድብ'],['position','የሥራ መደብ *'],['hireDate','የቅጥር ቀን *'],['empType','የቅጥር ሁኔታ *'],['ptLevel','የ Part-timer ደረጃ']];
 const bnorm = x => String(x ?? '').toLowerCase().replace(/[\s*]/g, '');
 let BR2 = [];
 function pdate(v) {
@@ -686,6 +761,8 @@ function vrow(o) {
   const br = pick((S.branches || []).map(b => b.n), d.branch); if (br) d.branch = br; else er.push('ቅርንጫፍ');
   if (d.category) { const c = pick(S.categories || [], d.category); if (c) d.category = c; else er.push('ምድብ'); }
   if (!d.position) er.push('የሥራ መደብ');
+  d.empType = pick(ETYPE, d.empType); if (!d.empType) er.push('የቅጥር ሁኔታ');
+  d.ptLevel = d.empType === 'Part-timer' ? pick(LEVELS, d.ptLevel) : ''; if (d.empType === 'Part-timer' && !d.ptLevel) er.push('የ Part-timer ደረጃ');
   const dob = pdate(o.dob), hd = pdate(o.hireDate);
   if (!dob) er.push('የትውልድ ቀን'); else { d.dob = dob; const a = age(dob); if (a < (S.minAge || 0) || a > (S.maxAge || 200)) er.push('ዕድሜ ' + a + ' ከተፈቀደው ውጪ'); }
   if (!hd) er.push('የቅጥር ቀን'); else d.hireDate = hd;
@@ -704,8 +781,8 @@ $('#btpl').onclick = async () => {
     const wb = XLSX.utils.book_new(), hdr = BC.map(c => c[1]);
     const ws = XLSX.utils.aoa_to_sheet([hdr]); ws['!cols'] = hdr.map(() => ({wch: 20}));
     XLSX.utils.book_append_sheet(wb, ws, 'ሠራተኞች');
-    const L = [['ፆታ', 'የትምህርት ደረጃ', 'ቅርንጫፍ', 'ምድብ', 'የሥራ መደብ']], g = ['ወንድ', 'ሴት'], e = Object.keys(S.edu || {}), b = (S.branches || []).map(x => x.n), c = S.categories || [], p = Object.keys(S.pos || {});
-    for (let i = 0; i < Math.max(g.length, e.length, b.length, c.length, p.length); i++) L.push([g[i] || '', e[i] || '', b[i] || '', c[i] || '', p[i] || '']);
+    const L = [['ፆታ', 'የትምህርት ደረጃ', 'ቅርንጫፍ', 'ምድብ', 'የሥራ መደብ', 'የቅጥር ሁኔታ', 'Part-timer ደረጃ']], g = ['ወንድ', 'ሴት'], e = Object.keys(S.edu || {}), b = (S.branches || []).map(x => x.n), c = S.categories || [], p = Object.keys(S.pos || {});
+    for (let i = 0; i < Math.max(g.length, e.length, b.length, c.length, p.length, 5); i++) L.push([g[i] || '', e[i] || '', b[i] || '', c[i] || '', p[i] || '', ETYPE[i] || '', LEVELS[i] || '']);
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(L), 'Lists');
     XLSX.writeFile(wb, 'AHRMS_employees_template.xlsx');
   } catch (er) { toast(er.message); }
@@ -735,12 +812,15 @@ $('#bgo').onclick = () => spin($('#bgo'), async () => {
 const NAMEF = [['fnAm', 'የመጀመሪያ ስም (አማርኛ)'], ['mnAm', 'የአባት ስም (አማርኛ)'], ['lnAm', 'የአያት ስም (አማርኛ)'], ['fnEn', 'First Name *'], ['mnEn', 'Middle Name'], ['lnEn', 'Last Name']];
 const PERS = [['gender', 'ፆታ *', 'g'], ['dob', 'የትውልድ ቀን *', 'date'], ['nationality', 'ዜግነት']];
 const ADDR = [['phone', 'ስልክ'], ['subCity', 'ክ/ከተማ'], ['woreda', 'ወረዳ'], ['houseNo', 'የቤት ቁጥር']];
-const WORK = [['education', 'የትምህርት ደረጃ *', 'edu'], ['field', 'የሙያ መስክ'], ['branch', 'ቅርንጫፍ *', 'br'], ['category', 'ምድብ', 'cat'], ['position', 'የሥራ መደብ *', 'pos'], ['hireDate', 'የቅጥር ቀን *', 'date']];
+const ETYPE = ['Permanent', 'Contract', 'Probationary period', 'Part-timer'], LEVELS = ['High school', 'College', 'Primary', 'KG', 'Main office'];
+const WORK = [['empType', 'የቅጥር ሁኔታ *', 'et'], ['ptLevel', 'የ Part-timer ደረጃ', 'lvl'], ['education', 'የትምህርት ደረጃ *', 'edu'], ['field', 'የሙያ መስክ'], ['branch', 'ቅርንጫፍ *', 'br'], ['category', 'ምድብ', 'cat'], ['position', 'የሥራ መደብ *', 'pos'], ['hireDate', 'የቅጥር ቀን *', 'date']];
 const NP = NAMEF.map(f => f[0]);
+const DOCS = [['docEmp', 'የሠራተኛ ሰነዶች', 'Employee', true], ['docMed', 'የሕክምና ደብዳቤ', 'Medical'], ['docGua', 'የዋስትና ደብዳቤ', 'Guarantee']];
+const readDoc = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res({name: f.name, data: r.result}); r.onerror = () => rej(new Error('ፋይሉ አልተነበበም')); r.readAsDataURL(f); });
 const splitN = n => { const p = String(n || '').trim().split(/\s+/).filter(Boolean); return [p[0] || '', p[1] || '', p.slice(2).join(' ')]; };
 function edit(id) {
   const e = ALL.find(x => x.id === id) || {};
-  const lists = {g: ['ወንድ', 'ሴት'], edu: Object.keys(S.edu), br: S.branches.map(b => b.n), cat: S.categories};
+  const lists = {g: ['ወንድ', 'ሴት'], edu: Object.keys(S.edu), br: S.branches.map(b => b.n), cat: S.categories, et: ETYPE, lvl: LEVELS};
   const [a1, a2, a3] = splitN(e.nameAm), [b1, b2, b3] = splitN(e.nameEn), pv = {fnAm: a1, mnAm: a2, lnAm: a3, fnEn: b1, mnEn: b2, lnEn: b3};
   $('#rt').textContent = id ? 'መረጃ ማረም' : 'አዲስ ሠራተኛ';
   const fld = ([k, l, t]) => {
@@ -754,8 +834,30 @@ function edit(id) {
   $('#rf').innerHTML = `<div class="sec"><h4>የግል መረጃ</h4>${row(NAMEF.slice(0, 3), 'g3')}${row(NAMEF.slice(3), 'g3')}${row(PERS, 'g3')}</div>
     <div class="sec"><h4>አድራሻና ስልክ</h4>${row(ADDR)}</div>
     <div class="sec"><h4>የሥራ መረጃ</h4>${row(WORK, 'g3')}</div>
-    <div class="sec"><h4>ፎቶ</h4><div class="g"><label>ፎቶ<input type="file" id="ph" accept="image/*"></label></div></div>
-    <div class="bar"><button type="button" class="pri" id="sv"><i class="spin" aria-hidden="true"></i><span>አስገባ</span></button><button type="button" id="cl">ይቅር</button></div><p class="err" id="rde"></p>`;
+    <div class="sec"><h4>Document</h4><div class="g">${DOCS.map(([k, l, , m]) => `<label class="drop">${l}<input type="file" id="${k}" accept=".pdf,.doc,.docx,image/*" ${m ? 'multiple' : ''}>${String(e[k] || '').split(',').filter(Boolean).map((x, i) => `<a href="https://drive.google.com/file/d/${esc(x)}/view" target="_blank" rel="noopener">📎 ${i + 1}</a>`).join(' ')}</label>`).join('')}<label class="drop">ፎቶ<input type="file" id="ph" accept="image/*"></label></div></div>
+    <div class="bar"><button type="button" id="bk">ተመለስ</button><button type="button" class="pri" id="nx">ቀጣይ</button><button type="button" class="pri" id="sv"><i class="spin" aria-hidden="true"></i><span>አስገባ</span></button><button type="button" id="cl">ይቅር</button></div><p class="err" id="rde"></p>`;
+  const secs = [...$('#rf').querySelectorAll('.sec')];
+  $('#rf').insertAdjacentHTML('afterbegin', `<div class="stp">${['የግል መረጃ', 'አድራሻና ስልክ', 'የሥራ መረጃ', 'Document'].map((t, i) => `<button type="button"><b>${i + 1}</b><span>${t}</span></button>`).join('')}</div>`);
+  const tabs = [...$('#rf').querySelectorAll('.stp button')];
+  let cur = 0;
+  const show = n => {
+    cur = n; $('#rde').textContent = '';
+    secs.forEach((s, i) => s.hidden = i !== n);
+    tabs.forEach((t, i) => { t.className = i === n ? 'on' : i < n ? 'done' : ''; t.querySelector('b').textContent = i < n ? '✓' : i + 1; });
+    $('#bk').hidden = !n; $('#nx').hidden = n === 3; $('#sv').hidden = n !== 3 && !id;
+  };
+  const valid = () => {
+    const miss = ['fnEn', 'gender', 'empType', 'education', 'branch', 'position', 'hireDate'].map(k => secs[cur].querySelector(`[name="${k}"]`)).find(x => x && !x.value.trim());
+    if (!miss) return true;
+    $('#rde').textContent = 'ባዶ የተተወ መስክ አለ: ' + miss.closest('label').firstChild.textContent.replace('*', '');
+    miss.focus(); return false;
+  };
+  $('#nx').onclick = () => valid() && show(cur + 1);
+  $('#bk').onclick = () => show(cur - 1);
+  tabs.forEach((t, i) => t.onclick = () => (id || i < cur || (i === cur + 1 && valid())) && show(i));
+  show(0);
+  const et = $('#rf').querySelector('[name=empType]'), lv = $('#rf').querySelector('[name=ptLevel]'), tog = () => { lv.closest('label').hidden = et.value !== 'Part-timer'; if (et.value !== 'Part-timer') lv.value = ''; };
+  et.onchange = tog; tog();
   go('reg');
   $('#cl').onclick = () => go('emps');
   $('#sv').onclick = () => spin($('#sv'), async () => {
@@ -764,7 +866,16 @@ function edit(id) {
     d.nameAm = jn('fnAm', 'mnAm', 'lnAm'); d.nameEn = jn('fnEn', 'mnEn', 'lnEn');
     try { if (!String(fm.get('fnEn') || '').trim()) throw new Error('የእንግሊዝኛ የመጀመሪያ ስም ያስገቡ');
     if (S.minAge || S.maxAge) { if (!d.dob) throw new Error('የትውልድ ቀን ያስገቡ'); const a = age(d.dob); if (a < (S.minAge || 0) || a > (S.maxAge || 200)) throw new Error(`ዕድሜ ${a} ከተፈቀደው ${S.minAge || 0}–${S.maxAge || 200} ውጪ ነው`); }
-    const f = $('#ph').files[0]; if (f) d.photoData = await shrink(f); await call('save', d); toast('ገብቷል'); await start(); go('emps'); }
+    const f = $('#ph').files[0]; if (f) d.photoData = await shrink(f);
+    d.docData = {};
+    for (const [k] of DOCS) {
+      const fs = [...$('#' + k).files];
+      if (fs.some(x => x.size > 5e6)) throw new Error('እያንዳንዱ ፋይል ከ5MB መብለጥ የለበትም');
+      if (fs.length) d.docData[k] = await Promise.all(fs.map(readDoc));
+    }
+    await call('save', d); toast('ገብቷል'); await start(); go('reg');
+    $('#rf').innerHTML = `<div class="sec okk"><b>✓</b><h3>ምዝገባው ተጠናቋል!</h3><button type="button" class="pri" id="again">አዲስ ሠራተኛ</button> <button type="button" id="lst">የሠራተኞች ዝርዝር</button></div>`;
+    $('#again').onclick = () => edit(''); $('#lst').onclick = () => go('emps'); }
     catch (er) { $('#rde').textContent = er.message; }
   });
 }
@@ -811,14 +922,14 @@ $('#pids').onclick = () => { const ids = [...document.querySelectorAll('.isel:ch
 
 // ---------- Settings ----------
 let SC = [];
-const SCF = [['edu', 'የትምህርት ደረጃ', 'text'], ['pos', 'የሥራ መደብ', 'text'], ['years', 'የሥራ ልምድ (ዓመት)', 'number'], ['base', 'መሠረታዊ ደመወዝ', 'number'], ['housing', 'የቤት አበል', 'number'], ['transport', 'የትራንስፖርት አበል', 'number'], ['posAllow', 'የፖዚሽን አበል', 'number']];
+const SCF = [['edu', 'የትምህርት ደረጃ', 'text'], ['pos', 'የሥራ መደብ', 'text'], ['years', 'ከ (ዓመት)', 'number'], ['yearsTo', 'እስከ (ዓመት)', 'number'], ['base', 'መሠረታዊ ደመወዝ', 'number'], ['housing', 'የቤት አበል', 'number'], ['transport', 'የትራንስፖርት አበል', 'number'], ['posAllow', 'የፖዚሽን አበል', 'number']];
 function drawSC() {
-  $('#sct').innerHTML = '<tr>' + SCF.map(f => `<th>${f[1]}</th>`).join('') + '<th></th></tr>' + SC.map((r, i) => '<tr>' + SCF.map(([k, , t]) => `<td><input type="${t}" ${t === 'number' ? 'min="0"' : ''} value="${esc(r[k])}" oninput="SC[${i}].${k}=this.value" style="min-width:${t === 'number' ? 90 : 130}px"></td>`).join('') + `<td><button type="button" class="a d" onclick="SC.splice(${i},1);drawSC()">ሰርዝ</button></td></tr>`).join('');
+  $('#sct').innerHTML = '<tr>' + SCF.map(f => `<th>${f[1]}</th>`).join('') + '<th></th></tr>' + SC.map((r, i) => '<tr>' + SCF.map(([k, , t]) => `<td><input type="${t}" ${t === 'number' ? 'min="0"' : ''} value="${esc(r[k] ?? '')}" oninput="SC[${i}].${k}=this.value" style="min-width:${t === 'number' ? 90 : 130}px"></td>`).join('') + `<td><button type="button" class="a d" onclick="SC.splice(${i},1);drawSC()">ሰርዝ</button></td></tr>`).join('');
 }
 let TB = [];
 const TBF = [['from', 'ከ (ብር)'], ['to', 'እስከ (ብር)'], ['rate', 'ታክስ %'], ['ded', 'ተቀናሽ (ብር)']];
 function drawTB() {
-  $('#tbt').innerHTML = '<tr>' + TBF.map(f => `<th>${f[1]}</th>`).join('') + '<th></th></tr>' + TB.map((r, i) => '<tr>' + TBF.map(([k]) => `<td><input type="number" min="0" step="any" value="${esc(r[k])}" oninput="TB[${i}].${k}=this.value" style="min-width:90px"></td>`).join('') + `<td><button type="button" class="a d" onclick="TB.splice(${i},1);drawTB()">ሰርዝ</button></td></tr>`).join('');
+  $('#tbt').innerHTML = '<tr>' + TBF.map(f => `<th>${f[1]}</th>`).join('') + '<th></th></tr>' + TB.map((r, i) => '<tr>' + TBF.map(([k]) => `<td><input type="number" min="0" step="any" value="${esc(r[k] ?? '')}" oninput="TB[${i}].${k}=this.value" style="min-width:90px"></td>`).join('') + `<td><button type="button" class="a d" onclick="TB.splice(${i},1);drawTB()">ሰርዝ</button></td></tr>`).join('');
 }
 let BR = [], CT = [];
 function drawBR() {
@@ -829,7 +940,11 @@ function drawCT() {
 }
 function buildSettings() {
   if (ME.role !== 'HR_MANAGER') return;
-  SC = (S.scale || []).map(r => ({...r})); TB = (S.taxBands || []).map(r => ({...r}));
+  if (!$('#aperm')) $('#set').insertAdjacentHTML('afterbegin', '<div class="sec" id="aperm"></div>');
+  const WD = ['እሑድ', 'ሰኞ', 'ማክሰኞ', 'ረቡዕ', 'ሐሙስ', 'ዓርብ', 'ቅዳሜ'];
+  $('#aperm').innerHTML = `<h4>Attendance</h4><label>መነሻ ቀን (ያለፈው ወር) <input type="number" id="s_attStart" min="1" max="30" value="${S.attStart || 19}"></label> <label>መጨረሻ ቀን <input type="number" id="s_attEnd" min="1" max="30" value="${S.attEnd || 18}"></label><p>የእረፍት ቀናት፦ ${WD.map((d, i) => `<label><input type="checkbox" class="rest" style="min-height:0" value="${i}" ${(S.restDays || []).includes(i) ? 'checked' : ''}> ${d}</label>`).join(' ')}</p><h4>Part-timer ክፍያ (በክፍለጊዜ)</h4><div class="wrap"><table><tr><th>ደረጃ</th><th>ብር / ክፍለጊዜ</th><th>ግብር %</th></tr>${LEVELS.map(l => { const r = (S.ptRates || {})[l] || {}; return `<tr data-l="${l}" class="ptr"><td>${l}</td><td><input type="number" min="0" step="any" value="${r.rate ?? ''}"></td><td><input type="number" min="0" max="100" step="any" value="${r.tax ?? ''}"></td></tr>`; }).join('')}</table></div>`;
+  if (!$('#pperm')) $('#set').insertAdjacentHTML('afterbegin', '<div class="sec" id="pperm"></div>');
+  drawPerm();
   BR = (S.branches || []).map(b => ({c: b.c, n: b.n})); CT = (S.categories || []).map(n => ({n}));
   const n = (k, l, w) => `<label>${l}<input id="s_${k}" type="number" min="0" value="${S[k]}" style="width:${w}px"></label>`;
   $('#sf').innerHTML = `<div class="sec"><h4>አጠቃላይ መስፈርቶች</h4><div class="row">${n('pension', 'ጡረታ %', 84)}${n('minAge', 'ዝቅተኛ ዕድሜ', 96)}${n('maxAge', 'ከፍተኛ ዕድሜ', 96)}${n('retireAge', 'የጡረታ ዕድሜ', 96)}${n('idYears', 'የመታወቂያ ቆይታ (ዓመት)', 110)}
@@ -849,7 +964,7 @@ function buildSettings() {
   drawSC(); drawTB(); drawBR(); drawCT();
 }
 $('#ss').onclick = () => spin($('#ss'), async () => {
-  const o = {perYear: 0, maxYears: 0, housing: 0, transport: 0}; ['pension', 'idYears', 'retireAge', 'minAge', 'maxAge'].forEach(k => o[k] = +$('#s_' + k).value || 0); o.tax = 0; o.systemUrl = $('#s_systemUrl').value.trim(); o.userPrefix = $('#s_userPrefix').value.trim(); o.idEmail = $('#s_idEmail').value.trim(); o.idTel = $('#s_idTel').value.trim(); o.idPo = $('#s_idPo').value.trim();
+  const o = {perYear: 0, maxYears: 0, housing: 0, transport: 0}; ['pension', 'idYears', 'retireAge', 'minAge', 'maxAge'].forEach(k => o[k] = +$('#s_' + k).value || 0); o.tax = 0; o.attStart = +$('#s_attStart').value || 19; o.attEnd = +$('#s_attEnd').value || 18; o.restDays = [...document.querySelectorAll('.rest:checked')].map(x => +x.value); o.ptRates = Object.fromEntries([...document.querySelectorAll('.ptr')].map(t => { const [r, x] = t.querySelectorAll('input'); return [t.dataset.l, {rate: +r.value || 0, tax: +x.value || 0}]; })); ['viewRoles', 'attFill', 'attConfirm', 'attApprove'].forEach(k => o[k] = [...document.querySelectorAll('.' + k + ':checked')].map(x => x.value)); o.perm = PERM; o.systemUrl = $('#s_systemUrl').value.trim(); o.userPrefix = $('#s_userPrefix').value.trim(); o.idEmail = $('#s_idEmail').value.trim(); o.idTel = $('#s_idTel').value.trim(); o.idPo = $('#s_idPo').value.trim();
   if (!/^[A-Za-z0-9]{1,10}$/.test(o.userPrefix)) return toast('የዩዘር ID መነሻ ፊደልና ቁጥር ብቻ ይሁን');
   if (o.minAge > o.maxAge) return toast('ዝቅተኛ ዕድሜ ከከፍተኛው ዕድሜ መብለጥ የለበትም');
   o.taxBands = TB.filter(r => String(r.from).trim() !== '').map(r => ({from: +r.from || 0, to: String(r.to).trim() === '' ? '' : +r.to, rate: +r.rate || 0, ded: +r.ded || 0})).sort((a, b) => a.from - b.from);
@@ -916,6 +1031,213 @@ $('#psv').onclick = () => spin($('#psv'), async () => {
     await call('changePwd', {p}); $('#pwd').close(); toast('ገብቷል'); start(); go('home');
   } catch (e) { $('#pe').textContent = e.message; }
 });
+const LT = {"treat": "<p class=\"r b\">Date: {{today}}<\/p><p class=\"c b\">Awolia Relief and Development Organization<\/p><p class=\"c b\">Credit letter for Medical Treatment<\/p><p class=\"b\">Addis Ababa<\/p><p class=\"\">From: {{branch}}  ☐ Staff  ☐ Family<\/p><p class=\"\">To; Awolia Health Center<\/p><p class=\"\">Mr. / Miss: {{nameEn}}<\/p><p class=\"\">Section: {{position}}<\/p><p class=\"\">Batch No: ___________________________<\/p><p class=\"\">The above mentioned person is referred to you for medical examination and up on Completion of treatment we kindly request your cooperation to let us know the sum of money due.<\/p><p class=\"b\">Sincerely Yours,<\/p><table><tr><td>Date : ___________________________<br>For Clinic Use<br>As per your request Mr. /Miss :- _____________________________ has been treated at our clinic and a sum of __________________Birr  ( _____________________),<br>Accordingly, we kindly request to reimbursed by the office.<br>Thank you,<\/td><\/tr><\/table><p class=\"\">Remark: ______________________________________________________________________________________________________________________________________________________<\/p>", "clear": "<p class=\"r\">ቁጥር __________<\/p><p class=\"r\">ቀን {{today}}<\/p><p class=\"b\">ለ{{name}}<\/p><p class=\"\">አዲስ አበባ፣<\/p><p class=\"\">ጉዳዩ ፡-  የክሊራንስ ደብዳቤ ስለመስጠት ይመለከታል፣<\/p><p class=\"\">ከላይ በስም የተጠቀሱት ሠራተኛ በአወሊያ ዕርዳታና ልማት ድርጅት ስር በሚገኘው {{branch}} ውስጥ በነበሩበት ወቅት ስላለው አጠቃላይ መረጃ እንደሚከተለው ቀርቧል፡፡<\/p><p class=\"li b\">የተቀጣሪው ስም ፡ {{name}}<\/p><p class=\"li b\">የቅጥር ጊዜ ፡ {{hire}} - {{leave}}<\/p><p class=\"li b\">የቅጥር ሁኔታ ፡ {{empType}}<\/p><p class=\"li b\">ድርጅቱን የለቀቁበት ጊዜ ፡ {{leave}}<\/p><p class=\"li b\">በቅጥር ጊዜ የነበራቸው የት/ት ደረጃ ፡ {{education}}<\/p><p class=\"li b\">የሰለጠኑበት የት/ት መስክ ፡ {{field}}<\/p><p class=\"li b\">ስራ መደብ ፡ {{position}}<\/p><p class=\"li b\">ሲቀጠሩ የነበራቸው ደመወዝ ፡ __________<\/p><p class=\"li b\">ድርጅቱን ሲለቁ የመጨረሻ ወር የተከፈላቸው የደመወዝ መጠን ፡ {{base}}<\/p><p class=\"li b\">የዲስፕሊን ችግር ፡ __________<\/p><p class=\"li b\">ዕዳ /ብድር ፡ __________<\/p><p class=\"li b\">ጠቅላላ አገልግሎት ጊዜ ፡ {{service}} ያገለገሉ መሆኑን ለመግለጽ እንወዳለን፡፡<\/p><p class=\"r\">ከሰላምታ ጋር<\/p><p class=\"\">ግልባጭ፣<\/p><p class=\"li\">ለአስተዳደርና ፋይናንሰ መመሪያ<\/p><p class=\"\">ፋይል<\/p><p class=\"li\">ለሰው ሃብት አስተዳደር<\/p>", "contract": "<p class=\"b\">አወሊያ ዕርዳታና ልማት ድርጅት<\/p><p class=\"c\">የስራ ቅጥር ውል ስምምነት<\/p><p class=\"\">ይህ የስራ ቅጥር ስምምነት ውል በአወሊያ ዕርዳታና ልማት ድርጅት አድራሻ ኮ/ቀ/ክ/ከተማ ወረዳ 15 የቤት ቁጥር ------ ከዚህ በኋላ አሰሪው ድርጅት ወይም ድርጅቱ እየተባለ በሚጠራው በአንድ ወገን እና<\/p><p class=\"\">አቶ/ወ/ሮ/ወ/ሪት/ዶ/ር/ሲ/ር {{name}}<\/p><p class=\"\">አድራሻ፡- ክ/ከተማ {{subCity}} ቀበሌ/ወረዳ {{woreda}} የቤት ቁጥር {{houseNo}} ስልክ ቁጥር {{phone}} ተለዋጭ ስልክ ቁጥር ______ የፖ/ሳ/ቁ ______ በዚህ ውል ውስጥ ከዚህ በኋላ ሰራተኛ/መምህሩ/ እየተባለ የሚጠራው በሌላ ወገን በመሆን ሁለታችንም ወገኖች አውቀንና አምነንበት በሙሉ ፈቃደኝነት በአሰሪና ሰራተኛ አዋጅ ቁጥር 1156/2011 በፍታብሔር ህግና በሌሎችም አግባብነት ባላቸው የኢትዮጵያ ህጎች መሰረት የተደረገ የስራ ቅጥር ውል ነው፡፡<\/p><p class=\"c b\">አንቅፅ አንድ<\/p><p class=\"\">ስምምነት<\/p><p class=\"li\">ሰራተኛው አቶ/ወ/ሮ/ወ/ት/ዶ/ር/ሲ/ር {{name}}<\/p><p class=\"\">በአሰሪው ድርጅት ውስጥ በወር ብር {{base}} (__________) መደበኛ ደመወዝ፣ የትራንስፖርት አበል {{transport}} (__________) ብር እየተከፈለኝ<\/p><p class=\"\">የቤት አበል {{housing}} (__________) ብር እየተከፈለኝ<\/p><p class=\"\">በተጨማሪም የኘሮቪደንት ፈንድ/የጡረታ አበል ከድርጅቱ _________ %<\/p><p class=\"\">ከሠራተኛው ደግሞ ______ % ተቀማጭ ተደርጎልኝ በ {{position}} የሥራ<\/p><p class=\"\">መደብ ተቀጥሬ ለመስራት ተስማምቻለሁ፡፡<\/p><p class=\"li\">አሰሪው ድርጅት አወሊያ ዕርዳታና ልማት ድርጅት ከዚህ በላይ በንዑስ አንቀፅ አንድ በተጠቀሰው መሰረት ለማሰራት መስማማቱን ያረጋግጣል፡፡<\/p><p class=\"c b\">አንቀፅ ሁለት<\/p><p class=\"c\">የሰራተኛው ግዴታዎች<\/p><p class=\"\">በአሰሪና ሰራተኛ አዋጅ ቁጥር 1156/2011 የሰራተኛ ግዴታዎች ናቸው ተብለው ከተደነገጉት በተጨማሪ ሰራተኛው ከዚህ በታች የተመለከቱትን ግዴታዎች ለመፈፀም በዚህ ውል ተስማምተዋል፡፡ በመሆኑም ሰራተኛው፡-<\/p><p class=\"li\">አሰሪው ድርጅት ያወጣውን የስራ ደንብና መመሪያ በማክበር እና ሥራውንም በድርጅቱ የሥራ ደንብና መመሪያ መሠረት የማከናወን፣<\/p><p class=\"li\">የስራው /የሙያው/ ባህሪ የሚጠይቀውን አካላዊና ስነ-ልቦናዊ ሁኔታዎችን አሟልቶ የሙያውን የስነ-ምግባር ደንቦችን /Professional Ethics/ አክብሮና ጠብቆ ስራውን የመስራት፣<\/p><p class=\"li\">ለስራው አስፈላጊ እስከሆነ ድረስ አሰሪው በሚመድብበት የስራ ዘርፍ ጊዜ እና ቦታ ተገኝቶ አሰሪው ድርጅት የሚሰጠውንና የዚህ ውል አካል በሆነው የስራ መዘርዝር(Job Description) መሰረት ስራውን የማከናወን፣<\/p><p class=\"li\">የስራ ሰዓቱን አክብሮ በስራው ቦታ ላይ በመገኘትና በስራ ዝርዝሩ ላይ የተመለከተውን ስራ እራሱ የመስራት፣<\/p><p class=\"li\">የስራ ባልደረቦቹን እና ሌሎች ከስራው ጋር ግንኙት ያላቸውን ግለሰቦች ቡድኖች በማክበር ህጋዊ በሆነና ስርዓት በተሞላበት ሁኔታ የማነጋገር፣<\/p><p class=\"li\">ለሕግና ለውሉ ተፃራሪ እስካልሆነና ከስራው ጋር የተያያዘ እስከሆነ ድረስ ከማንኛውም የስራ ሃላፊ እና ከድርጅቱ መሪዎች የሚሰጡትን ትዕዛዝ የመፈፀም፣<\/p><p class=\"li\">ከመደበኛ የስራ ሰዓት ውጭ መስራት አስፈላጊ ሆኖ ሲገኝ በአሰሪውና ሰራተኛ አዋጅ ድንጋጌ መሰረት የትርፍ ሰዐት ስራ የመስራት፣<\/p><p class=\"li\">የአሰሪው ንብረት ወይም ከስራው ጋር ግንኙነት ባለው የማንኛውም ሶስተኛ ወገን ንብረት ላይ ሆነ ብሎ ወይም በቸልተኝነት ወይም ተገቢውን ጥንቃቄ ባለማድረግ በደረሰው ጉዳት በሀላፊነት ተጠያቂ የመሆን፣<\/p><p class=\"li\">ከአሰሪው ድርጅት የሚሰጡትን ደብዳቤዎች፣ ማሳሰቢያዎች፣ ማስጠንቀቂያዎች፣ የዲሲፒሊን እርምጃ ውሳኔ መግለጫዎችን የስራ ውል ማቋረጥ ደብዳቤ ወዘተ… አሰሪው የሚልካቸውንና ከአሰሪው ጋር የሚያገናኙትን ሰነዶች ፈርሞ የመቀበል፤<\/p><p class=\"\">10. ሰራተኛው አድራሻን በማናቸውም ምክንያት ሲቀይር የተቀየረውን አዲሱን አድራሻ ለአሰሪው በፅሁፍ የማሳወቅ፤<\/p><p class=\"\">11. ለስራው ማከናወኛ የተሰጠውን ማናቸውንም የድርጅቱን ዕቃዎች ወይም ንብረቶች በጥንቃቄ የመያዝ፣ የመጠቀም፣ እና አስፈላጊ ሲሆን በአግባቡ መልሶ የማስረከብ፤<\/p><p class=\"\">12. ሠራተኛው በሥራ ላይ እያለም ሆነ የስራ ውሉ ካለቀ በኋላም ቢሆን በስራው አጋጣሚ ያወቃቸውን የአሰሪውን ድርጅት ሚስጥሮች መግለጫዎች እና ማናቸውንም ሠነዶች የመጠበቅ፣ በአሰሪው ላይ ጉዳት በሚያስከትል አኳኋን ያለመጠቀም፤<\/p><p class=\"c b\">አንቀጽ ሶስት<\/p><p class=\"c\">የአሰሪው ግዴታዎች<\/p><p class=\"\">በአሰሪ እና ሰራተኛ አዋጅ፣ በፍታብሔር ሕግ እና በሌላ አግባብነት ባላቸው ህጎች የአሰሪ ግዴታዎች ናቸው ተብለው ከተደነገጉት በተጨማሪ አሰሪው ድርጅት ከዚህ በታች የተዘረዘሩትን ለመፈፀም ግዴታ ገብቶ ተስማምቷል፡፡ በዚህም መሰረት አሰሪው ድርጅት፡-<\/p><p class=\"li\">ለስራ የሚያስፈልጉትን መሳሪያዎችና ቁሳቁስ ለሰራተኛው የመስጠት፤<\/p><p class=\"li\">የሰራተኛውን ሰብአዊ ክብር የመጠበቅ፤<\/p><p class=\"li\">በድርጅቱ የስራ መመሪያና ደንብ ላይ ለሰራተኛው የተወሰኑትን እንዲሁም በዚህ የስራ ውል የተደነገጉትን የሰራተኛውን መብት ማክበርና ጥቅሞቹን ተግባራዊ የማድረግ፤<\/p><p class=\"li\">አመቺና ለስራ ተስማሚ ሁኔታዎችን በመፍጠር ሰራተኛው ስራውን እንዲያከናውን የማሰቻል፤<\/p><p class=\"li\">ሰራተኛው የፈጠራ ችሎታውን ለማሳደግና ለማዳበር የሚያስችል ሁኔታዎች ማመቻቸት፤<\/p><p class=\"li\">የሠራተኛውን የሥራ ተነሳሽነት ለማጎልበት ጥረት ማድረግ፣ የሠራተኛውን የሥራ ውጤት የመገምገምና በውጤቱም መሠረት የማሰተካከያ እርምጃዎችን እንደ ሁኔታው በአግባቡ የመውሰድ ግዴታዎች አሉበት፡፡<\/p><p class=\"c b\">አንቀጽ አራት<\/p><p class=\"c\">የስራ ስዓት<\/p><p class=\"\">በዚህ ውል መሰረት ሰራተኛው በቀን 8 ሰዓት በሳምንት ደግሞ 48 ሰዓት ለመስራት የተስማማ ሲሆን ወደ ስራው የመግቢያና የመውጫው ሰዓት ዝርዝር እንደ የስራው ባህሪና በድርጅቱ የሠራተኛ /መምህራን/ የስራ ደንብና መመሪያ ላይ በተገለጸውና ወደፊትም በሚኖረው ዝርዝር መሰረት ተፈፃሚ ይሆናል፡፡<\/p><p class=\"c b\">አንቀጽ አምስት<\/p><p class=\"c\">የደመወዝ ክፍያ<\/p><p class=\"li\">በዚህ ውል አንቀጽ አንድ የተጠቀሰው የሰራተኛ ደሞዝ በኢትዮጵያ አቆጣጠር የወሩ የመጨረሻ ቀን ለሰራተኛው/ዋ እንዲከፈል ሁለታችንም ተዋዋይ ወገኖች ተስማምተናል፡፡ ክፍያው የሚፈፀመው ተገቢው የገቢ ግብር ከተቀነሰ በኋላ ይሆናል፡፡<\/p><p class=\"li\">ለትራንስፖርት፣ ለመዘዋወሪያ ወዘተ… ለሰራተኛው/ዋ እንዲከፈል ስምምነት የተደረገበት ገንዘብ ካለ ክፍያው ከደመወዝ ጋር አብሮ ለሰራተኛው/ዋ እንዲከፈል ስምምነት ተደርጓል፡፡<\/p><p class=\"li\">በሕግና በዚህ ውል መሰረት ከተደነገገው ውጭ ሰራተኛው/ዋ ላልሰራበት/ችበት ጊዜ ደመወዝ አይከፈልም፡<\/p><p class=\"c b\">አንቀጽ ስድስት<\/p><p class=\"c\">ልዩ ልዩ ፈቃዶችና እረፍቶች<\/p><p class=\"\">የሰራተኛው የአመት እረፍት ፈቃድ፣ የሕመም ፈቃድ፣ የወሊድ፣ የሀዘን ፈቃድ፣ የጋብቻና የሕዝብ በዓላት እረፍት እና ሳምንታዊ ዕረፍት በአሰሪና ሰራተኛ አዋጅ ቁጥር 1156/2011 ድንጋጌዎች መሰረት እንዲፈፀም ተስማምተናል፡፡<\/p><p class=\"c b\">አንቀፅ ሰባት<\/p><p class=\"c\">ፕሮቪደንት ፈንድ/ የጡረታ አበል<\/p><p class=\"\">ሰራተኛው የፕሮቪደንት ፈንድ/ የጡረታ አበል ተጠቃሚ የሚሆነው በአሰሪው ድርጅት የውስጥ ደንብና መመሪያ ላይ የተዘረዘሩትን ሁኔታዎች ሲያሟላ ሆኖ አፈፃፀሙም በተከታታይ በሚያወጣው ተጨማሪ ደንብና መመሪያ መሰረት እንዲሆን ተስማምተናል፡፡<\/p><p class=\"c b\">አንቀጽ ስምንት<\/p><p class=\"c\">የስራ ውልን ስለማቋረጥ<\/p><p class=\"\">ይህ የስራ ቅጥር ውል ስምምነት በአሰሪና ሰራተኛ አዋጅ ቁጥር 1156/2011 የሥራ ውል ለማቋረጥ ያስችላል ተብለው ከተጠቀሱት በተጨማሪ ከዚህ በታች ከተዘረዘሩት ምክንያት በአንዱ ሊቋረጥ ይችላል፡፡<\/p><p class=\"li\">በሠራተኛው አነሳሽነት በማናቸውም ጊዜ የ30 ቀናት ቅድመ ማስጠንቀቂያ ጊዜ<\/p><p class=\"\">በመስጠት የሥራ ውል ማቋረጥ ይቻላል፡፡<\/p><p class=\"li\">በድርጅቱ አነሳሽነት በከባድ ጥፋቶች ምክንያት የሥራ ውልን ሥለማቋረጥ፤<\/p><p class=\"li\">ድርጅቱ የ30 ቀናት ቅድሚያ ማስጠንቀቂያ በመስጠት እንዲሰናበት ማድረግ ይችላል፡፡<\/p><p class=\"li\">አንድ በሙከራ ሠራተኛነት ለ60/45 ቀናት የተቀጠረ ሠራተኛ የሙከራ ጊዜውን ከማጠናቀቁ በፊት ሥራ አፈፃፀሙ አጥጋቢ ሆኖ ካልተገኘ ያለምንም ቅድሚያ ማስጠንቀቂያ ውሉ ይቋረጣል::<\/p><p class=\"li\">ሠራተኛው/ዋ በዲስፕሊን ምክንያት ሥራው ላይ መቆየቱ ችግር የሚያስከትል ከሆነ ለ1 ወር ያህል በማገድና ሁኔታውን በቀጣይነት በማጣራት የተደረሰበትን ውሳኔ ተግባራዊ ያደርጋል፡፡<\/p><p class=\"li\">ሠራተኛው በተሰጠው የስራ ዝርዝር መሰረት ስራውን ሳይሰራ ሲቀር፤<\/p><p class=\"li\">ሠራተኛው በዚህ ውል አንቀጽ ሁለት ስር ከተደነገጉት የሠራተኛው ግዴታዎች መካከል አንዱን ሲጥስ፤<\/p><p class=\"li\">ሠራተኛው የድርጅቱን የስራ ደንብ እና መመሪያ ጥሶ ሲገኝ ወይም ደንቡን እና መመሪያውን የማያከብር መሆኑን በግልፅ በቃል ወይም በፅሁፍ ሲያረጋግጥ፤<\/p><p class=\"li\">በሠራተኛና መምህራን እንዲሁም በድርጅቱ አሰሪው ዘንድ ተመዝግቦ በሚማር ማንኛውም ተማሪ ላይ አካላዊ ቅጣት ሲፈፀም፤<\/p><p class=\"li\">ሠራተኛው ማናቸውንም የድርጅቱን ፀጥታ የሚያውክ ሰላም የሚያደፈርስ ተግባር ሲፈፅም፤<\/p><p class=\"li\">ሠራተኛው  በሕገ-ወጥ የስራ ማቆም አድማ ወይም በድርጅቱ ቅጥር ግቢ ውስጥ በተፈፀመ/በሚፈፀም ማናቸውም ህገወጥ ተግባር ተሳታፊ ሆኖ  ሲገኝ፤<\/p><p class=\"li\">ሠራተኛው በድርጅቱ ቅጥር ግቢ ውስጥ ማናቸውንም ፖለቲካን ወይም ሃይማኖትን መሰረት ያደረገ ለሰራተኞች ወይም ለተማሪዎች ቅስቀሳ ሲያደርግ፤<\/p><p class=\"li\">በተጨማሪም የዚህ ውል አካል በሆነው የመምህራንና ሠራተኞች የስራ ደንብና መመሪያ ውስጥ የተጠቀሱት የከባድ ጥፋቶች ዝርዝር ያላንዳች ቅድመ ማስጠንቀቂያ አሰሪው የስራ ውሉን ለማቋረጥ የሚያስችሉ በቂ ምክንያቶች መሆናቸውን ተቀብለን ተስማምተናል፡፡<\/p><p class=\"li\">ሠራተኛው/ዋ/መምህር/ሯ አስካሪ መጠጥ ፣አደንዛዥ ዕጽ፣እንዲሁም ፆታዊ ጥቃት ሲፈፀም፣<\/p><p class=\"c b\">አንቀፅ ዘጠኝ<\/p><p class=\"c\">የዲሲፕሊን እርምጃ<\/p><p class=\"\">ሠራተኛው ሥራውን በድርጅቱ ውስጥ ባለው የሠራተኞች የውስጥ ደንብ እና መመሪያ እንዲሁም ሌሎች ተመሣሣይ የዲሲፕሊን መመሪያዎች መሰረት በአግባቡ ፈፅሞ ካልተገኘ አሰሪው በሰራተኛው ላይ የዲሲፕሊን እርምጃ መውሰድ የሚችል መሆኑን በማረጋገጥ ተስማምተናል፡፡ የጥፋት አይነቶችና የቅጣት ደረጃዎች ከባድና ቀላል ጥፋቶች ሲሆኑ የቀላል ጥፋቶች ዝርዝር የሚወስድባቸው የዲስፕሊን እርምጃዎች ዝርዝር በመምህራንና ሠራተኛ የስራ ደንብና መመሪያ መሰረት ስለሆነ ይህም የዚህ ውል አካል ነው፡፡<\/p><p class=\"c b\">አንቀጽ አስር<\/p><p class=\"c\">የውል ሰነዶች<\/p><p class=\"\">ከዚህ በታች የተጠቀሱት ሰነዶች የዚህ ውል ስምምነት አካል ሆነው ይቆጠራሉ፡፡ በዚህም መሰረት፡-<\/p><p class=\"li\">የስራ መዝርዝሩ፤<\/p><p class=\"li\">የአሰሪው ድርጅት ስለ መምህራንና ሠራተኞች የስራ ደንብና መመሪያ እና ሌሎች ተጓዳኝ መመሪያዎች እንዲሁም ተቀባይነትን አግኝተው በድርጅቱ ውስጥ ሲሰራባቸው የቆዩ ልማዶችና አሰራሮች የዚህ ውል አካል ሆነው አስገዳጅነትና ተፈፃሚነት አላቸው፡፡<\/p><p class=\"c b\">አንቀጽ አስራ አንድ<\/p><p class=\"c\">ውሉ የሚፀናበት ጊዜ<\/p><p class=\"\">ይህ የስራ ቅጥር ውል በሁለቱ ተዋዋይ ወገኖች በአሰሪውና በሰራተኛው እንዲሁም በምስክሮች ከተፈረመበት ከዛሬ  ጀምሮ የሚፀና ነው፡፡ ይህ የቅጥር ውል በሠራተኛው የፅሁፍ ጥያቄ ወይም በድርጅቱ ፍቃድ እንደገና ሊታደስ ወይም ሊቋረጥ ይችላል፡፡<\/p><table><tr><td>ስለ አሰሪው ድርጅት<br>ስም ________<br>ፊርማ ________<br>ቀን ________<\/td><td>የሰራተኛው/ዋ<br>ስም {{name}}<br>ፊርማ ________<br>ቀን ________<\/td><\/tr><\/table><p class=\"c\">የምስክሮች ስምና ፊርማ<\/p><p class=\"li\">ስም  ፊርማ  ቀን<\/p><p class=\"li\">ስም  ፊርማ  ቀን<\/p><p class=\"li b\">ስም  ፊርማ  ቀን<\/p>", "admin": "<p class=\"c\">በአወሊያ ዕርዳታና ልማት ድርጅት ሥር ለሚገኙ የአስተዳደር ሠራተኞች የሥራ አፈፃፀም መመዘኛ ቅፅ<\/p><p class=\"\">ስም {{name}}  የነጥብ አሰጣጥ<\/p><p class=\"\">የስራ መደብ {{position}}  1. ዝቅተኛ<\/p><p class=\"\">የስራ ቦታ {{branch}}  2. ጥሩ<\/p><p class=\"\">የቅጥር ሁኔታ {{empType}}  3. በጣም ጥሩ<\/p><p class=\"\">የምዘና ወቅት ______  4. እ.በ.ጥሩ<\/p><p class=\"b\">ማሳሰቢያ ፣<\/p><p class=\"li\">ይህ የስራ አፈፃፀም ቅጽ በአወሊያ ዕርዳታና ልማት ድርጅት ሥር በሚገኙ የአስተዳደር ሠራተኛ የሚሞላ ነው፡፡<\/p><p class=\"li\">ይህ ቅጽ  ሲሞላ ሊያስጠይቅ ሰለሚችል ለስራው ቅርብ በሆነ ኃላፊ በጥንቃቄና በሐቀኝነት መሞላት አለበት፡፡<\/p><p class=\"li\">ይህ ቅጽ በአንድ የበጀት ዓመት ውስጥ በሐምሌ እና በጥር ወር ይሞላል፡፡<\/p><table><tr><td>ተ/ቁ<\/td><td>የመገምገሚያ ነጥቦች<\/td><td colspan=\"5\">መለኪያ<\/td><\/tr><tr><td><\/td><td>እውቀትን በተግባር የማዋል ችሎታ<\/td><td>4<\/td><td>3<\/td><td>2<\/td><td>1<\/td><td>ምርመራ<\/td><\/tr><tr><td>1<\/td><td>በትምህርት ፣ በልምድ ወይም በልዩ ሙያ የተገኘውን ዕውቀት በሥራ ላይ ለማዋል የሚያሳየው ጥረት<br>ከሌሎች ተመሣሣይ ሠራተኞች አንጻር ሲታይ ያከናወነው የስራ መጠን<br>በትምህርት ወይም በስራ የተገኙ ዕውቀትንና ልምዶች በስሩ ላሉ ሠራተኞች የማካፈል ልምድ፡፡<br>የእውቀት ሽግግር እንዲኖር የሚያደርገው ጥረትና ተነሳሽነት፡<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>2<\/td><td>ሥራን በትክክልና በጥራት ለማከናወን ያለው ችሎታ<br>2.1   በተፈለገው ወቅትና ቅደም ተከተል ሥራውን ለማጠናቀቅ<br>የሚያሳየው ትጋት<br>22   ቡድን ሥራ ላይ የሚያሳየው ትብብር<br>2.3  ከኃላፊዎና ከሥራ ባልደረቦቹ ጋር ያለው ትብብርና<br>መግባባት<br>2.4  በሥሩ ለሚገኙ ሠራተኞ ስራን አድምቶ በመሥራት አርአያ<br>መሆን<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>3<\/td><td>የመስሪያ ቤቱን መረጃዎችና ሚስጥር ለመጠበቅ ያለው ታማኝነት<br>3.1   ለሥራውና ለተቋሙ የሚያሳየው ተቆርቋሪነት<br>3.2  የመሥሪያ ቤቱን መረጃና ሚስጥር ለመጠበቅ ያለው<br>ቁርጠኝነት<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>4<\/td><td>የንብረት አያያዝና አጠቃቀም<br>4.1   የሚገለገልባቸውን መሳሪያዎች ንብረት በጥንቃቄ ለመያዝ<br>ለመጠቀም ያለው ዝንባሌ<br>4.2  ሰለ ሥራና መሳሪያዎች ደህንነት የወጡትን መመሪያዎች<br>በመከተል በአጋባቡ መጠቀም፡፡<br>4.3  በራሱና በሥራ ባልደረቦቹ ላይ አደጋ እንዳይደርስ<br>ጥንቃቄ ማድረግ፣ የሥራ ቦታዎቹን ንጽህና መጠበቅ፡፡<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>5<\/td><td>የሥራ ሰዓት ማክበርና ብቃት<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td><\/td><td>5.1   የመግቢያና መውጫ ሰዓት ማክበር<br>5.2  የሥራ ሰዓት ሳይሸራረፍ ለተመደበለት ሥራ ብቻ<br>የማዋል ብቃት ፡፡<br>5.3  ስብሰባዎች ላይ መገኘትና ሰዓት የማክበር ልምድ<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>6<\/td><td>ከባለ ድርሻ ጋር ያለ ግንኙነት<br>6.1   ለተገልጋይ ጥያቄዎች በአፋጣኝ በሰዓት ምላሽ<br>መስጠት<br>6.2  ባለ ጉዳዮችን በትህትና በቅንነትና በታማኝነት ለመርዳት ያለው/ላት ተነሳሽነት<br>6.3  ባለ ጉዳዮችን ያለምንም መድልዎ ለመርዳት ያለው<br>ፈቃደኝነት፡፡<br>6.4  ባለ ጉዳዮች ሳይጉላሉ ቀልጣፋ መስተንግዶ መስጠት<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>7<\/td><td>ኃላፊነት የመቀበል ችሎታ<br>7.1   በችሎታ የመተማመን ዝንባሌ<br>7.2  የኃላፊነት መጠን አውቆ ሠራተኖችን የመምራት ብቃት<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>8<\/td><td>የውሳኔ አስጣጥ ችሎታ<br>8.1   ውሳኔዎች የሚፈልጉ ጉዳዮችን ፈጥኖ የመረዳት<br>ችሎታ<br>8.2  ለውሳኔ አሰጣጥ የሚረዱ መረጃዎችን በመሰብሰብ<br>ከተለያዩ አቅጣጫዎች ለመገምገም የሚያደርግ ጥረት፡<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>9<\/td><td>አዳዲስ የአሰራር ዘዴዎችን በማፍለቅ ሥራ ላይ የማዋል ችሎታ<br>9.1   በራሰ አነሳሽነት አዳዲስ ሀሣብንና የአሰራር ዘዴዎችን<br>ለማመንጨት ያሚታይ ተነሳሸነት<br>9.2  አዳዲስ አሰራር ዘዴዎችን መርሆችን እርምትን<br>የመቀበልና በሥራ ላይ የማዋል ዝንባሌ<br>9.3 በየጊዜው ችሎታን ለማሻሻል የሚያደርግ ጥረት<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>10<\/td><td>የመምራትና የመቆጣጠር ችሎታ<br>10.1   በሰራተኛ ዘንድ ያለው/ላት ተደማጭነት<br>10.2  ሃሳብ የመቀበልና የማስረዳት ዝንባሌ<br>10.3  የሥራ መመሪያ የመሰጠት ኃላፊነት የማከፋፈል<br>የመቆጣጠር ችሎታ፡፡<br>10.4  ሰራኛውን የማነሳሳትና ፣ የማስተባበር ዝንባሌ<br>10.5  ያለውን  የሠው ሀይል ባግባቡ የመጠቀም እንዲሁም<br>ሥራንና ሠራተኛን የማገናኘት ችሎታ፡፡<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>11<\/td><td>ሥራን የማቀድና የማደራጀት ችሎታ<br>11.1  የክፍሉን ሥራ በተቀላጠፈ ሁኔታ ለማከናወን<br>የሚያስችሉ ዘዴዎችና ዕቅዶችን የማውጣት ችሎታ<br>11.2   ለሥራው የሚያስፈልጉትን ቁሳቁሶች ፣መሳሪያዎች<br>እንዲሁም የሰው ሃይል አቀናጅቶ የማሰራት ችሎታ፡፡<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><\/table><p class=\"\">የተመዛኙ የሥራ አፈፃፀም ውጤት ማጠቃለያ<\/p><p class=\"\">1.  ካለፈው ስድስት ወር የሥራ አፈፃፀም ውጤት አንፃር የተሰጠ አስተያየት<\/p><p class=\"\">__________________________________________________________<\/p><p class=\"\">2.  የስራተኛው የሥራ አፈፃፀም ውጤት ለማሻሻል ምን አይነት እርምጃ ቢውሰድ ይጠቅማ_______________________________________________________________________________________________________________________________________<\/p><p class=\"box\">☐<\/p><p class=\"\">ተጨማሪ ሥልጠና  / የሥልጠናው ዓይነት ይገለጽ<\/p><p class=\"box\">☐<\/p><p class=\"\">ወደ ሌላ ክፍል ቢዛወር<\/p><p class=\"box\">☐<\/p><p class=\"\">ልዩ ክትትል<\/p><p class=\"box\">☐<\/p><p class=\"\">የተለየ ሌላ አማራጭ ካለ<\/p><p class=\"c\">የሰራተኛው አሰተያየት<\/p><p class=\"\">1. ሰራተኛው በምዘና ውጤት ላይ የሰጠው አስተያየት ___________________________________________________________________________________________________________________________________________<\/p><p class=\"\">የሰራተኛው ስም _______________________ ቀን __________ ፊርማ _________<\/p><p class=\"\">2.የቅርብ አለቃ ስም ___________________ ቀን __________ ፊርማ ___________<\/p>", "other": "<p class=\"c\">በድርጅት ሥር ለሚገኙ የጽዳት፣ተላላኪ፣የጀናዛ፣የብረታ ብረት፣ የእንጨት ሥራ፣ የጥበቃ እና የሹፌር ሠራተኞች የሥራ አፈፃፀም መመዘኛ ቅፅ<\/p><p class=\"\">ስም {{name}}  የነጥብ አሰጣጥ<\/p><p class=\"\">የስራ መደብ {{position}}  1. ዝቅተኛ<\/p><p class=\"\">የስራ ቦታ {{branch}}  2. ጥሩ<\/p><p class=\"\">የቅጥር ሁኔታ {{empType}}  3. በጣም ጥሩ<\/p><p class=\"\">የምዘና ወቅት ______  4. እ.በ.ጥሩ<\/p><p class=\"b\">ማሳሰቢያ ፣<\/p><p class=\"li\">ይህ የስራ አፈፃፀም ቅጽ በአወሊያ ዕርዳታና ልማት ድርጅት ሥር በሚገኙ የአስተዳደር ሠራተኛ የሚሞላ ነው፡፡<\/p><p class=\"li\">ይህ ቅጽ  ሲሞላ ሊያስጠይቅ ሰለሚችል ለስራው ቅርብ በሆነ ኃላፊ በጥንቃቄና በሐቀኝነት መሞላት አለበት፡፡<\/p><p class=\"li\">ይህ ቅጽ በአንድ የበጀት ዓመት ውስጥ በሐምሌ እና በጥር ወር ይሞላል፡፡<\/p><table><tr><td>ተ/ቁ<\/td><td>የመገምገሚያ ነጥቦች<\/td><td colspan=\"5\">መለኪያ<\/td><\/tr><tr><td><\/td><td>እውቀትን በተግባር የማዋል ችሎታ<\/td><td>4<\/td><td>3<\/td><td>2<\/td><td>1<\/td><td>ምርመራ<\/td><\/tr><tr><td>1<\/td><td>በትምህርት ፣ በልምድ ወይም በልዩ ሙያ የተገኘውን ዕውቀት በሥራ ላይ ለማዋል የሚደረግ ጥረት<br>ከሌሎች ተመሣሣይ ሠራተኞች አንጻር ሲታይ የተከናወነ የስራ መጠን<br>በትምህርት ወይም በስራ የተገኙ ዕውቀትንና ልምድ በስሩ ላሉ ሠራተኞች የሚካፈል ልምድ፡፡<br>የእውቀት ሽግግር እንዲኖር የሚያደርግ ጥረትና ተነሳሽነት፡፡<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>2<\/td><td>ሥራን በትክክልና በጥራት ለማከናወን ያለው ችሎታ<br>2.1 በተፈለገው ወቅትና ቅደም ተከተል ሥራውን  ለማጠናቀቅ የሚያሳየው ትጋት<br>22   ቡድን ሥራ ላይ የሚያሳየው ትብብር<br>2.3  ከኃላፊዎና ከሥራ ባልደረቦቹ ጋር ያለው/ላት ትብብርና<br>መግባባት<br>2.4  በሥሩ ለሚገኙ ሠራተኞች ስራን አድምቶ በመሥራት አርአያ መሆን<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>3<\/td><td>የመስሪያ ቤቱን መረጃዎና ሚስጥር መጠበቅ<br>3.1   ለሥራውና ለተቋሙ የሚያሳየው ተቆርቋሪነት<br>3.2  የመሥሪያ ቤቱን መረጃና ሚስጥር ለመጠበቅ ያለው/ላት ቁርጠኝነት<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>4<\/td><td>የንብረት አያያዝና አጠቃቀም<br>4.1   የሚገለገልባቸውን መሳሪያዎችን ንብረት በጥንቃቄ ለመያዝ ለመጠቀም ያለው/ላት ዝንባሌ<br>4.2  ሰለ ሥራና መሳሪያዎች ደህንነት የወጡትን   መመሪያዎችን በመከተል በአጋባቡ መጠቀም፡፡<br>4.3  በራሱ/ሷና በሥራ ባልደረቦች ላይ አደጋ እናዳይደርስ<br>ጥንቃቄ ማድረግ የሥራ ቦታዎች ንጽህና መጠበቅ፡፡<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>ተ/ቁ<\/td><td>የመገምገሚያ ነጥቦች<\/td><td colspan=\"5\">መለኪያ<\/td><\/tr><tr><td>5<\/td><td>የሥራ ሰዓት ማክበርና ብቃት<\/td><td>4<\/td><td>3<\/td><td>2<\/td><td>1<\/td><td>ምርመራ<\/td><\/tr><tr><td><\/td><td>5.1   የመግቢያና መውጫ ሰዓት ማክበር<br>5.2  የሥራ ሰዓት ሳይሸራረፍ ለተመደበለት ሥራ ብቻ የማዋልብቃት ፡፡<br>5.3  ስብሰባዎች ላይ መገኘት ሰዓት የማክበር ልምድ<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>6<\/td><td>ከባለ ድርሻ ጋር ያለ ግንኙነት<br>6.1   ለተገልጋይ ጥያቄዎች በአፋጣኝ በሰዓት ምላሽ መስጠት<br>6.2  ባለ ጉዳዮችን በትህትና በቅንትና በታማኝነት ለመርዳት<br>ያለው ተነሳሽነት<br>6.3  ባለ ጉዳዮችን ያለምንም መድልዎ ለመራዳት ያለው<br>ፈቃደኝነት፡፡<br>6.4  ባለ ጉዳዮች ሳይጉላሉ ቀልጣፋ መስተንግዶ መስጠት<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>7<\/td><td>ኃላፊነት የመቀበል ችሎታ<br>7.1   በችሎታው የመተማመን ዝንባሌው<br>7.2  የኃላፊነት መጠን አውቆ ሠራተኞችን የመምራ ብቃቱ<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>8<\/td><td>የውሳኔ አስጣጥ ችሎታ<br>8.1   ውሳኔዎች የሚፈልጉ ጉዳዮችን ፈጥኖ የመረዳት ችሎታ<br>8.2  ለውሳኔ አሰጣጥ የሚረዱ መረጃዎችን በመሰብሰብ<br>ከተለያዩ አቅጣጫዎች ለመገምገም የሚያደርግ  ጥረት፡፡<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><\/table><p class=\"\">የተመዛኙ የሥራ አፈፃፀም ውጤት ማጠቃለያ<\/p><p class=\"\">1 .  ካለፈው ስድስት ወር የሥራ አፈፃፀም ውጤት አንፃር የተሰጠ አስተያየት<\/p><p class=\"\">______________________________________________________________________<\/p><p class=\"\">______________________________________________________________________<\/p><p class=\"\">2.  የስራተኛው የሥራ አፈፃፀም ውጤትን ለማሻሻል ምን አይነት እርምጃ ቢውሰድ ይጠቅማል ________________ ______________________________________________________________________<\/p><p class=\"box\">☐<\/p><p class=\"\">ተጨማሪ ሥልጠና  / የሥልጠናው ዓይነት ይገለጽ<\/p><p class=\"box\">☐<\/p><p class=\"\">ወደ ሌላ ክፍል ቢዛወር<\/p><p class=\"box\">☐<\/p><p class=\"\">ልዩ ክትትል<\/p><p class=\"box\">☐<\/p><p class=\"\">የተለየ ሌላ አማራጭ ካለ<\/p><p class=\"c\">የሰራተኛው አሰተያየት<\/p><p class=\"\">1 . ሰራተኛው በምዘና ውጤት ላይ የሰጠው አስተያየት __________________________________________________________________<\/p><p class=\"\">__________________________________________________________________<\/p><p class=\"\">የሰራተኛው ስም _________________________ ቀን _____________ ፊርማ _________<\/p><p class=\"\">2.የቅርብ አለቃ ስም ________________________ ቀን _____________ ፊርማ _________<\/p><p class=\"\">__________________________________________________________________<\/p>", "prob": "<p class=\"c\">በአወሊያ ዕርዳታና ልማት ድርጅት ሥር ለሚገኙ በሙከራ ቅጥር ላይ ላሉ የአስተዳደር ሠራተኞች ለቋሚ ቅጥር እንዲበቁ የሚሞላ የሥራ አፈፃፀም መመዘኛ ቅፅ<\/p><p class=\"\">ስም {{name}}  የነጥብ አሰጣጥ<\/p><p class=\"\">የስራ መደብ {{position}}  1. ዝቅተኛ<\/p><p class=\"\">የስራ ቦታ {{branch}}  2. ጥሩ<\/p><p class=\"\">የቅጥር ሁኔታ {{empType}}  3. በጣም ጥሩ<\/p><p class=\"\">የምዘና ወቅት ______  4. እ.በ.ጥሩ<\/p><p class=\"b\">ማሳሰቢያ ፣<\/p><p class=\"li\">ይህ የስራ አፈፃፀም ቅጽ በአወሊያ ዕርዳታና ልማት ድርጅት ሥር በሚገኙ የአስተዳደር ሠራተኛ የሚሞላ ነው፡፡<\/p><p class=\"li\">ይህ ቅጽ  ሲሞላ ሊያስጠይቅ ሰለሚችል ለስራው ቅርብ በሆነ ኃላፊ በጥንቃቄና በሐቀኝነት መሞላት አለበት፡፡<\/p><p class=\"li\">ይህ ቅጽ በአንድ የበጀት ዓመት ውስጥ አንድ ወይም ሁለት ጊዜ ይሞላል፡፡<\/p><table><tr><td>ተ/ቁ<\/td><td>የመገምገሚያ ነጥቦች<\/td><td colspan=\"5\">መለኪያ<\/td><\/tr><tr><td><\/td><td>እውቀትን በተግባር የማዋል ችሎታ<\/td><td>4<\/td><td>3<\/td><td>2<\/td><td>1<\/td><td>ምርመራ<\/td><\/tr><tr><td>1<\/td><td>በትምህርት ፣ በልምድ ወይም በልዩ ሙያ የተገኘውን ዕውቀት በሥራ ላይ ለማዋል የሚያሳየው ጥረት<br>ከሌሎች ተመሣሣይ ሠራተኞች አንጻር ሲታይ ያከናወነው የስራ መጠን<br>በትምህርት ወይም በስራ የተገኙ ዕውቀትንና ልምዶች በስሩ ላሉ ሠራተኞች የማካፈል ልምድ፡፡<br>የእውቀት ሽግግር እንዲኖር የሚያደርገው ጥረትና ተነሳሽነት፡<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>2<\/td><td>ሥራን በትክክልና በጥራት ለማከናወን ያለው ችሎታ<br>2.1   በተፈለገው ወቅትና ቅደም ተከተል ሥራውን ለማጠናቀቅ<br>የሚያሳየው ትጋት<br>22   ቡድን ሥራ ላይ የሚያሳየው ትብብር<br>2.3  ከኃላፊዎና ከሥራ ባልደረቦቹ ጋር ያለው ትብብርና<br>መግባባት<br>2.4  በሥሩ ለሚገኙ ሠራተኞ ስራን አድምቶ በመሥራት አርአያ<br>መሆን<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>3<\/td><td>የመስሪያ ቤቱን መረጃዎችና ሚስጥር ለመጠበቅ ያለው ታማኝነት<br>3.1   ለሥራውና ለተቋሙ የሚያሳየው ተቆርቋሪነት<br>3.2  የመሥሪያ ቤቱን መረጃና ሚስጥር ለመጠበቅ ያለው<br>ቁርጠኝነት<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>4<\/td><td>የንብረት አያያዝና አጠቃቀም<br>4.1   የሚገለገልባቸውን መሳሪያዎች ንብረት በጥንቃቄ ለመያዝ<br>ለመጠቀም ያለው ዝንባሌ<br>4.2  ሰለ ሥራና መሳሪያዎች ደህንነት የወጡትን መመሪያዎች<br>በመከተል በአጋባቡ መጠቀም፡፡<br>4.3  በራሱና በሥራ ባልደረቦቹ ላይ አደጋ እንዳይደርስ<br>ጥንቃቄ ማድረግ፣ የሥራ ቦታዎቹን ንጽህና መጠበቅ፡፡<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>5<\/td><td>የሥራ ሰዓት ማክበርና ብቃት<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td><\/td><td>5.1   የመግቢያና መውጫ ሰዓት ማክበር<br>5.2  የሥራ ሰዓት ሳይሸራረፍ ለተመደበለት ሥራ ብቻ<br>የማዋል ብቃት ፡፡<br>5.3  ስብሰባዎች ላይ መገኘትና ሰዓት የማክበር ልምድ<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>6<\/td><td>ከባለ ድርሻ ጋር ያለ ግንኙነት<br>6.1   ለተገልጋይ ጥያቄዎች በአፋጣኝ በሰዓት ምላሽ<br>መስጠት<br>6.2  ባለ ጉዳዮችን በትህትና በቅንነትና በታማኝነት ለመርዳት ያለው/ላት ተነሳሽነት<br>6.3  ባለ ጉዳዮችን ያለምንም መድልዎ ለመርዳት ያለው<br>ፈቃደኝነት፡፡<br>6.4  ባለ ጉዳዮች ሳይጉላሉ ቀልጣፋ መስተንግዶ መስጠት<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>7<\/td><td>ኃላፊነት የመቀበል ችሎታ<br>7.1   በችሎታ የመተማመን ዝንባሌ<br>7.2  የኃላፊነት መጠን አውቆ ሠራተኖችን የመምራት ብቃት<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>8<\/td><td>የውሳኔ አስጣጥ ችሎታ<br>8.1   ውሳኔዎች የሚፈልጉ ጉዳዮችን ፈጥኖ የመረዳት<br>ችሎታ<br>8.2  ለውሳኔ አሰጣጥ የሚረዱ መረጃዎችን በመሰብሰብ<br>ከተለያዩ አቅጣጫዎች ለመገምገም የሚያደርግ ጥረት፡<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>9<\/td><td>አዳዲስ የአሰራር ዘዴዎችን በማፍለቅ ሥራ ላይ የማዋል ችሎታ<br>9.1   በራሰ አነሳሽነት አዳዲስ ሀሣብንና የአሰራር ዘዴዎችን<br>ለማመንጨት ያሚታይ ተነሳሸነት<br>9.2  አዳዲስ አሰራር ዘዴዎችን መርሆችን እርምትን<br>የመቀበልና በሥራ ላይ የማዋል ዝንባሌ<br>9.3 በየጊዜው ችሎታን ለማሻሻል የሚያደርግ ጥረት<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>10<\/td><td>የመምራትና የመቆጣጠር ችሎታ<br>10.1   በሰራተኛ ዘንድ ያለው/ላት ተደማጭነት<br>10.2  ሃሳብ የመቀበልና የማስረዳት ዝንባሌ<br>10.3  የሥራ መመሪያ የመሰጠት ኃላፊነት የማከፋፈል<br>የመቆጣጠር ችሎታ፡፡<br>10.4  ሰራኛውን የማነሳሳትና ፣ የማስተባበር ዝንባሌ<br>10.5  ያለውን  የሠው ሀይል ባግባቡ የመጠቀም እንዲሁም<br>ሥራንና ሠራተኛን የማገናኘት ችሎታ፡፡<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td>11<\/td><td>ሥራን የማቀድና የማደራጀት ችሎታ<br>11.1  የክፍሉን ሥራ በተቀላጠፈ ሁኔታ ለማከናወን<br>የሚያስችሉ ዘዴዎችና ዕቅዶችን የማውጣት ችሎታ<br>11.2   ለሥራው የሚያስፈልጉትን ቁሳቁሶች ፣መሳሪያዎች<br>እንዲሁም የሰው ሃይል አቀናጅቶ የማሰራት ችሎታ፡፡<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><\/table><p class=\"\">የተመዛኙ የሥራ አፈፃፀም ውጤት ማጠቃለያ<\/p><p class=\"\">1.  ካለፋት ሁለት ወራት የሥራ አፈፃፀም ውጤት አንፃር የተሰጠ አስተያየት<\/p><p class=\"\">__________________________________________________________<\/p><p class=\"\">2.  የስራተኛው የሥራ አፈፃፀም ውጤት ለማሻሻል ምን አይነት እርምጃ ቢውሰድ<\/p><p class=\"box\">☐<\/p><p class=\"\">ቋሚ ቢሆን<\/p><p class=\"box\">☐<\/p><p class=\"\">ለተጨማሪ ሁለት ወራት የሙከራ ጊዜ ቢሰጥ<\/p><p class=\"box\">☐<\/p><p class=\"\">ውል ቢይቋረጥ<\/p><p class=\"\">3.የቅርብ አለቃ ስም ________________________ ቀን _____________ ፊርማ _________<\/p>", "perm": "<p class=\"c b\">የቋሚ ሥራ ቅጥር ውል ስምምነት<\/p><p>ሠራተኛ፡ {{name}}<\/p><p>ይዘቱ ገና አልገባም። «Edit letters» ተጠቅመው ያስገቡ።<\/p>"};
+LT.exp = '<p class="c b">የሥራ ልምድ ማስረጃ</p><p>ስም፡ {{name}}</p><p>የሥራ መደብ፡ {{position}}</p><p>ቅጹ ገና አልገባም።</p>';
+const LN = [['treat', 'የህክምና መላኪያ ደብዳቤ'], ['clear', 'ክሊራንስ'], ['contract', 'የቅጥር ውል'], ['perm', 'የቋሚ ቅጥር ውል'], ['eff', 'የሥራ ብቃት ምዘና'], ['exp', 'የሥራ ልምድ']], LSUB = [['prob', 'የሙከራ ጊዜ ቅጥር'], ['admin', 'የአስተዳደር ሰራተኞች'], ['other', 'ሌሎች የድርጅቱ ሰራተኞች']];
+let lk = '', saved = null, editing = false, wm = '';
+const canEdit = () => may('letters.e');
+const safe = s => { const d = new DOMParser().parseFromString(s, 'text/html'); d.querySelectorAll('script,style,iframe,object,embed,link,meta,form,svg,img').forEach(x => x.remove()); d.querySelectorAll('*').forEach(x => [...x.attributes].forEach(a => { if (!['class', 'colspan', 'rowspan'].includes(a.name)) x.removeAttribute(a.name); })); return d.body.innerHTML; };
+function empFind() {
+  const q = $('#lq').value.trim().toLowerCase(); if (!q) return null;
+  const all = ALL.map(e => [e, [e.empNo, e.id, e.nameAm, e.nameEn, e.empNo + ' — ' + e.nameAm].map(x => String(x || '').toLowerCase())]);
+  const ex = all.filter(a => a[1].includes(q)), r = ex.length ? ex : all.filter(a => a[1].some(x => x.includes(q)));
+  return r.length === 1 ? r[0][0] : null;
+}
+function values() {
+  const e = empFind(), v = {today: fd(new Date().toISOString().slice(0, 10))}; if (!e) return v;
+  Object.assign(v, e, {name: e.nameAm || e.nameEn, hire: e.hireDate ? fd(e.hireDate) : '', leave: e.leaveDate ? fd(e.leaveDate) : ''});
+  if (e.hireDate) { const a = new Date(e.hireDate), b = e.leaveDate ? new Date(e.leaveDate) : new Date(); const m = Math.max(0, (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() - (b.getDate() < a.getDate() ? 1 : 0)); v.service = `${Math.floor(m / 12)} ዓመት ከ ${m % 12} ወር`; }
+  if (e.empType !== 'Part-timer' && e.sal && e.sal.found) ['base', 'housing', 'transport'].forEach(k => v[k] = fmt(e.sal[k]));
+  return v;
+}
+function drawL() {
+  const eff = lk === 'eff' || LSUB.some(x => x[0] === lk);
+  const btn = (list, on) => list.map(([k, n]) => `<button type="button" data-l="${k}" class="${on(k) ? 'pri' : ''}">${n}</button>`).join('');
+  $('#ltabs').innerHTML = btn(LN, k => k === lk || (k === 'eff' && eff)); $('#lsub').innerHTML = eff ? btn(LSUB, k => k === lk) : '';
+  document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lk = b.dataset.l; drawL(); });
+  const has = !!LT[lk], v = values();
+  $('#paper').hidden = $('#lact').hidden = !has;
+  $('#ledit').hidden = !canEdit(); $('#ledit').textContent = editing ? 'ማረም ጨርስ' : 'ደብዳቤዎችን አርም';
+  $('#lsave').hidden = $('#lreset').hidden = !editing; $('#lpr').hidden = $('#ldl').hidden = editing;
+  $('#lmsg').textContent = $('#lq').value.trim() && !empFind() ? 'አንድ ሠራተኛ አልተለየም፤ ሙሉ ስም ወይም መታወቂያ ያስገቡ' : editing ? 'የ{{...}} ምልክቶች በሠራተኛው መረጃ ይሞላሉ' : '';
+  if (!has) return;
+  const t = safe((saved && saved[lk]) || LT[lk]);
+  $('#paper').contentEditable = editing;
+  $('#paper').innerHTML = editing ? t : t.replace(/{{(\w+)}}/g, (m, k) => `<span class="f">${esc(v[k] || '__________')}</span>`);
+}
+async function openLetters() {
+  wm = wm || await new Promise(res => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 600; const x = c.getContext('2d'); x.globalAlpha = .08; x.drawImage(i, 0, 0, 600, 600); res(c.toDataURL()); }; i.src = $('#logo0').src; });
+  $('#paper').style.backgroundImage = `url(${wm})`;
+  $('#lemps').innerHTML = ALL.map(e => `<option value="${esc(e.empNo + ' — ' + e.nameAm)}">`).join('');
+  if (!saved) try { saved = (await call('getLetters', {})).letters; } catch (e) { toast(e.message); }
+  drawL();
+}
+$('#lq').onchange = () => drawL();
+$('#ledit').onclick = () => { editing = !editing; drawL(); };
+$('#lsave').onclick = () => spin($('#lsave'), async () => { try { const h = safe($('#paper').innerHTML); await call('saveLetter', {k: lk, html: h}); saved = {...saved, [lk]: h}; toast('ገብቷል'); } catch (e) { toast(e.message); } });
+$('#lreset').onclick = () => { $('#paper').innerHTML = LT[lk]; };
+$('#lpr').onclick = () => { const a = $('#printArea'); a.className = 'letter'; a.innerHTML = `<img class="wm" src="${wm}" alt=""><div class="paper">${$('#paper').innerHTML}</div>`; window.onafterprint = () => { a.className = ''; window.onafterprint = null; }; setTimeout(() => window.print(), 200); };
+function paperPdf(el, mark) {
+  const W = 1240, H = 1754, M = 100, pages = []; let c, x, y;
+  const page = () => { c = document.createElement('canvas'); c.width = W; c.height = H; x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.drawImage(mark, 120, (H - 1000) / 2, 1000, 1000); x.fillStyle = x.strokeStyle = '#000'; x.textBaseline = 'top'; pages.push(c); y = M; };
+  const font = b => x.font = `${b ? 'bold ' : ''}24px "Noto Sans Ethiopic", sans-serif`;
+  const wrap = (s, w) => s.split('\n').flatMap(line => { const out = []; let cur = ''; for (let t of line.split(/(\s+)/)) { if (x.measureText(cur + t).width > w && cur.trim()) { out.push(cur); cur = ''; t = t.trimStart(); } while (x.measureText(t).width > w) { let n = t.length; while (n > 1 && x.measureText(t.slice(0, n)).width > w) n--; out.push(t.slice(0, n)); t = t.slice(n); } cur += t; } out.push(cur); return out; });
+  const text = n => n.nodeName === 'BR' ? '\n' : n.nodeType === 3 ? n.nodeValue : [...n.childNodes].map(text).join('') + (/^(DIV|P)$/.test(n.nodeName) && n.nextSibling ? '\n' : '');
+  const block = n => {
+    if (n.nodeName === 'TABLE') {
+      const cols = Math.max(...[...n.rows].map(r => [...r.cells].reduce((s, t) => s + t.colSpan, 0))), cw = (W - 2 * M) / cols;
+      for (const r of n.rows) { font(false); const cells = [...r.cells].map(t => ({w: cw * t.colSpan, l: wrap(text(t), cw * t.colSpan - 12)})), rh = Math.max(1, ...cells.map(q => q.l.length)) * 32 + 10; if (y + rh > H - M) page(), font(false); let cx = M; cells.forEach(q => { x.strokeRect(cx, y, q.w, rh); q.l.forEach((l, i) => x.fillText(l, cx + 6, y + 8 + i * 32)); cx += q.w; }); y += rh; }
+      y += 16; return;
+    }
+    if (n.querySelector && n.querySelector('table,p')) return n.childNodes.forEach(block);
+    const s = text(n); if (!s.trim()) return;
+    const k = n.classList || {contains: () => false}, b = k.contains('b'), li = k.contains('li');
+    font(b);
+    wrap((li ? '• ' : '') + s, W - 2 * M).forEach(l => { if (y + 38 > H - M) page(), font(b); const w = x.measureText(l).width; x.fillText(l, k.contains('c') ? (W - w) / 2 : k.contains('r') ? W - M - w : M, y); y += 38; });
+    y += 10;
+  };
+  page(); el.childNodes.forEach(block);
+  const enc = new TextEncoder(), parts = [], off = []; let len = 0;
+  const put = d => { const a = typeof d === 'string' ? enc.encode(d) : d; parts.push(a); len += a.length; };
+  const obj = (id, dict, stream) => { off[id] = len; put(`${id} 0 obj\n${dict}\n`); if (stream) { put('stream\n'); put(stream); put('\nendstream\n'); } put('endobj\n'); };
+  put('%PDF-1.4\n');
+  obj(1, '<</Type/Catalog/Pages 2 0 R>>');
+  obj(2, `<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}]>>`);
+  pages.forEach((cv, i) => {
+    const n = 3 + i * 3, jpg = Uint8Array.from(atob(cv.toDataURL('image/jpeg', .92).split(',')[1]), ch => ch.charCodeAt(0)), draw = 'q 595 0 0 842 0 0 cm /I Do Q';
+    obj(n, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${n + 2} 0 R>>>>/Contents ${n + 1} 0 R>>`);
+    obj(n + 1, `<</Length ${draw.length}>>`, draw);
+    obj(n + 2, `<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>`, jpg);
+  });
+  const at = len, total = off.length;
+  put(`xref\n0 ${total}\n0000000000 65535 f \n${off.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<</Size ${total}/Root 1 0 R>>\nstartxref\n${at}\n%%EOF`);
+  return new Blob(parts, {type: 'application/pdf'});
+}
+$('#ldl').onclick = async () => {
+  try {
+    const mark = new Image(); mark.src = wm; await mark.decode(); await document.fonts.ready;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(paperPdf($('#paper'), mark)); a.download = lk + '.pdf'; document.body.appendChild(a); a.click(); a.remove();
+  } catch (e) { toast(e.message); }
+};
+// ---------- የተመረጡ ረድፎችና ዓምዶች ፕሪንት ----------
+$('#pcol').onclick = () => {
+  const hs = [...$('#tb').querySelectorAll('th:not(.noc)')].map(x => x.textContent);
+  $('#cols').innerHTML = `<h3>የሚታተሙ ዓምዶች</h3><label><input type="checkbox" id="call" checked> All</label><div class="ck">${hs.map((h, i) => `<label><input type="checkbox" value="${i}" checked> ${esc(h)}</label>`).join('')}</div><div class="bar"><button type="button" class="pri" id="cgo">ፕሪንት</button><button type="button" id="cx">ይቅር</button></div>`;
+  const boxes = [...$('#cols').querySelectorAll('.ck input')];
+  $('#call').onchange = e => boxes.forEach(b => b.checked = e.target.checked);
+  $('#cx').onclick = () => $('#cols').close();
+  $('#cgo').onclick = () => {
+    const c = boxes.filter(b => b.checked).map(b => +b.value); if (!c.length) return toast('ቢያንስ አንድ ዓምድ ይምረጡ');
+    const [head, ...rows] = $('#tb').rows, sel = rows.filter(r => r.classList.contains('hl'));
+    const tr = r => '<tr>' + c.map(i => r.cells[i].outerHTML).join('') + '</tr>';
+    const a = $('#printArea'); a.className = 'rpt'; a.innerHTML = `<h2>የሠራተኞች ዝርዝር</h2><table>${[head, ...(sel.length ? sel : rows)].map(tr).join('')}</table>`;
+    $('#cols').close(); setTimeout(() => window.print(), 300);
+  };
+  $('#cols').showModal();
+};
+$('#rall').onclick = () => { const r = [...$('#tb').rows].slice(1), on = !r.every(x => x.classList.contains('hl')); r.forEach(x => x.classList.toggle('hl', on)); };
+// ---------- Attendance ----------
+let AT = null, adirty = false, aseq = 0;
+const AST = {draft: 'ገና አልተረጋገጠም', confirmed: 'በHR ተረጋግጧል፤ ማጽደቅ ይጠብቃል', approved: 'ጸድቋል ✓'};
+function openAtt() {
+  if (!$('#ayr').value) { const t = jEt(isoJ(new Date().toISOString().slice(0, 10))); $('#amo').innerHTML = MN_ET.slice(0, 12).map((m, i) => `<option value="${i + 1}">${m}</option>`).join(''); const m = t.d > (S.attEnd || 18) ? t.m + 1 : t.m; $('#amo').value = m > 12 ? 1 : m; $('#ayr').value = m > 12 ? t.y + 1 : t.y; }
+  const br = ME.role === 'BRANCH' ? [ME.branch] : (S.branches || []).map(b => b.n), old = $('#abr').value;
+  $('#abr').innerHTML = br.map(b => `<option>${esc(b)}</option>`).join(''); if (br.includes(old)) $('#abr').value = old;
+  loadAtt();
+}
+const aq = () => ({br: $('#abr').value, y: +$('#ayr').value, m: +$('#amo').value});
+async function loadAtt() {
+  const n = ++aseq; AT = null; adirty = false; $('#att').innerHTML = $('#abar').innerHTML = ''; $('#ast').textContent = 'በመጫን ላይ…';
+  try { const q = aq(), r = await call('attGet', q); if (n === aseq) { AT = {...r, q}; drawAtt(); } } catch (e) { if (n === aseq) $('#ast').textContent = /Unknown action/.test(e.message) ? 'Code.gs አልታደሰም፤ Apps Script ላይ New version Deploy ያድርጉ' : e.message; }
+}
+const WDS = ['እሑ', 'ሰኞ', 'ማክ', 'ረቡ', 'ሐሙ', 'ዓር', 'ቅዳ'];
+const tx = s => LANG === 'en' ? en(s) : s;
+const isRest = j => (AT.rest || []).includes((j + 1) % 7);
+const total = r => r[4] ? r[3].split(',').reduce((s, v) => s + (+v || 0), 0) : [...r[3]].filter(c => c === 'X' || c === 'L').length;
+function drawAtt() {
+  const {rows, n, from, can} = AT;
+  const days = Array.from({length: n}, (_, i) => jEt(from + i)), ds = d => `${tx(MN_ET[d.m - 1])} ${d.d} ${d.y}`;
+  $('#ast').textContent = `${ds(days[0])} – ${ds(days[n - 1])}`;
+  const btn = (a, id, t, on, cls = '') => `<button type="button" class="ab ${cls}" data-a="${a}" data-id="${esc(id)}" ${on ? '' : 'disabled'}>${t}</button>`;
+  $('#abar').innerHTML = btn('save', '', 'አስቀምጥ', can.fill && rows.some(r => !r[6])) + btn('print', '', '🖨 ፕሪንት', rows.length);
+  $('#att').innerHTML = rows.length ? `<tr><th class="nmc">ስም</th><th>ፆታ</th>${days.map((d, j) => `<th class="${isRest(from + j) ? 'rd' : ''}">${d.d}<br><small>${WDS[(from + j + 1) % 7]}</small></th>`).join('')}<th>ድምር</th><th class="act">${btn('confirm', '*', 'ሁሉንም አረጋግጥ', can.confirm && rows.some(r => !r[6]), 'pri')}</th><th class="act">${btn('approve', '*', 'ሁሉንም አጽድቅ', can.approve && rows.some(r => r[6] === 'c'), 'pri')}</th></tr>` +
+    rows.map((r, i) => {
+      const edit = !r[6] && (can.fill || can.confirm);
+      const cell = (c, j) => {
+        if (c === '-') return '';
+        const ok = edit && (!isRest(from + j) || can.fill);
+        if (r[4]) return ok ? `<input class="ap" type="number" min="0" max="12" data-i="${i}" data-j="${j}" value="${c}">` : c;
+        return `<button type="button" class="am m${c}" data-i="${i}" data-j="${j}" ${ok ? '' : 'disabled'}>${c === '.' ? '' : c}</button>`;
+      };
+      const undo = (r[6] === 'c' && can.confirm) || (r[6] === 'a' && ME.role === 'HR_MANAGER');
+      return `<tr><td class="nmc">${esc(r[1])}${r[4] ? '<br><small>Part-timer</small>' : ''}</td><td>${esc(r[2])}</td>${(r[4] ? r[3].split(',') : [...r[3]]).map((c, j) => `<td class="${isRest(from + j) ? 'rd' : ''}">${cell(c, j)}</td>`).join('')}<td class="tot">${total(r)}</td><td class="act">${btn('confirm', r[0], r[6] ? '✓ ተረጋግጧል' : 'አረጋግጥ', can.confirm && !r[6])}</td><td class="act">${btn('approve', r[0], r[6] === 'a' ? '✓ ጸድቋል' : 'አጽድቅ', can.approve && r[6] === 'c')}${undo ? btn('reopen', r[0], '↺', true) : ''}</td></tr>`;
+    }).join('') : '<tr><td>የሚታይ መረጃ የለም</td></tr>';
+}
+$('#attn').addEventListener('click', e => {
+  const b = e.target.closest('.ab'); if (!b || b.disabled) return;
+  if (b.dataset.a === 'print') return printAtt();
+  spin(b, async () => {
+    const ids = b.dataset.id === '*' ? AT.rows.map(r => r[0]) : [b.dataset.id];
+    try { await call('attSet', {...AT.q, act: b.dataset.a, ids, rev: AT.rev, marks: Object.fromEntries(AT.rows.map(r => [r[0], r[3]]))}); toast('ገብቷል'); await loadAtt(); } catch (e) { toast(e.message); }
+  });
+});
+function setMark(b, c) {
+  const r = AT.rows[b.dataset.i], j = +b.dataset.j; r[3] = r[3].slice(0, j) + c + r[3].slice(j + 1); adirty = true;
+  b.textContent = c === '.' ? '' : c; b.className = 'am m' + c; b.closest('tr').querySelector('.tot').textContent = total(r);
+}
+const nextMark = b => { const s = isRest(AT.from + +b.dataset.j) ? '.XPALS' : 'XPALS', c = AT.rows[b.dataset.i][3][b.dataset.j]; return s[(s.indexOf(c) + 1) % s.length]; };
+$('#att').onclick = e => { const b = e.target.closest('.am'); if (b) setMark(b, nextMark(b)); };
+$('#att').onkeydown = e => { const b = e.target.closest('.am'), c = e.key.toUpperCase(); if (b && c.length === 1 && 'XPALS'.includes(c)) setMark(b, c); };
+$('#att').oninput = e => { const b = e.target.closest('.ap'); if (!b) return; const r = AT.rows[b.dataset.i], v = r[3].split(','); v[b.dataset.j] = b.value === '' ? '' : String(Math.min(12, Math.max(0, Math.floor(+b.value)))); b.value = v[b.dataset.j]; r[3] = v.join(','); adirty = true; b.closest('tr').querySelector('.tot').textContent = total(r); };
+let aprev = [];
+['#abr', '#amo', '#ayr'].forEach(s => { $(s).onfocus = e => aprev = [s, e.target.value]; $(s).onchange = () => { if (adirty && !confirm('ያልተቀመጠ ለውጥ ይጠፋል። ይቀጥሉ?')) { if (aprev[0] === s) $(s).value = aprev[1]; return; } loadAtt(); }; });
+function printAtt() {
+  const t = $('#att').cloneNode(true); t.removeAttribute('id'); t.querySelectorAll('input').forEach(b => b.replaceWith(b.getAttribute('value') || '')); t.querySelectorAll('button').forEach(b => b.replaceWith(b.textContent));
+  const a = $('#printArea'); a.className = 'rpt att'; t.querySelectorAll('.act').forEach(x => x.remove()); a.innerHTML = `<h2>${esc(AT.q.br)} — ${tx(MN_ET[AT.q.m - 1])} ${AT.q.y}</h2><table>${t.innerHTML}</table>`;
+  window.onafterprint = () => { a.className = ''; window.onafterprint = null; }; setTimeout(() => window.print(), 300);
+}
+// ---------- የሠራተኛ ሙሉ መረጃ ----------
+Object.assign(EN, {"የሠራተኛ አቴንዳንስ": "Employee attendance", "X = የሰራ · P = ፈቃድ · A = የቀረ · L = አርፍዶ የመጣ · S = ሕመም። Part-timer፦ የክፍለጊዜ ብዛት።": "X = Worked · P = Permission · A = Absent · L = Late · S = Sick. Part-timer: number of periods.", "አረጋግጥ": "Confirm", "አጽድቅ": "Approve", "ሁሉንም አረጋግጥ": "Confirm all", "ሁሉንም አጽድቅ": "Approve all", "✓ ተረጋግጧል": "✓ Confirmed", "✓ ጸድቋል": "✓ Approved", "አስቀምጥ": "Save", "🖨 ፕሪንት": "🖨 Print", "ፕሪንት": "Print", "ድምር": "Total", "የሚታይ መረጃ የለም": "Nothing to show", "ያልተቀመጠ ለውጥ ይጠፋል። ይቀጥሉ?": "Unsaved changes will be lost. Continue?", "የህክምና መላኪያ ደብዳቤ": "Letter of treatment", "ክሊራንስ": "Clearance", "የቅጥር ውል": "Contract agreement", "የቋሚ ቅጥር ውል": "Permanent employment agreement", "የሥራ ብቃት ምዘና": "Efficiency", "የሥራ ልምድ": "Experience", "የሙከራ ጊዜ ቅጥር": "Probationary employment", "የአስተዳደር ሰራተኞች": "Administrative staff", "ሌሎች የድርጅቱ ሰራተኞች": "Other staff", "ደብዳቤዎችን አርም": "Edit letters", "ማረም ጨርስ": "Finish editing", "አውርድ (PDF)": "Download (PDF)", "የመጀመሪያውን መልስ": "Restore original", "የሠራተኛ ስም ወይም ID": "Employee name or ID", "ደብዳቤ ማረም የተፈቀደላቸው (ከለወጡ በኋላ Settings Save ያድርጉ)": "Who may edit letters (save Settings after changes)", "መነሻ ቀን (ያለፈው ወር)": "Start day (previous month)", "መጨረሻ ቀን": "End day", "የእረፍት ቀናት፦": "Rest days:", "Part-timer ክፍያ (በክፍለጊዜ)": "Part-timer pay (per period)", "ደረጃ": "Level", "ብር / ክፍለጊዜ": "Birr / period", "ግብር %": "Tax %", "የሚሞላ:": "Fills in:", "የሚሞላ: ": "Fills in:", "የሚሞላ": "Fills in", "የሚሞላ፦": "Fills in:", "Confirm የሚያደርግ:": "Confirms:", "Approve የሚያደርግ:": "Approves:", "የሠራተኛ ሙሉ መረጃ ማየት የተፈቀደላቸው": "Who may view full employee details", "የቅጥር ሁኔታ *": "Employment type *", "የቅጥር ሁኔታ": "Employment type", "የ Part-timer ደረጃ": "Part-timer level", "አንድ በአንድ": "One by one", "📤 በExcel አስገባ": "📤 Import from Excel", "ሁሉንም ረድፍ ምረጥ": "Select all rows", "የሚታተሙ ዓምዶች": "Columns to print", "ይቅር": "Cancel", "ዝርዝር": "Details", "ይመልከቱ": "View", "ሰነዶች": "Documents", "ዝጋ": "Close", "ክፈት": "Open", "⏰ ማስታወሻ": "⏰ Reminder", "እሺ": "OK", "እሑድ": "Sunday", "ሰኞ": "Monday", "ማክሰኞ": "Tuesday", "ረቡዕ": "Wednesday", "ሐሙስ": "Thursday", "ዓርብ": "Friday", "ቅዳሜ": "Saturday", "እሑ": "Sun", "ማክ": "Tue", "ረቡ": "Wed", "ሐሙ": "Thu", "ዓር": "Fri", "ቅዳ": "Sat", "መስከረም": "Meskerem", "ጥቅምት": "Tikimt", "ኅዳር": "Hidar", "ኀዳር": "Hidar", "ህዳር": "Hidar", "ታኅሣሥ": "Tahsas", "ታኅሳስ": "Tahsas", "ታህሳስ": "Tahsas", "ታኅሣስ": "Tahsas", "ጥር": "Tir", "የካቲት": "Yekatit", "መጋቢት": "Megabit", "ሚያዝያ": "Miazia", "ሚያዚያ": "Miazia", "ግንቦት": "Ginbot", "ሰኔ": "Sene", "ሐምሌ": "Hamle", "ነሐሴ": "Nehase"});
+EN['ታኅሣሥ'] = EN['ታኅሣሥ'] || 'Tahsas'; MN_ET.slice(0, 12).forEach((m, i) => EN[m] = ['Meskerem', 'Tikimt', 'Hidar', 'Tahsas', 'Tir', 'Yekatit', 'Megabit', 'Miazia', 'Ginbot', 'Sene', 'Hamle', 'Nehase'][i]);
+RX.push([/^የ(.+) \((.+)\) የዓመት እረፍት ጊዜ (.+) ያበቃል$/, 'Annual leave year of $1 ($2) ends on $3']);
+const canView = () => may('emps.full');
+async function getDoc(id, key, i) {
+  const r = await call('docGet', {id, key, i}), bin = atob(r.data);
+  return {name: r.name, mime: r.mime, url: URL.createObjectURL(new Blob([Uint8Array.from(bin, c => c.charCodeAt(0))], {type: r.mime}))};
+}
+document.addEventListener('click', ev => {
+  const v = ev.target.closest('.vw'); if (!v) return; ev.stopPropagation();
+  const e = ALL.find(x => String(x.id) === v.dataset.v), d = $('#vd');
+  const info = [['ቁጥር', e.empNo], ['ስም', e.nameAm], ['Name', e.nameEn], ['ፆታ', e.gender], ['የትውልድ ቀን', fd(e.dob)], ['ዜግነት', e.nationality], ['ስልክ', e.phone], ['ክ/ከተማ', e.subCity], ['ወረዳ', e.woreda], ['የቤት ቁጥር', e.houseNo], ['ትምህርት', e.education], ['የሙያ መስክ', e.field], ['ቅርንጫፍ', e.branch], ['ምድብ', e.category], ['መደብ', e.position], ['የቅጥር ሁኔታ', e.empType], ['የ Part-timer ደረጃ', e.ptLevel], ['የቅጥር ቀን', fd(e.hireDate)]];
+  const files = [['docEmp', 'የሠራተኛ ሰነዶች'], ['docMed', 'የሕክምና ደብዳቤ'], ['docGua', 'የዋስትና ደብዳቤ']];
+  d.innerHTML = `<div id="vph"></div><table>${info.map(([k, x]) => `<tr><th>${k}</th><td>${esc(x || '—')}</td></tr>`).join('')}</table><h4>ሰነዶች</h4>${files.map(([k, t]) => `<p><b>${t}</b><br>${String(e[k] || '').split(',').filter(Boolean).map((x, i) => `<button type="button" data-k="${k}" data-i="${i}">ክፈት</button>`).join(' ') || '—'}</p>`).join('')}<div id="vfile"></div><button type="button" id="vx">ዝጋ</button>`;
+  $('#vx').onclick = () => d.close();
+  d.querySelectorAll('[data-k]').forEach(b => b.onclick = () => spin(b, async () => {
+    try { const f = await getDoc(e.id, b.dataset.k, +b.dataset.i); $('#vfile').innerHTML = `${f.mime.startsWith('image/') ? `<img src="${f.url}" style="max-width:100%">` : ''}<p><a href="${f.url}" download="${esc(f.name)}">⬇ ${esc(f.name)}</a></p>`; } catch (x) { toast(x.message); }
+  }));
+  d.showModal();
+  if (e.photo) getDoc(e.id, 'photo', 0).then(f => { const el = d.querySelector('#vph'); if (el) el.innerHTML = `<img src="${f.url}" alt="" style="width:110px;border-radius:12px">`; }).catch(() => {});
+}, true);
+// ---------- Permission ----------
+const PDEF = {"HR": ["home.v", "reg.v", "reg.a", "emps.v", "emps.full", "ids.v", "rpt.v", "lv.v", "lv.a", "attn.v", "attn.confirm", "letters.v"], "FINANCE": ["home.v", "emps.v", "ids.v", "rpt.v", "attn.v", "letters.v"], "BRANCH": ["home.v", "emps.v", "ids.v", "rpt.v", "attn.v", "attn.a", "letters.v"]};
+const may = k => ME.role === 'HR_MANAGER' || (S.perm && S.perm[ME.role] ? !!S.perm[ME.role][k] : (PDEF[ME.role] || []).includes(k));
+// [ታብ, ስም, View, Add, Edit, Delete]
+const PROWS = [['home', 'ዋና ገጽ', 'v'], ['reg', 'የሠራተኛ ምዝገባ', 'v', 'a'], ['emps', 'የሠራተኞች ዝርዝር', 'v'], ['emps', '↳ ሙሉ መረጃና ሰነዶች', 'full'], ['ids', 'የሠራተኛ መታወቂያ', 'v'], ['rpt', 'ሪፖርት', 'v'], ['lv', 'ከሥራ የተለዩ ሠራተኞች', 'v', 'a', 'e'], ['ed', 'አርም / ሰርዝ', 'v', '', 'e', 'd'], ['attn', 'የሠራተኛ አቴንዳንስ', 'v', 'a'], ['attn', '↳ አረጋግጥ (Confirm)', '', '', 'confirm'], ['attn', '↳ አጽድቅ (Approve)', '', '', 'approve'], ['letters', 'ደብዳቤዎች', 'v', '', 'e']];
+let PERM = {}, prole = 'HR';
+function drawPerm() {
+  PERM = Object.fromEntries(Object.keys(PDEF).map(r => [r, S.perm && S.perm[r] ? {...S.perm[r]} : Object.fromEntries(PDEF[r].map(k => [k, true]))]));
+  $('#pperm').innerHTML = `<h4>Permission</h4><label>Role (ሚና)<select id="prole">${Object.keys(PDEF).map(r => `<option value="${r}">${r}</option>`).join('')}</select></label><div class="wrap" id="pmx"></div><p class="note">ከመረጡ በኋላ Settings Save ያድርጉ። HR_MANAGER ሁሉም ፈቃድ አለው።</p>`;
+  const table = () => { $('#pmx').innerHTML = `<table class="pmx"><tr><th>ታብ</th><th>View<br><small>(ማየት)</small></th><th>Add<br><small>(መመዝገብ)</small></th><th>Edit<br><small>(ማስተካከል)</small></th><th>Delete<br><small>(መሰረዝ)</small></th></tr>${PROWS.map(([t, n, ...ops]) => `<tr><th>${n}</th>${[0, 1, 2, 3].map(i => `<td>${ops[i] ? `<input type="checkbox" data-k="${t}.${ops[i]}" ${PERM[prole][t + '.' + ops[i]] ? 'checked' : ''}>` : ''}</td>`).join('')}</tr>`).join('')}</table>`; };
+  $('#prole').value = prole; $('#prole').onchange = e => { prole = e.target.value; table(); };
+  $('#pmx').onchange = e => { PERM[prole][e.target.dataset.k] = e.target.checked; e.stopPropagation(); };
+  table();
+}
+function applyPerm() {
+  ['home', 'reg', 'emps', 'ids', 'rpt', 'lv', 'ed', 'attn', 'letters'].forEach(t => { const a = $(`nav a[data-p="${t}"]`); if (a) a.hidden = !may(t + '.v'); });
+  const on = $('nav a.on'); if (on && on.hidden) { const n = [...document.querySelectorAll('nav a')].find(a => !a.hidden); if (n) go(n.dataset.p); }
+}
+Object.assign(EN, {"(ማየት)": "\u00a0", "(መመዝገብ)": "\u00a0", "(ማስተካከል)": "\u00a0", "(መሰረዝ)": "\u00a0", "በፈቃዳቸው የለቀቁ": "Resigned", "ከሥራ የተሰናበቱ": "Dismissed employees", "በሞት የተለዩ": "Deceased employees", "በጡረታ የተገለሉ": "Retired employees", "ከሥራ የተለዩ ሠራተኞች": "Separated employees", "ጳጉሜን": "Pagume", "ዓ.ል": "E.C.", "ዓመት": "Year", "ወር": "Month", "ሠራተኛ": "Employee", "ወ": "M", "ሴ": "F", "ከተፈቀደው ውጪ": "Outside the allowed range", "✔ ገብቷል": "✔ Imported", "Part-timer ደረጃ": "Part-timer level", "ምንም ረድፍ አልተገኘም": "No rows found", "በመግባት ላይ…": "Signing in…", "ሠራተኛ ገብቷል": "employees imported", "ፋይሉ አልተነበበም": "Could not read the file", "እያንዳንዱ ፋይል ከ5MB መብለጥ የለበትም": "Each file must be 5MB or less", "ከ (ዓመት)": "From (years)", "እስከ (ዓመት)": "To (years)", "ይሰረዝ?": "Delete?", "አንድ ሠራተኛ አልተለየም፤ ሙሉ ስም ወይም መታወቂያ ያስገቡ": "No single employee matched; enter the full name or ID", "የ{{...}} ምልክቶች በሠራተኛው መረጃ ይሞላሉ": "{{...}} markers are filled with employee data", "ቢያንስ አንድ ዓምድ ይምረጡ": "Select at least one column", "በመጫን ላይ…": "Loading…", "↳ ሙሉ መረጃና ሰነዶች": "↳ Full details and documents", "↳ አረጋግጥ (Confirm)": "↳ Confirm", "↳ አጽድቅ (Approve)": "↳ Approve", "የሠራተኞች መታወቂያ": "Employee ID cards", "የሥራ ልምድ ማስረጃ": "Experience letter", "Role (ሚና)": "Role", "ከመረጡ በኋላ Settings Save ያድርጉ። HR_MANAGER ሁሉም ፈቃድ አለው።": "After choosing, save Settings. HR_MANAGER has all permissions.", "ታብ": "Tab", "View (ማየት)": "View", "Add (መመዝገብ)": "Add", "Edit (ማስተካከል)": "Edit", "Delete (መሰረዝ)": "Delete", "ደብዳቤ ለማረም ፈቃድ የለዎትም": "You may not edit letters", "ደብዳቤው ተቀባይነት የለውም ወይም በጣም ረጅም ነው": "The letter is invalid or too long", "የዚህ ቅርንጫፍ ፈቃድ የለዎትም": "No access to this branch", "ቅርንጫፍና ወር ይምረጡ": "Choose a branch and month", "መረጃው በሌላ ሰው ተቀይሯል፤ ገጹን እንደገና ይክፈቱ": "Someone else changed this; reopen the page", "ይህን ለማድረግ ፈቃድ የለዎትም": "You are not permitted to do this", "የተሳሳተ መረጃ": "Invalid data", "መረጃው በጣም ትልቅ ነው": "The data is too large", "የማየት ፈቃድ የለዎትም": "You may not view this", "ፋይሉ አልተገኘም": "File not found", "«ቴምፕሌት አውርድ» ይጫኑ (ወይም የተሰጠውን ፋይል ይጠቀሙ)፤ ፋይሉን ለመዝጋቢዎች ይላኩ።": "Press “Download template” (or use the supplied file) and send it to the registrars.", "መዝጋቢዎች ኢንተርኔት ሳይኖር በExcel ውስጥ መረጃውን ይሞላሉ። * ያለባቸው መስኮች ግዴታ ናቸው።": "Registrars fill in Excel without internet. Fields marked * are required.", "ቀን በኢትዮጵያ ዘመን አቆጣጠር": "Write dates in the Ethiopian calendar as", "ቀን/ወር/ዓመት": "day/month/year", "(ለምሳሌ 15/06/1990) ይጻፋል። የጎርጎሪያን ከሆነ": "(e.g. 15/06/1990). For Gregorian dates use", "(1998-02-23) ይጻፉ።": "(1998-02-23).", "ኢንተርኔት ሲኖር ፋይሉን እዚህ ይምረጡ፣ ፍተሻውን ያረጋግጡና «አስገባ» ይጫኑ። የተሳሳቱ ረድፎች አይገቡም፤ ስህተታቸው ይታያል።": "When online, choose the file here, check the results and press “Submit”. Faulty rows are skipped and their errors shown.", "ቅንብሮች": "Settings", "Code.gs አልታደሰም፤ Apps Script ላይ New version Deploy ያድርጉ": "Code.gs is out of date: deploy a New version in Apps Script"});
+RX.push([/^(\d+) ሠራተኛ$/, '$1 employees'], [/^(.+) \((\d+)\)$/, '$1 ($2)'], [/^ባዶ የተተወ መስክ አለ: (.+)$/, 'A required field is empty: $1']);
 setFt(); if (LANG === 'en') setLang('en'); else document.querySelectorAll('.lg,.lg0').forEach(b => b.textContent = 'EN');
 </script>
 </body>
